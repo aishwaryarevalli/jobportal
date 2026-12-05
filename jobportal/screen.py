@@ -255,7 +255,7 @@ def screen(jobs: list[dict], settings, h1b: H1BIndex | None, today: date | None 
         elif signal == "yes":
             sponsor = {"status": "posting", "label": "Posting says it sponsors", "detail": phrase}
         elif mode == "opt" and rec and rec.initial >= int(hb.get("min_new_petitions" if rec.exact else "min_new_petitions_loose", 1)):
-            sponsor = {"status": "history", "label": f"{rec.initial:,} new H-1B petitions approved ({rec.years})",
+            sponsor = {"status": "history", "label": f"{rec.initial:,} new H-1B petition{'s' if rec.initial != 1 else ''} approved ({rec.years})",
                        "detail": f"USCIS: {rec.employer} — {rec.initial:,} new H-1B petitions approved (first-time "
                                  f"H-1Bs, the kind an OPT candidate needs), plus {rec.approvals - rec.initial:,} "
                                  f"extensions/transfers, {rec.denials:,} denied, {rec.years}"

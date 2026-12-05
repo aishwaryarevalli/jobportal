@@ -61,8 +61,9 @@ h1b:
   # The newest yearly file USCIS publishes as a plain download is FY2023; the files are cached in data/h1b/.
   years: [2021, 2022, 2023]
   url: "https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-{year}.csv"
-  min_new_petitions: 5             # opt mode: employer counts as a sponsor at this many NEW H-1B petitions approved
-  min_new_petitions_loose: 10      # ...when only a longer USCIS name matched
+  min_new_petitions: 1             # opt mode: employer counts as a sponsor with even 1 NEW H-1B petition approved
+  min_new_petitions_loose: 10      # ...when only a longer USCIS name matched ("Acme" ~ "ACME HOLDINGS GROUP"):
+                                   # a small number on a loose match is usually a different company
   min_approvals: 5                 # h1b mode: employer counts as an H-1B sponsor at this many approvals in those years
   min_approvals_loose: 10          # ...when only a longer USCIS name matched ("Acme" ~ "ACME HOLDINGS GROUP"):
                                    # small numbers on a loose match are usually a different company

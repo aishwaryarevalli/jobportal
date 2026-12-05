@@ -559,21 +559,30 @@ def test_opt_mode():
     for yes in ["Visa sponsorship is available for this role.", "We will sponsor H-1B for the right candidate."]:
         assert sig(yes) == "yes", yes
 
-    # employer history: only new petitions count. ACME (40 new) qualifies; INITECH (3 new + 18 transfers) does not.
+    # employer history: only new petitions count, and one is enough. ZERO NEW (0 new + 40 transfers) doesn't qualify.
     idx = demo.h1b_index()
+    idx = H1BIndex({**idx.rows, normalize("ZERO NEW LLC"): {"name": "ZERO NEW LLC", "initial": 0, "continuing": 40,
+                                                            "denials": 0},
+                    normalize("ONE PETITION INC"): {"name": "ONE PETITION INC", "initial": 1, "continuing": 0,
+                                                    "denials": 0}}, idx.years)
     jobs = [{"key": f"k{i}", "source": "careers", "title": "Senior Salesforce Developer", "company": c,
              "location": "Austin, TX", "locations": ["Austin, TX"], "remote": False, "country": "US",
              "url": "u", "description": d, "posted": "2026-10-08", "salary": None, "via": "x", "also_via": []}
             for i, (c, d) in enumerate([("Acme Analytics", "Build LWC."), ("Initech", "Build LWC."),
                                         ("Northwind Health", "H-1B transfers welcome."),
                                         ("Globex", "Visa sponsorship is available."),
-                                        ("Hooli", "H-1B transfers only.")])]
+                                        ("Hooli", "H-1B transfers only."), ("Zero New", "Build LWC."),
+                                        ("One Petition", "Build LWC."), ("One", "Build LWC.")])]
     res = screen(jobs, S, idx, TODAY)
     by = {j["company"]: j for j in res["jobs"]}
     assert by["Acme Analytics"]["sponsor"]["status"] == "history"
     assert by["Acme Analytics"]["sponsor"]["label"].startswith("40 new H-1B petitions approved")
-    assert by["Initech"]["sponsor"]["status"] == "unknown"           # transfers/extensions don't count
-    assert by["Northwind Health"]["sponsor"]["status"] == "unknown"  # 2 new petitions, and "transfers welcome" ≠ yes
+    assert by["Initech"]["sponsor"]["label"].startswith("3 new H-1B petitions")  # 3 new (its 18 transfers don't count)
+    assert by["One Petition"]["sponsor"]["label"].startswith("1 new H-1B petition approved")  # one is enough
+    assert by["Zero New"]["sponsor"]["status"] == "unknown"   # transfers/extensions only: not shown
+    assert by["One"]["sponsor"]["status"] == "unknown"        # "One" ~ "ONE PETITION INC" is only a loose match
+    # 2 new petitions count; its "transfers welcome" wording does not
+    assert by["Northwind Health"]["sponsor"]["status"] == "history"
     assert by["Globex"]["sponsor"]["status"] == "posting"
     assert "Hooli" not in by and res["dropped"]["says no sponsorship"] == 1
     # the same data in transfer mode keeps the old behaviour
