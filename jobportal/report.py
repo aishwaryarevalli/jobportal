@@ -97,7 +97,7 @@ def email_body(ctx: dict, top: int = 6) -> tuple[str, str]:
               + f"{c['no_sponsor']} {b.get('restricted_label') or 'said no sponsorship'} (hidden) · "
               f"{c['still_open']} earlier matches still open")
     banner = ("<p style='background:#fef2f2;border:2px dashed #ef4444;color:#991b1b;padding:8px;font-weight:700'>"
-              "DEMO RUN — made-up jobs and a sample analysis.</p>") if ctx.get("demo") else ""
+              "DEMO RUN — made-up jobs.</p>") if ctx.get("demo") else ""
     table = "<table style='border-collapse:collapse;width:100%;font-size:13px'>{}</table>"
     html = (f"<div style='font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#1e293b;max-width:760px'>{banner}"
             f"<h2 style='margin:0 0 6px'>{escape(a.get('headline') or email_subject(ctx))}</h2>"
@@ -107,7 +107,7 @@ def email_body(ctx: dict, top: int = 6) -> tuple[str, str]:
                + table.format(head.replace(">Next step<", ">Seen<") + "".join(open_html)) if open_html else "")
             + f"<p style='font-size:12px;color:#64748b'>{escape(counts)}</p>"
             f"<p style='font-size:12px;color:#64748b'>Full briefing (every job, why you fit, gaps, resume tips, "
-            f"interview prep) is in the attached PDF.{' Claude cost ≈ $' + format(ctx['cost_usd'], '.2f') if ctx.get('cost_usd') else ''}</p></div>")
+            f"score breakdown) is in the attached PDF.</p></div>")
     plain = "\n".join([a.get("headline") or email_subject(ctx), a.get("summary", ""), "", *rows_txt,
                         *(["", "Earlier good matches, still open:", *open_txt] if open_txt else []), "", counts])
     return html, plain

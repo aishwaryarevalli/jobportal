@@ -2,8 +2,8 @@
 #  Second profile ("partner") — an EXAMPLE briefing for a partner / someone returning to work:
 #  part-time, fully remote, no sponsorship needed. Run with:  python run.py --profile partner
 #  Only the settings that differ from config/settings.yaml are here; everything else is inherited.
-#  Resume: the RESUME_TEXT_PARTNER secret (or config/resume_partner.md, never committed).
-#  Replace the searches, skills and candidate description below with the real person's.
+#  Jobs are rated against this profile's skills.have / skills.gaps (no AI, no resume file needed).
+#  Replace the searches and skills below with the real person's.
 # =============================================================================
 
 app:
@@ -63,13 +63,9 @@ skills:
     - QuickBooks
     - Salesforce
 
-ai_analysis:
+rating:
   max_jobs: 25
-  persona: >
-    You are a career coach and technical recruiter who helps people return to work after a career break. You are
-    writing a daily job briefing for one specific candidate whose resume you are given. Be warm but honest: compare
-    each job's real requirements with what the resume actually shows, explain gaps plainly, warn clearly about
-    anything that looks like a scam, and never invent facts about a job or an employer that are not in the data.
+  years_experience:              # the partner's years of experience (blank = don't check)
 
 briefing:
   kicker: "Partner · part-time remote jobs · H-4 EAD (no sponsorship needed) · via Google Jobs"
@@ -82,25 +78,3 @@ briefing:
     H-4 EAD allows work for any US employer: part-time or full-time, W-2 or 1099, with no sponsorship. Jobs that say
     US citizens or green-card holders only, or need a security clearance, are hidden. Never pay to start a job,
     buy equipment up front, or deposit a check and send money back.
-  filters: >-
-    fully remote, part-time jobs in the US (contract and full-time roles are excluded), posted within {max_age} days, in three areas: (1) software
-    roles a returning .NET developer can do (.NET/C#, web development, QA/testing), (2) AI code-evaluation and
-    AI-training work, (3) non-IT part-time remote work (customer support, virtual assistant, data annotation,
-    bookkeeping, interpreting). Senior, lead and manager roles are excluded.
-  candidate: >-
-    The candidate has an H-4 EAD: they can work for any US employer, W-2 or 1099, part-time or full-time,
-    with no sponsorship, so "must be authorized to work without sponsorship" is fine for them.
-    [EDIT: describe the candidate's background here — most recent role and field, years of experience, any
-    career break, and what they want now. This example is a .NET developer returning after a break, looking
-    for part-time remote work (not contract, not full-time).] For non-IT jobs, judge their transferable skills honestly and
-    say plainly what the resume lacks. Treat signs of a scam (pay to start, buying equipment, check deposits,
-    interviews only on Telegram or WhatsApp, no identifiable company) as a reason for a very low score, and say why.
-  priority_rule: '"Apply today" only for strong fits that are clearly legitimate, remote and part-time.'
-  seniority_check: >-
-    is the level right for the candidate's experience as described above and in the resume, allowing for a
-    career break? Say whether it suits someone returning to work, or expects recent or more senior experience. One sentence.
-  auth_note: >-
-    one sentence on work authorization: H-4 EAD needs no sponsorship; mention anything in the posting to confirm
-    (W-2 vs 1099, US residency, background check).
-  skills_note: "a free course, certificate or small project that closes the gap"
-  interview: "someone returning to this kind of role after a career break"

@@ -1,7 +1,7 @@
 # =============================================================================
 #  Job Portal — daily job briefing settings
 #  Everything you might want to change lives here. Secrets live in .env.
-#  Your resume lives in config/resume.md (never committed — see README).
+#  Jobs are rated against skills.have / skills.gaps below (no AI, no resume file needed).
 # =============================================================================
 
 app:
@@ -115,7 +115,7 @@ sources:
     num_pages: 1           # 10 jobs per page; each page counts as one request (3 queries x 1 page x ~22 weekdays = ~66/month)
 
 # -----------------------------------------------------------------------------
-# Pre-ranking before Claude: points for skills from your resume that a posting asks for
+# Your skills: used for the pre-rank and the rating (points for skills from your resume that a posting asks for)
 # -----------------------------------------------------------------------------
 skills:
   have:   # regex: weight   (things on your resume, its certifications, and skills you confirmed)
@@ -157,27 +157,11 @@ skills:
     - Heroku
 
 # -----------------------------------------------------------------------------
-# Claude's analysis
+# Standard rating (no AI, no API key, no cost) — see jobportal/rating.py for how the score is built
 # -----------------------------------------------------------------------------
-ai_analysis:
-  enabled: true
-  model: "claude-opus-5-5"
-  effort: "high"                 # low | medium | high | xhigh | max — higher = deeper but costs more
-  max_tokens: 64000
-  max_jobs: 30                   # at most this many new jobs go to Claude each run (best pre-ranked first)
-  description_chars: 3500        # each job description is trimmed to this length for Claude
-  request_timeout: 600
-  max_retries: 2
-  pricing_per_million_tokens:    # USD, used only for the cost log
-    claude-opus-5-5: {input: 4.00, output: 20.00}
-    claude-opus-5:   {input: 5.00, output: 25.00}
-    claude-sonnet-5-5: {input: 2.00, output: 10.00}
-  persona: >
-    You are a senior technical recruiter and former Salesforce engineering lead who places senior
-    Salesforce developers at US companies, and who understands H-1B transfers well. You are writing a
-    daily job briefing for one specific candidate whose resume you are given. Be direct and specific:
-    compare each job's actual requirements with the candidate's actual experience, name gaps honestly,
-    and never invent facts about a job or an employer that are not in the data.
+rating:
+  max_jobs: 30                   # at most this many new jobs are rated and shown in full each run (best pre-ranked first)
+  years_experience:              # your years of experience, e.g. 8; jobs asking for more lose level points (blank = don't check)
 
 # -----------------------------------------------------------------------------
 # Report wording (a profile overrides these for its own report)
@@ -192,25 +176,6 @@ briefing:
     H-1B evidence comes from USCIS's H-1B Employer Data Hub ({h1b_years}), the newest yearly files USCIS publishes for
     download, and from each posting's own wording. A past sponsor may not sponsor this role; always confirm with the
     recruiter that they support an H-1B transfer.
-  # What Claude is told (inserted into the instructions in jobportal/ai.py)
-  filters: >-
-    senior-and-above Salesforce titles (Senior / Lead / Staff / Principal developer or engineer, technical lead,
-    architect, or a first-line engineering/development manager), in the US (on-site jobs located only in California
-    are excluded; remote jobs are kept), posted within {max_age} days, and with some sign the employer sponsors H-1B visas.
-  candidate: >-
-    The candidate is on an H-1B visa, so moving to any of these jobs needs an H-1B transfer petition from the new
-    employer. Each job's "sponsor" field says what evidence there is: "posting" = the posting itself says it
-    sponsors; "history" = the employer had approved H-1B petitions in USCIS's {h1b_years} data (company names were
-    matched loosely — say so if the name looks like a different company). That is evidence, not a promise: a
-    company that sponsors for some roles may not for this one.
-  priority_rule: '"Apply today" only for strong fits with clear sponsor evidence.'
-  seniority_check: >-
-    is the level right for the candidate's experience as shown in the resume? For manager roles: the candidate
-    wants a FIRST-LINE manager role, so say whether this one suits a first-time manager or expects years of
-    managing managers. One or two sentences.
-  auth_note: "one sentence on the sponsorship evidence for this job and what to ask the recruiter."
-  skills_note: "which certification or Trailhead path closes the gap"
-  interview: "a senior Salesforce developer"
 
 email:
   enabled: true

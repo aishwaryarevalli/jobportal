@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Job Portal — daily Salesforce job briefing. Command-line entry point.
+"""Job Portal — daily job briefing (standard rating, no AI). Command-line entry point.
 
 Examples
-  python run.py                # full flow: collect jobs -> screen -> Claude scores new ones -> PDF -> email
+  python run.py                # full flow: collect jobs -> screen -> rate new ones -> PDF -> email
   python run.py --no-email     # everything except the email
-  python run.py --no-ai        # collect + screen only: no Claude (no cost), no email, nothing marked as seen
-  python run.py --demo         # offline test: made-up jobs + sample analysis (no network, no cost)
+  python run.py --no-ai        # test run: collect, screen and rate, but no email and nothing marked as seen
+  python run.py --demo         # offline test: made-up jobs, rated by the same rules (no network, no cost)
   python run.py --open         # open the finished PDF when done
   python run.py --profile partner     # a second person's briefing: config/profiles/partner.yaml on top of settings
 """
@@ -53,14 +53,15 @@ def main() -> int:
     ap.add_argument("--profile", help="run the briefing for config/profiles/<PROFILE>.yaml instead of the main one")
     ap.add_argument("--demo", action="store_true", help="offline run with made-up jobs and a sample analysis")
     ap.add_argument("--no-email", action="store_true", help="do not send the email")
-    ap.add_argument("--no-ai", action="store_true", help="skip Claude (no cost); also no email, nothing marked seen")
+    ap.add_argument("--no-ai", "--test-run", dest="no_ai", action="store_true",
+                    help="test run: no email, nothing marked seen")
     ap.add_argument("--open", action="store_true", help="open the finished PDF (or HTML) when done")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s", datefmt="%H:%M:%S")
-    for noisy in ("urllib3", "httpx", "httpcore", "anthropic"):
+    for noisy in ("urllib3",):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
     settings = load_settings(args.config, args.profile)
@@ -100,8 +101,6 @@ def main() -> int:
           f"{c['unverified']} without), {c['no_sponsor']} {b.get('restricted_label') or 'said no sponsorship'}, "
           f"{c['seen_before']} seen before")
     print(f"Briefing     : {out['pdf'] or out['html']}")
-    if out["ctx"].get("cost_usd"):
-        print(f"Claude cost  : ${out['ctx']['cost_usd']:.2f}")
     print(f"Emailed      : {'yes' if out['emailed'] else 'no'}")
     if args.open:
         webbrowser.open(Path(out["pdf"] or out["html"]).resolve().as_uri())

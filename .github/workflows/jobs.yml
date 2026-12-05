@@ -7,17 +7,17 @@
 #    today's briefing succeeded).
 #  - On-time start: an external timer (for example a Google Apps Script on a time trigger — see SETUP.md) can
 #    dispatch the workflow with from_timer ticked at 6:00am PT. GitHub's own schedule is then only the backup.
-#  - Secrets (repo Settings -> Secrets and variables -> Actions): ANTHROPIC_API_KEY, GMAIL_ADDRESS,
-#    GMAIL_APP_PASSWORD, EMAIL_TO, RAPIDAPI_KEY (Google Jobs via JSearch), RESUME_TEXT (the main resume as plain
-#    text) and RESUME_TEXT_PARTNER (the second profile's). They never appear in the logs.
+#  - Secrets (repo Settings -> Secrets and variables -> Actions): GMAIL_ADDRESS, GMAIL_APP_PASSWORD, EMAIL_TO and
+#    RAPIDAPI_KEY (Google Jobs via JSearch). They never appear in the logs. Jobs are rated by fixed rules
+#    (jobportal/rating.py): no AI, no Anthropic key, no resume secret.
 #  - Two briefings run one after the other: the main profile (config/settings.yaml) and the partner
 #    profile (config/profiles/partner.yaml). Either one failing doesn't stop the other.
-#  - Which jobs were already shown (seen_jobs.csv), the cost log and the USCIS files are kept on the
+#  - Which jobs were already shown (seen_jobs.csv) and the USCIS files are kept on the
 #    `job-data` branch; commits there go through the GitHub API, so they are signed and show Verified.
 #  - The HTML + PDF of each run are attached to the run as downloadable artifacts.
 
 name: Job Briefing
-run-name: ${{ inputs.no_ai && 'Job Briefing (no AI)' || 'Job Briefing' }}
+run-name: ${{ inputs.no_ai && 'Job Briefing (test run)' || 'Job Briefing' }}
 
 on:
   schedule:
@@ -31,7 +31,7 @@ on:
   workflow_dispatch:
     inputs:
       no_ai:
-        description: "Collect + screen only (skip Claude, no cost, no email)"
+        description: "Test run: collect, screen and rate, but no email and nothing marked as seen"
         type: boolean
         default: false
       from_timer:
@@ -86,25 +86,18 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         run: pip install --quiet -r requirements.txt
 
-      - name: Write .env and the resume from the repository secrets
+      - name: Write .env from the repository secrets
         if: steps.gate.outputs.go == 'true'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
-          RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
-          RESUME_TEXT_PARTNER: ${{ secrets.RESUME_TEXT_PARTNER }}
         run: |
           umask 177
-          for v in ANTHROPIC_API_KEY GMAIL_ADDRESS GMAIL_APP_PASSWORD EMAIL_TO RAPIDAPI_KEY; do
+          for v in GMAIL_ADDRESS GMAIL_APP_PASSWORD EMAIL_TO RAPIDAPI_KEY; do
             echo "$v=${!v}"
           done > .env
-          printf '%s\n' "$RESUME_TEXT" > config/resume.md
-          [ -s config/resume.md ] && [ "$(wc -c < config/resume.md)" -gt 200 ] || { echo "::error::RESUME_TEXT secret is missing"; exit 1; }
-          printf '%s\n' "$RESUME_TEXT_PARTNER" > config/resume_partner.md
-          [ "$(wc -c < config/resume_partner.md)" -gt 200 ] || echo "::warning::RESUME_TEXT_PARTNER secret is missing — the partner briefing will fail"
 
       - name: Run the main briefing
         if: steps.gate.outputs.go == 'true'

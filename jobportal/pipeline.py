@@ -1,4 +1,4 @@
-"""One run: collect jobs -> screen -> keep only new ones -> Claude scores them -> HTML + PDF -> email."""
+"""One run: collect jobs -> screen -> keep only new ones -> standard rating (no AI) -> HTML + PDF -> email."""
 from __future__ import annotations
 
 import json
@@ -7,8 +7,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from jobportal import ai, demo as demo_data
-from jobportal.config import Secrets, load_resume
+from jobportal import demo as demo_data, rating
+from jobportal.config import Secrets
 from jobportal.email import send_email
 from jobportal.h1b import H1BIndex
 from jobportal.history import SeenJobs
@@ -26,7 +26,7 @@ def run(settings, secrets: Secrets, *, demo: bool = False, no_email: bool = Fals
     out_dir, data_dir = settings.output_dir, settings.data_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     data_dir.mkdir(parents=True, exist_ok=True)
-    cfg = dict(settings["ai_analysis"])
+    cfg = dict(settings.get("rating") or {})
     hb = settings["h1b"]
 
     # 1. Collect + screen
@@ -47,31 +47,17 @@ def run(settings, secrets: Secrets, *, demo: bool = False, no_email: bool = Fals
     verified = [j for j in new if j["sponsor"]["status"] != "unknown"]
     unverified = [j for j in new if j["sponsor"]["status"] == "unknown"]
     max_jobs = int(cfg.get("max_jobs", 30))
-    to_ai, more_new = verified[:max_jobs], verified[max_jobs:]
+    to_rate, more_new = verified[:max_jobs], verified[max_jobs:]
     # earlier matches still listed, re-checked against today's rules (e.g. the H-1B evidence minimum)
     still_open = sorted([j for j in old if _int(j["seen"].get("fit_score")) >= 70 and j["sponsor"]["status"] != "unknown"],
                         key=lambda j: _int(j["seen"].get("fit_score")), reverse=True)
     log.info("%d raw → %d after filters → %d new (%d open to the candidate, %d without H-1B evidence), %d seen before",
              len(raw), len(res["jobs"]), len(new), len(verified), len(unverified), len(old))
 
-    # 2. Claude
-    analysis, model, tin, tout, cost, no_ai_reason = None, None, 0, 0, 0.0, ""
-    if no_ai or not cfg.get("enabled", True):
-        no_ai_reason = "--no-ai" if no_ai else "ai_analysis.enabled is off"
-    elif not to_ai:
-        no_ai_reason = "no new jobs that pass the filters"
-    elif demo:
-        analysis, model = ai.sample_analysis(to_ai), "sample (no API call)"
-    else:
-        if not secrets.anthropic_api_key:
-            raise RuntimeError("the ANTHROPIC_API_KEY secret is not set")
-        log.info("Sending %d jobs + your resume to %s…", len(to_ai), cfg.get("model"))
-        analysis, model, tin, tout = ai.call_claude(
-            load_resume(settings.profile), to_ai, cfg, secrets.anthropic_api_key, f"{now:%A, %B} {now.day}, {now.year}",
-            int(settings["search"].get("max_age_days", 30)), _years(h1b), dict(settings["briefing"]))
-        cost = ai.estimate_cost(model, tin, tout, cfg)
-        log.info("Claude usage: %d input + %d output tokens ≈ $%.3f", tin, tout, cost)
-    scored = ai.attach_scores(analysis, to_ai) if analysis else to_ai
+    # 2. Standard rating: fixed rules, no AI, no API key, no cost
+    analysis = rating.rate(to_rate, settings, now.date()) if to_rate else None
+    no_ai_reason = "" if analysis else "no new jobs that pass the filters"
+    scored = rating.attach_scores(analysis, to_rate) if analysis else to_rate
 
     # 3. Save the data + render
     run_name = settings["app"].get("filename_pattern", "Job Matches {date} {time}").format(
@@ -79,7 +65,7 @@ def run(settings, secrets: Secrets, *, demo: bool = False, no_email: bool = Fals
     ctx = {
         "run_name": run_name, "date": today, "date_long": f"{now:%A, %B} {now.day}, {now.year}",
         "date_short": f"{now:%a, %b} {now.day}", "generated_at": f"{now.hour % 12 or 12}:{now:%M %p %Z}",
-        "demo": demo, "model": model, "cost_usd": cost, "analysis": analysis, "no_ai_reason": no_ai_reason,
+        "demo": demo, "model": None, "cost_usd": 0, "analysis": analysis, "no_ai_reason": no_ai_reason,
         "max_jobs": max_jobs, "h1b_years": _years(h1b), "sources": status, "dropped": res["dropped"],
         "brief": {k: str(v).format(h1b_years=_years(h1b), max_age=settings["search"].get("max_age_days", 30))
                   for k, v in dict(settings["briefing"]).items()},
@@ -101,12 +87,10 @@ def run(settings, secrets: Secrets, *, demo: bool = False, no_email: bool = Fals
     except Exception as e:  # noqa: BLE001 — the HTML is still there and still gets emailed
         log.error("PDF failed: %s", e)
 
-    # 4. Remember what was shown (only after a successful analysis, so a failed run re-scores tomorrow)
+    # 4. Remember what was shown (not in test runs, so the real run still treats these jobs as new)
     if not demo and not no_ai:
         seen.record(res["jobs"], today, {j["key"]: j["ai"] for j in scored if j.get("ai")})
         seen.save()
-        if tin:
-            ai.log_usage(data_dir, html_path.stem, model, tin, tout, cost, len(to_ai))
 
     # 5. Email
     emailed = False

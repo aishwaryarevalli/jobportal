@@ -8,8 +8,8 @@ workflow is scheduled several times across a morning window and this gate lets e
   * a manual run ("Run workflow") always goes ahead;
   * a scheduled run goes ahead only inside the window (Pacific time), and only if no earlier run today already
     completed the main step successfully. The window is wide on purpose (early morning to evening): GitHub has
-    delivered triggers 5-10 hours late, and a late report is better than none. Runs titled "(no AI)" (free test
-    runs) don't count as today's report;
+    delivered triggers 5-10 hours late, and a late report is better than none. Runs titled "(test run)" (or the older "(no AI)"
+    test runs) don't count as today's report;
   * a run started by the outside timer (the "Report Starter" Google Apps Script, kept in the SpendingLogger repo, which
     presses "Run workflow" with from_timer ticked, FROM_TIMER=true here) is treated exactly like a scheduled run,
     so the timer and GitHub's own schedule can never both produce a report on the same day.
@@ -48,7 +48,7 @@ def done_today(repo: str, workflow_file: str, step: str, this_run: str, now: dat
     runs = api(f"/repos/{repo}/actions/workflows/{workflow_file}/runs?per_page=30"
                f"&created={urllib.parse.quote('>=' + midnight_utc.strftime('%Y-%m-%dT%H:%M:%SZ'))}").get("workflow_runs", [])
     for run in runs:
-        if str(run["id"]) == this_run or "no AI" in (run.get("display_title") or ""):
+        if str(run["id"]) == this_run or any(t in (run.get("display_title") or "") for t in ("no AI", "test run")):
             continue
         for job in api(f"/repos/{repo}/actions/runs/{run['id']}/jobs").get("jobs", []):
             for s in job.get("steps", []):

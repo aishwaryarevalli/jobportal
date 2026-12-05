@@ -1,6 +1,6 @@
 """Remember every job already shown, so each briefing only scores what is new.
 
-<data>/seen_jobs.csv — one row per job: when it was first and last seen, and Claude's fit score.
+<data>/seen_jobs.csv — one row per job: when it was first and last seen, and its fit score from the rating.
 Delete a row (or the whole file) to have a job treated as new again.
 """
 from __future__ import annotations

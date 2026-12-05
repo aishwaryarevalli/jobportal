@@ -8,7 +8,7 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-from jobportal import ai, demo
+from jobportal import demo, rating
 from jobportal.config import load_settings
 from jobportal.h1b import H1BIndex, normalize, text_signal
 from jobportal.history import SeenJobs
@@ -231,9 +231,9 @@ def test_partner_profile():
     # the partner briefing renders with its own wording
     to_ai = res["jobs"]
     ctx = {"run_name": "t", "date": "2026-10-13", "date_long": "Tue", "date_short": "Tue, Oct 13", "generated_at": "4:00 AM",
-           "demo": True, "model": "sample", "cost_usd": 0, "analysis": ai.sample_analysis(to_ai), "no_ai_reason": "",
+           "demo": True, "model": None, "cost_usd": 0, "analysis": rating.rate(to_ai, k, TODAY), "no_ai_reason": "",
            "max_jobs": 25, "h1b_years": "", "sources": {}, "dropped": d, "no_sponsor": [],
-           "scored": ai.attach_scores(ai.sample_analysis(to_ai), to_ai), "more_new": [], "unverified": [], "still_open": [],
+           "scored": rating.attach_scores(rating.rate(to_ai, k, TODAY), to_ai), "more_new": [], "unverified": [], "still_open": [],
            "brief": dict(k["briefing"]), "profile": "partner",
            "counts": {"raw": 7, "new": 2, "scored": 2, "unverified": 0, "no_sponsor": 1, "still_open": 0,
                       "seen_before": 0, "strong": 1}}
@@ -266,24 +266,65 @@ def test_history_marks_jobs_seen():
 def test_scores_join_back_and_render():
     jobs = screen(demo.jobs(TODAY), S, demo.h1b_index(), TODAY)["jobs"]
     to_ai = [j for j in jobs if j["sponsor"]["status"] != "unknown"]
-    analysis = ai.sample_analysis(to_ai)
-    scored = ai.attach_scores(analysis, to_ai)
+    analysis = rating.rate(to_ai, S, TODAY)
+    scored = rating.attach_scores(analysis, to_ai)
     assert len(scored) == len(to_ai) and scored[0]["ai"]["fit_score"] >= scored[-1]["ai"]["fit_score"]
-    assert ai.slim_job(to_ai[0], 1, 50)["description_is_partial"] is True
     ctx = {"run_name": "test", "date": "2026-10-09", "date_long": "Friday", "date_short": "Fri, Oct 9",
-           "generated_at": "7:00 AM", "demo": True, "model": "sample", "cost_usd": 0.41, "analysis": analysis,
+           "generated_at": "7:00 AM", "demo": True, "model": None, "cost_usd": 0, "analysis": analysis,
            "no_ai_reason": "", "max_jobs": 30, "h1b_years": "FY2021–FY2023", "sources": {"demo": {"count": 12}},
            "dropped": {"title": 1}, "no_sponsor": [], "scored": scored, "more_new": [], "unverified": [],
            "still_open": [{**jobs[0], "seen": {"fit_score": "80", "first_seen": "2026-10-01"}}],
            "counts": {"raw": 12, "new": 5, "scored": 4, "unverified": 1, "no_sponsor": 1, "still_open": 1,
                       "seen_before": 0, "strong": 1}}
     html = render_briefing(ctx)
-    assert "Why you fit" in html and "Interview prep" in html and "Earlier good matches" in html
+    assert "Why you fit" in html and "Score: skills" in html and "How the score works" in html
+    assert "Interview prep" not in html and "Claude" not in html and "Earlier good matches" in html
     assert ">Salary<" in html and "Not stated" in html and "$150k–$185k/yr" in html
     assert ">Work mode<" in html and any(m in html for m in ("Hybrid", "Remote", "On-site"))
     body, plain = email_body(ctx)
     assert scored[0]["url"] in body and scored[0]["title"] in plain
     assert ">Salary<" in body and "$150k–$185k/yr" in body and "Earlier good matches" in body
     assert ">Work mode<" in body
-    # without Claude, the jobs still render (pre-rank instead of fit score)
+    # with no rating, the jobs still render (pre-rank instead of fit score)
     assert "PRE-RANK" in render_briefing({**ctx, "analysis": None, "scored": to_ai, "no_ai_reason": "--no-ai"})
+
+
+def test_standard_rating():
+    """The rule-based rating: same input, same score; gaps, scams and years count; honest wording."""
+    import copy
+    import sys
+    base = {"key": "t1", "title": "Senior Salesforce Developer", "company": "Acme", "location": "Austin, TX",
+            "posted": "2026-10-08", "salary": "$150k/yr", "work_mode": "Hybrid",
+            "sponsor": {"status": "history", "label": "120 H-1B approvals (FY2021-FY2023)", "detail": "USCIS: ACME INC"},
+            "description": ("Build Lightning Web Components and Apex triggers, batch Apex and REST integrations. "
+                            "Sales Cloud and Service Cloud. Gearset CI/CD, Git, MuleSoft, platform events, SFDX. "
+                            "Platform Developer II preferred. Mentor the team. " * 3)}
+    one = rating.rate_job(base, 1, S, TODAY)
+    assert one == rating.rate_job(copy.deepcopy(base), 1, S, TODAY)  # deterministic
+    assert one["verdict"] == "Strong match" and one["fit_score"] >= 85 and one["apply_priority"] == "Apply today"
+    assert one["breakdown"]["work_auth"] == 20 and one["breakdown"]["details"] == 20
+    assert "confirm with the recruiter" in one["h1b_note"]  # evidence, not a guarantee
+
+    gappy = rating.rate_job({**base, "description": base["description"] + " CPQ, Data Cloud and Agentforce required."},
+                            1, S, TODAY)
+    assert gappy["fit_score"] == one["fit_score"] - 18 and len([g for g in gappy["gaps"] if "not on your resume" in g]) == 3
+    assert any(t.startswith("Don't claim CPQ") for t in gappy["resume_tips"])  # never suggest claiming a gap skill
+    assert not any("CPQ" in t and "Put your" in t for t in gappy["resume_tips"])
+
+    scam = rating.rate_job({**base, "description": base["description"] + " Interviews are held on Telegram chat."}, 1, S, TODAY)
+    assert scam["fit_score"] <= 20 and scam["apply_priority"] == "Skip" and "Possible scam" in scam["gaps"][0]
+
+    assert rating.years_asked("You have 10+ years of Salesforce experience and 3 years leading teams.") == 10
+    assert rating.years_asked("Experience: 5-7 years in Apex.") == 5
+    senior = {**base, "description": base["description"] + " Requires 12+ years of experience."}
+    s2 = load_settings()
+    s2["rating"] = {"years_experience": 8}
+    stretch = rating.rate_job(senior, 1, s2, TODAY)
+    assert stretch["breakdown"]["level"] == 5 and any("12+ years" in g for g in stretch["gaps"])
+
+    analysis = rating.rate([base, {**base, "key": "t2", "company": "Globex", "salary": None}], S, TODAY)
+    assert [m["id"] for m in analysis["matches"]] == ["J1", "J2"]  # best first
+    assert analysis["headline"].startswith("Best match today") and analysis["action_plan"]
+    assert any(d["skill"] == "Lightning Web Components" and d["on_your_resume"] for d in analysis["skills_in_demand"])
+    assert all(not k.startswith("_") for m in analysis["matches"] for k in m)
+    assert "anthropic" not in sys.modules  # no AI library is loaded

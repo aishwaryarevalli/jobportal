@@ -1,7 +1,7 @@
 # Setup — run your own daily job briefing
 
 This code runs entirely on GitHub: a scheduled GitHub Actions workflow searches Google for Jobs,
-screens the results against your rules, has Claude score the new ones against your resume, and emails
+screens the results against your rules, rates the new ones against your skills (fixed rules, no AI), and emails
 you a PDF briefing on weekday mornings. Nothing runs on your computer.
 
 **The config in this repo is a worked example** — a senior Salesforce developer in the US who needs
@@ -12,12 +12,10 @@ with your own; the machinery (screening, H-1B evidence check, dedupe, PDF, email
 ## What you need
 
 - A GitHub account.
-- An Anthropic API key (https://console.anthropic.com) — a run costs roughly $0.20–0.70.
 - A free RapidAPI account and the JSearch API (https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch) —
   the free Basic plan's 200 requests/month is enough (two profiles use ~176/month).
 - A Gmail account with an **app password** (Google Account → Security → 2-Step Verification →
   App passwords). Your normal password will not work.
-- Your resume as plain text.
 
 ## Steps
 
@@ -39,22 +37,19 @@ with your own; the machinery (screening, H-1B evidence check, dedupe, PDF, email
    - `briefing.candidate` — your work-authorization situation, in your own words.
    - `h1b.mode` — `h1b` if you need sponsorship evidence, `ead` if you have a work permit and don't.
 4. **The second profile (optional).** `config/profiles/partner.yaml` is a complete example of a second
-   person's briefing (own searches, own resume, own data). Edit it for your second person, or delete
+   person's briefing (own searches, own skills, own data). Edit it for your second person, or delete
    the file **and** the "Run the partner briefing" step in `.github/workflows/jobs.yml`.
 5. **Add your secrets.** Repo → Settings → Secrets and variables → Actions → New repository secret:
    | Secret | Value |
    |---|---|
-   | `ANTHROPIC_API_KEY` | your Anthropic key |
    | `RAPIDAPI_KEY` | your JSearch key from RapidAPI |
    | `GMAIL_ADDRESS` | the Gmail address to send from |
    | `GMAIL_APP_PASSWORD` | the app password for that account |
    | `EMAIL_TO` | where briefings go (can be the same address; comma-separate for several) |
-   | `RESUME_TEXT` | your resume, pasted as plain text |
-   | `RESUME_TEXT_PARTNER` | the second profile's resume (only if you keep it) |
 6. **Enable Actions.** Open the repo's **Actions** tab and enable workflows if GitHub asks. Scheduled
    workflows in a brand-new repo can need one manual run before the schedule activates.
 7. **Test it.** Actions → **Job Briefing** → **Run workflow**:
-   - First tick **"Collect + screen only (skip Claude, no cost, no email)"** — a free run that proves
+   - First tick **"Test run: collect, screen and rate, but no email and nothing marked as seen"** — a free run that proves
      the plumbing and creates the `job-data` branch (where seen-jobs history lives).
    - Then run it unticked: the real briefing, emailed to `EMAIL_TO`.
 8. **Check the timing.** The workflow asks to run every 30 minutes from 6:00–7:59am Pacific with
@@ -100,12 +95,12 @@ The workflow's gate checks whether today's briefing already ran, so an extra tri
 
 ## Good to know
 
-- **State:** which jobs were already shown (`data/seen_jobs.csv`), the cost log and the H-1B data are
+- **State:** which jobs were already shown (`data/seen_jobs.csv`) and the H-1B data are
   kept on a `job-data` branch that the workflow creates and updates itself. Delete a row from
   seen_jobs.csv there to see that job again.
 - **Cost:** JSearch free plan = 200 requests/month. Each search phrase = 1 request per run, so keep
-  (phrases × ~22 weekdays) under 200 across all profiles. Claude is pay-as-you-go; days with no new
-  matching jobs cost nothing.
+  (phrases × ~22 weekdays) under 200 across all profiles. The rating is plain Python, so nothing else costs
+  anything.
 - **Local test** (no keys, no network, no cost):
   ```bash
   python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt

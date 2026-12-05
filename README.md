@@ -5,18 +5,18 @@
 > you will replace the searches, rules and skills with your own.
 
 Every weekday morning it finds **new Senior / Lead Salesforce Developer jobs in the US, outside California,
-at employers that sponsor H-1B visas**, from Google Jobs (which covers LinkedIn, Dice, Glassdoor and more). Claude reads each one against your resume and explains how well it fits.
+at employers that sponsor H-1B visas**, from Google Jobs (which covers LinkedIn, Dice, Glassdoor and more). Each one is rated against your skills by fixed rules (no AI, no API key, no cost).
 You get a PDF by email.
 
 ```
 collect   Google for Jobs (JSearch API): LinkedIn · Dice · Glassdoor · Indeed · ZipRecruiter · company sites
 screen    title → company → age → location (US, not California; remote is fine) → H-1B → duplicates
 new only  jobs already shown in an earlier briefing are skipped (data/seen_jobs.csv)
-Claude    fit score 0–100, why you fit, gaps, level check, H-1B note, resume tips, interview prep
+rate      fit score 0–100 (standard rating, no AI), why you fit, gaps, level check, H-1B note, resume tips
 deliver   Job Matches YYYY-MM-DD HH-MM-SS.html + .pdf  →  Gmail
 ```
 
-The design: Python collects the data, Claude writes the analysis, Chrome makes the PDF and Gmail sends it.
+The design: Python collects, screens and rates the jobs, Chrome makes the PDF and Gmail sends it.
 
 ---
 
@@ -25,18 +25,17 @@ The design: Python collects the data, Claude writes the analysis, Chrome makes t
 It runs on GitHub Actions (`.github/workflows/jobs.yml`) every weekday at **6:00am Pacific**, so nothing on your Mac
 is needed. GitHub sometimes drops scheduled triggers, or delivers them hours late, so it is triggered every 30 minutes until 7:59am
 plus backups every two hours into the afternoon, and `scripts/should_run.py` runs only the first one that arrives
-between 6:00am and 8:00pm; free "(no AI)" test runs don't count as the day's briefing. The PDF arrives by email, and each run's HTML + PDF can also be downloaded from the run page for 90 days.
+between 6:00am and 8:00pm; "(test run)" runs don't count as the day's briefing. The PDF arrives by email, and each run's HTML + PDF can also be downloaded from the run page for 90 days.
 
 * **Run it now:** GitHub → this repo → **Actions** → **Job Briefing** → **Run workflow**. This works from a phone.
-  Tick "Collect + screen only" for a free run with no Claude and no email.
-* **Cost:** Claude costs roughly **$0.20–0.70 per run**, depending on how many new jobs there are; days with no
-  new jobs that have H-1B evidence cost nothing. The cost of each run is logged in `data/usage_log.csv` on the
-  `job-data` branch.
+  Tick "Test run" to collect, screen and rate without sending an email or marking jobs as seen.
+* **Cost:** nothing. The rating is plain Python rules (`jobportal/rating.py`); the only outside service is the
+  free JSearch plan (200 requests a month).
 * **Memory:** which jobs were already shown (`data/seen_jobs.csv`) is kept on the `job-data` branch. Delete a
   row there to see that job again.
 
-**Secrets** (repo → Settings → Secrets and variables → Actions): `ANTHROPIC_API_KEY`, `GMAIL_ADDRESS`,
-`GMAIL_APP_PASSWORD`, `EMAIL_TO`, `RAPIDAPI_KEY` and `RESUME_TEXT` (your resume as plain text). GitHub encrypts them
+**Secrets** (repo → Settings → Secrets and variables → Actions): `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD`, `EMAIL_TO`
+and `RAPIDAPI_KEY`. GitHub encrypts them
 and never shows them again, not even to you. To change one, overwrite it with a new value.
 
 **Testing a code change** (no keys, no network, no cost):
@@ -53,10 +52,28 @@ python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
 | **1 · Today in 30 seconds** | Summary and a 3–5 step plan for today |
 | **2 · New jobs, best fit first** | An overview table (resume match, job, location, **work mode**, **salary**, H-1B), then each job: fit score, verdict, apply priority, why you fit, gaps, level check, H-1B note, resume tips, link |
 | **3 · Skills these jobs ask for** | What's in demand across today's jobs, and whether your resume shows it |
-| **4 · Interview prep** | A likely technical question, what they want to hear, a sample answer from your experience |
-| **5 · More new jobs** | New jobs with H-1B evidence beyond today's 30-job limit (not scored) |
-| **7 · Earlier good matches, still open** | Jobs scored 70+ on earlier days that are still listed |
-| **8 · How this list was made** | Each source's status, what was filtered out and why, and postings that said they won't sponsor |
+| **4 · More new jobs** | New jobs with H-1B evidence beyond today's 30-job limit (not rated) |
+| **5 · New, but no H-1B evidence** | Counted but hidden unless `h1b.show_unverified` is on |
+| **6 · Earlier good matches, still open** | Jobs scored 70+ on earlier days that are still listed |
+| **7 · How this list was made** | Each source's status, what was filtered out and why, postings that said they won't sponsor, and how the score works |
+
+## How the rating works (no AI)
+
+`jobportal/rating.py` scores each new job from 0 to 100 with fixed rules, so the same posting always gets the
+same score, and every job card shows the breakdown:
+
+| Part | Points |
+|---|---|
+| Skills | 0–45: the share of your `skills.have` (weighted) the posting asks for; half of them counts as full marks |
+| Gaps | −6 for each `skills.gaps` item the posting asks for (up to 3) |
+| Level | 15, minus 10 if it asks for more years than `rating.years_experience` (blank = not checked) |
+| Work authorization | posting says it sponsors / H-4 EAD = 20; USCIS history = 15, or 20 with 50+ approvals |
+| Details | 5 each: salary stated, posted in the last 3 days (3 within a week), full description, work mode stated |
+| Scam signs | pay to start, buy equipment, deposit a check, interviews on Telegram/WhatsApp: capped at 20 |
+
+85+ = strong match, 70–84 = good, 50–69 = stretch, below 50 = weak. "Apply today" needs a strong match with
+sponsorship evidence. Resume tips only suggest moving up skills the posting and your skill list share; a gap is
+never suggested as something to claim.
 
 ## How the H-1B check works
 
@@ -106,10 +123,10 @@ US only. A job is dropped when every place it lists is in **California** (`locat
 covers "Irvine, CA", "Los Angeles, California" and bare names like "San Diego". A job that also lists another
 US city is kept, and so is a **remote** job, even when the company itself is in California.
 
-## Your resume
+## Your skills
 
-Claude reads the `RESUME_TEXT` secret (your resume as plain text). It is never committed. When your resume
-changes, overwrite that secret with the new text.
+The rating reads your skills from `skills.have` (with weights) and `skills.gaps` in `config/settings.yaml`, not from
+a resume file, so no resume secret is needed. When your resume changes, update those two lists.
 
 ## Two briefings: main and partner
 
@@ -125,7 +142,6 @@ workflow step to run only one:
 | Hours | **Full-time only** (no contract or part-time) | **Part-time only** (no contract or full-time) |
 | Work authorization | H-1B: needs sponsorship evidence | H-4 EAD: no sponsorship needed; only citizens / green-card / clearance jobs are dropped |
 | Searches per run | 5 | 3 |
-| Resume secret | `RESUME_TEXT` | `RESUME_TEXT_PARTNER` |
 | Output / history | `data/` | `partner/data/` |
 
 A profile file holds only the settings that differ from `config/settings.yaml`; everything else is inherited.
@@ -141,7 +157,8 @@ requests a month.
 | Exclude more states / places | `location.exclude_states` (e.g. `["CA", "WA"]`), `location.exclude_areas` |
 | Get more jobs per run | `search.queries`, `sources.jsearch.num_pages`, `date_posted` (watch the 200/month limit) |
 | Change how jobs are pre-ranked | `skills.have` (resume skills, weighted), `skills.gaps` |
-| Score more or fewer jobs per day | `ai_analysis.max_jobs` (cost scales with it) |
+| Rate more or fewer jobs per day | `rating.max_jobs` |
+| Mark jobs asking for more years than you have | `rating.years_experience` |
 
 ## Tests
 

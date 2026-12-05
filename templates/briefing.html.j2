@@ -71,7 +71,7 @@
 <div class="hero">
   <div class="kicker">Job Portal · {{ b.kicker or "Salesforce jobs that sponsor H-1B · outside California · via Google Jobs" }}</div>
   <h1>{{ a.headline or ("No new matching jobs today" if not counts.new else counts.new ~ " new jobs found today") }}</h1>
-  <div class="meta">{{ date_long }} · generated {{ generated_at }}{% if model %} · analysis by {{ model }}{% endif %}</div>
+  <div class="meta">{{ date_long }} · generated {{ generated_at }}{% if analysis %} · standard rating (no AI){% endif %}</div>
   <div class="stats">
     <div class="stat"><b>{{ counts.new }}</b><span>new jobs</span></div>
     {% if analysis %}<div class="stat"><b>{{ counts.strong }}</b><span>strong matches</span></div>{% endif %}
@@ -81,8 +81,8 @@
   </div>
 </div>
 
-{% if demo %}<div class="sample">DEMO RUN — these are made-up jobs and a sample analysis, to test the layout. Nothing here is real.</div>{% endif %}
-{% if not analysis and scored %}<div class="note">No Claude analysis in this run ({{ no_ai_reason }}). Jobs are in pre-rank order: points for resume skills the posting asks for, a senior title and sponsorship evidence.</div>{% endif %}
+{% if demo %}<div class="sample">DEMO RUN — these are made-up jobs, to test the layout and the rating. Nothing here is real.</div>{% endif %}
+{% if not analysis and scored %}<div class="note">No rating in this run ({{ no_ai_reason }}). Jobs are in pre-rank order: points for resume skills the posting asks for, a senior title and sponsorship evidence.</div>{% endif %}
 
 {% if analysis %}
 <div class="card c1">
@@ -122,6 +122,7 @@
     </div>
     {% if m %}
     <div class="oneline">{{ m.one_line }}</div>
+    {% if m.breakdown %}{% set bd = m.breakdown %}<p class="small">Score: skills {{ bd.skills }}/45 · gaps {{ bd.gaps }} · level {{ bd.level }}/15 · {{ auth }} {{ bd.work_auth }}/20 · details {{ bd.details }}/20{% if bd.scam_cap %} · capped at 20 (possible scam){% endif %}</p>{% endif %}
     <div class="cols">
       <div><div class="lbl g">Why you fit</div><ul>{% for x in m.why_you_fit %}<li>{{ x }}</li>{% endfor %}</ul></div>
       <div><div class="lbl r">Gaps</div>{% if m.gaps %}<ul>{% for x in m.gaps %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p class="small">None found.</p>{% endif %}</div>
@@ -150,19 +151,10 @@
 </div>
 {% endif %}
 
-{% if a.interview_prep %}
-<div class="card c4">
-  <h2><span class="num">4</span>Interview prep</h2>
-  <div class="qa"><h3>❓ {{ a.interview_prep.question }}</h3>
-    <div class="lbl b">What they want to hear</div><p>{{ a.interview_prep.what_they_want }}</p>
-    <div class="lbl g">A strong answer, from your experience</div><p>{{ a.interview_prep.sample_answer }}</p></div>
-</div>
-{% endif %}
-
 {% if more_new %}
 <div class="card c5">
-  <h2><span class="num">5</span>More new jobs (not scored today)</h2>
-  <p class="small">{{ (b.evidence_label or "with H-1B evidence")|capitalize }}, but beyond today's limit of {{ max_jobs }} for Claude. Highest pre-rank first.</p>
+  <h2><span class="num">4</span>More new jobs (not rated today)</h2>
+  <p class="small">{{ (b.evidence_label or "with H-1B evidence")|capitalize }}, but beyond today's limit of {{ max_jobs }} rated jobs (rating.max_jobs). Highest pre-rank first.</p>
   <table><tr><th>Job</th><th>Location</th><th>Work mode</th><th>Salary</th><th>{{ auth }}</th><th>Pre-rank</th></tr>
   {% for j in more_new %}<tr><td><a href="{{ j.url }}">{{ j.title }}</a><br><span class="small">{{ j.company }}</span></td><td>{{ j.location }}</td><td class="mode {{ (j.work_mode or '').split(' ')[0] }}">{{ j.work_mode or "Not stated" }}</td><td class="sal {{ '' if j.salary else 'none' }}">{{ j.salary or "Not stated" }}</td><td class="small">{{ j.sponsor.label }}</td><td>{{ j.pre_rank }}</td></tr>{% endfor %}
   </table>
@@ -171,7 +163,7 @@
 
 {% if unverified %}
 <div class="card c6">
-  <h2><span class="num">6</span>New, but no H-1B evidence</h2>
+  <h2><span class="num">5</span>New, but no H-1B evidence</h2>
   <p class="small">These match everything else, but the employer isn't in the USCIS H-1B data (or the name didn't match) and the posting doesn't mention sponsorship. Many staffing firms sponsor under a different legal name. Ask before applying.</p>
   <table><tr><th>Job</th><th>Location</th><th>Work mode</th><th>Salary</th><th>Pre-rank</th></tr>
   {% for j in unverified %}<tr><td><a href="{{ j.url }}">{{ j.title }}</a><br><span class="small">{{ j.company }} · via {{ j.via or j.source }}</span></td><td>{{ j.location }}</td><td class="mode {{ (j.work_mode or '').split(' ')[0] }}">{{ j.work_mode or "Not stated" }}</td><td class="sal {{ '' if j.salary else 'none' }}">{{ j.salary or "Not stated" }}</td><td>{{ j.pre_rank }}</td></tr>{% endfor %}
@@ -181,7 +173,7 @@
 
 {% if still_open %}
 <div class="card c7">
-  <h2><span class="num">7</span>Earlier good matches, still open</h2>
+  <h2><span class="num">6</span>Earlier good matches, still open</h2>
   <table><tr><th>Resume match</th><th>Job</th><th>Work mode</th><th>Salary</th><th>First seen</th></tr>
   {% for j in still_open %}<tr><td><b style="color:{{ score_color(j.seen.fit_score|int) }}">{{ j.seen.fit_score }}</b></td><td><a href="{{ j.url }}">{{ j.title }}</a><br><span class="small">{{ j.company }} · {{ j.location }}</span></td><td class="mode {{ (j.work_mode or '').split(' ')[0] }}">{{ j.work_mode or "Not stated" }}</td><td class="sal {{ '' if j.salary else 'none' }}">{{ j.salary or "Not stated" }}</td><td>{{ j.seen.first_seen }}</td></tr>{% endfor %}
   </table>
@@ -189,18 +181,19 @@
 {% endif %}
 
 <div class="card c8">
-  <h2><span class="num">8</span>How this list was made</h2>
+  <h2><span class="num">7</span>How this list was made</h2>
   <table>
     <tr><th>Source</th><th>Matching titles</th><th>Status</th></tr>
     {% for name, s in sources.items() %}<tr><td>{{ name }}</td><td>{{ s.count }}</td><td class="small">{{ ("skipped — " ~ s.skipped) if s.skipped else (s.error or "ok") }}</td></tr>{% endfor %}
   </table>
   <p class="small" style="margin-top:8px">Filtered out: {% for k, v in dropped.items() %}{{ v }} {{ k }}{{ ", " if not loop.last }}{% else %}nothing{% endfor %}.
   {{ counts.seen_before }} jobs were already in earlier briefings.</p>
+  <p class="small"><b>How the score works</b> (standard rating, no AI): skills 0–45 for the share of your listed skills the posting asks for; minus 6 for each listed gap it asks for (up to 3); level 0–15 (less if it wants more years than you have); {{ auth }} evidence 0–20; details 0–20 (salary, posted in the last few days, full description, work mode stated). 85+ strong, 70–84 good, 50–69 stretch, under 50 weak.</p>
   {% if no_sponsor %}<p class="small"><b>Postings that said they won't sponsor</b> (hidden): {% for j in no_sponsor[:12] %}{{ j.company }} — {{ j.title }}{{ "; " if not loop.last }}{% endfor %}{% if no_sponsor|length > 12 %} … and {{ no_sponsor|length - 12 }} more{% endif %}.</p>{% endif %}
   <p class="small">{{ b.footer or "H-1B evidence comes from USCIS's H-1B Employer Data Hub (" ~ h1b_years ~ ") and from each posting's own wording. Always confirm with the recruiter that they support an H-1B transfer." }}</p>
 </div>
 
 {% if a.bottom_line %}<div class="bottom"><b>Bottom line.</b> {{ a.bottom_line }}</div>{% endif %}
-<p class="small">Job Portal v{{ version }} · {{ run_name }}{% if cost_usd %} · Claude cost ≈ ${{ "%.2f"|format(cost_usd) }}{% endif %}</p>
+<p class="small">Job Portal v{{ version }} · {{ run_name }}</p>
 </div></body>
 </html>
