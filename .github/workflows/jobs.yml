@@ -20,14 +20,6 @@ name: Job Briefing
 run-name: ${{ inputs.no_ai && 'Job Briefing (test run)' || 'Job Briefing' }}
 
 on:
-  schedule:
-    # GitHub cron is UTC only and has no daylight saving, and scheduled triggers can arrive late or not at all.
-    # So: every 30 minutes (at :07/:37, avoiding the busy top of the hour) from 13:07 to 15:37 UTC, which covers
-    # 6:00–7:59am PT in both summer (PDT) and winter (PST). Then backups every two hours until 22:07 UTC
-    # (2–3pm PT) in case the morning ones are dropped. The gate below runs only the first one that arrives
-    # between 6:00am and 8:00pm PT, so a trigger GitHub delivers hours late still produces the day's briefing.
-    - cron: "7,37 13-15 * * 1-5"
-    - cron: "7 16,18,20,22 * * 1-5"
   workflow_dispatch:
     inputs:
       no_ai:
