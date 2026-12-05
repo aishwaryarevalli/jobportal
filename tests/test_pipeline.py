@@ -613,12 +613,23 @@ def test_your_search_rules():
             "Associate Data Scientist", "Data Scientist", "Data Scientist II", "Software Engineer",
             "Software Engineer II", "Software Engineer - New Grad", "Associate Software Engineer",
             "Software Development Engineer", "SDE I", "SDE-1", "Software Developer", "Software Engineer, Data Platform",
-            "Data Engineering Analyst"]
+            "Data Engineering Analyst", "Analytics Engineer", "Big Data Engineer", "ETL Developer",
+            "Data Platform Engineer", "Data Integration Engineer", "Business Intelligence Engineer", "BI Engineer",
+            "Machine Learning Engineer", "ML Engineer I", "AI/ML Engineer", "AI Engineer", "Applied Scientist",
+            "Machine Learning Scientist", "Decision Scientist", "Backend Engineer", "Back-End Developer",
+            "Frontend Engineer", "Full Stack Developer", "Full-Stack Engineer", "Web Developer",
+            "Application Developer", "Mobile Engineer", "iOS Developer", "Android Engineer", "Python Developer",
+            "Java Engineer", ".NET Developer", "C# Developer", "C++ Engineer", "Golang Developer",
+            "Programmer Analyst", "Member of Technical Staff", "Associate Member of Technical Staff", "SDET",
+            "SDET II", "Junior Full Stack Developer"]
     drop = ["Senior Data Engineer", "Sr. Software Engineer", "Staff Software Engineer", "Lead Data Scientist",
             "Principal Data Scientist", "Software Engineering Manager", "Software Engineer III", "SDE III",
             "Software Engineer 3", "Software Engineering Intern", "Data Science Intern", "Data Engineer Co-op",
-            "Data Architect", "Data Analyst", "Machine Learning Engineer", "Salesforce Developer",
-            "Software Engineer (Contract)", "QA Analyst", "Director of Data Science"]
+            "Data Architect", "Data Analyst", "Salesforce Developer", "Software Engineer (Contract)", "QA Analyst",
+            "Director of Data Science", "Senior Machine Learning Engineer", "Lead Backend Engineer",
+            "Staff Full Stack Engineer", "Applied Scientist Intern", "Principal Member of Technical Staff",
+            "DevOps Engineer", "Site Reliability Engineer", "Solutions Engineer", "Sales Engineer",
+            "Business Intelligence Analyst", "Data Science Manager", "iOS Engineer III", "Network Engineer"]
     assert [t for t in keep if not title_ok(t, s)] == []
     assert [t for t in drop if title_ok(t, s)] == []
 

@@ -23,7 +23,7 @@ search:
     - "entry level data engineer"
     - "junior data engineer"
     - "entry level data scientist"
-    - "junior data scientist"
+    - "entry level machine learning engineer"
     - "entry level software engineer"
     - "new grad software engineer"
     - "software development engineer I"
@@ -32,13 +32,22 @@ search:
                                    # dropped unless CONTRACTOR is listed; see employment_kind() in jobportal/screen.py
   # A job title must match `title_must_match`, `title_role` AND `title_seniority`, and must NOT match
   # `title_exclude`. (Python regular expressions, case-insensitive.)
-  # Roles: data engineer, data scientist, software engineer / developer, SDE
-  title_must_match: '\bdata engineer(ing)?\b|\bdata scientist\b|\bsoftware (development |dev )?engineer(ing)?\b|\bsoftware developer\b|\bsde\b|\bswe\b'
+  # Roles, with the titles that fall under them:
+  #  data engineer   data engineer, analytics engineer, big data / ETL / data platform / pipeline / integration /
+  #                  warehouse / infrastructure engineer or developer, business intelligence (BI) engineer
+  #  data scientist  data scientist, data science, machine learning / ML engineer or scientist, AI engineer,
+  #                  applied scientist, decision scientist
+  #  software eng.   software engineer / developer / development engineer, SWE, backend, frontend, full-stack, web,
+  #                  application, mobile / iOS / Android, Python / Java / Go / .NET / C# / C++ / Scala / Node / React
+  #                  developer or engineer, programmer analyst, member of technical staff (MTS)
+  #  SDE             SDE, SDET
+  # Not included (different roles): data analyst, DevOps / SRE, QA tester, solutions / sales engineer.
+  title_must_match: '\bdata (engineer(ing)?|scientists?|science)\b|\banalytics engineer|\bbig data (engineer|developer)|\betl (developer|engineer)|\bdata (platform|pipeline|integration|warehouse|warehousing|infrastructure) (engineer|developer)|\bbusiness intelligence engineer|\bbi engineer|\b(machine learning|ml|ai/ml|ai|ml/ai) (engineer|scientist)|\bapplied (ml |machine learning |ai )?scientist|\bdecision scientist|\bsoftware (development |dev )?engineer(ing)?\b|\bsoftware developer|\bsde\b|\bsdet\b|\bswe\b|\b(back|front)[- ]?end (engineer|developer)|\bfull[- ]?stack (engineer|developer)|\bweb (developer|engineer)|\bapplications? (developer|engineer)|\b(mobile|ios|android) (engineer|developer)|(?:\b(?:python|java|golang|go|scala|react|node(?:\.js)?)|\.net|c#|c\+\+) (developer|engineer)|\bprogrammer analyst|\bmember of (the )?technical staff\b|\bmts\b'
   title_role: '.'                  # any (the role is already in title_must_match)
   title_seniority: '.'             # any level that title_exclude doesn't drop
   # Entry level to 3 years: senior / lead / staff / principal / manager titles, level III and above, and internships,
   # co-ops and contract roles are skipped. Level I, II, associate, junior, new grad and plain titles are kept.
-  title_exclude: '\b(senior|sr\.?|snr|staff|principal|lead|manager|management|director|head of|vp|vice president|chief|architect|distinguished|fellow|intern(ship)?s?|co-?op|apprentice(ship)?|contract(or)?|part[- ]time|iii|iv|v|vi)\b|\b(engineer|scientist|developer|sde)\s*-?\s*[3-9]\b|\bl[5-9]\b'
+  title_exclude: '\b(senior|sr\.?|snr|(?<!technical )staff|principal|lead|manager|management|director|head of|vp|vice president|chief|architect|distinguished|fellow|intern(ship)?s?|co-?op|apprentice(ship)?|contract(or)?|part[- ]time|iii|iv|v|vi)\b|\b(engineer|scientist|developer|sde)\s*-?\s*[3-9]\b|\bl[5-9]\b'
   max_years_required: 3            # drop postings that ask for more years of experience than this
   max_age_days: 30                 # ignore postings older than this
   exclude_companies: []            # e.g. a company you don't want to see

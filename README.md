@@ -141,14 +141,24 @@ sites listing it (e.g. *via LinkedIn · also on Dice, Glassdoor*).
 
 ## Which roles
 
-**Data engineer, data scientist, software engineer / developer and SDE, entry level to 3 years.** Search phrases:
-entry level / junior data engineer, entry level / junior data scientist, entry level / new grad / associate software
-engineer, software development engineer I. A title must name one of those roles (`search.title_must_match`).
+**Data engineer, data scientist, software engineer / developer and SDE, entry level to 3 years**, including the
+titles that fall under them (`search.title_must_match`):
+
+| Role | Titles kept |
+|---|---|
+| Data engineer | data engineer, analytics engineer, big data / ETL / data platform / pipeline / integration / warehouse / infrastructure engineer or developer, BI engineer |
+| Data scientist | data scientist, data science, machine learning / ML engineer or scientist, AI engineer, applied scientist, decision scientist |
+| Software engineer | software engineer / developer / development engineer, SWE, backend, frontend, full-stack, web, application, mobile / iOS / Android, Python / Java / Go / .NET / C# / C++ / Scala / Node / React developer or engineer, programmer analyst, member of technical staff |
+| SDE | SDE, SDET |
+
+Search phrases: entry level / junior data engineer, entry level data scientist, entry level machine learning engineer,
+entry level / new grad / associate software engineer, software development engineer I. Career sites are read in full,
+so every title above is caught there whatever the phrases.
 Kept: plain titles, level I and II, associate, junior, new grad. Skipped (`search.title_exclude`): senior, staff,
 principal, lead, manager, director, architect, level III and above, internships, co-ops and contract roles. A posting
 that asks for more than 3 years of experience is dropped (`search.max_years_required`; a range like "2–4 years"
-counts from its lower end). Related titles such as machine learning engineer or data analyst are not included; add
-them to `title_must_match` if you want them.
+counts from its lower end). Not included, as different roles: data analyst, DevOps / SRE, QA tester, solutions /
+sales engineer.
 
 ## Locations
 
