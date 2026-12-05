@@ -1,4 +1,6 @@
-"""Made-up jobs for `--demo` runs: exercises every filter and the whole layout with no network and no cost."""
+"""Made-up jobs for `--demo` runs (jobs(), h1b_index(): entry-level data / software roles, matching
+config/settings.yaml) and for the unit tests (example_jobs(), example_h1b_index(): the fixed Salesforce example in
+tests/fixtures). No network, no cost."""
 from __future__ import annotations
 
 from datetime import date, timedelta
@@ -19,7 +21,8 @@ def _j(today, n, title, company, location, extra="", days=1, via="LinkedIn", **k
             "via": via, "also_via": kw.pop("also_via", []), **kw}
 
 
-def jobs(today: date | None = None, profile: str | None = None) -> list[dict]:
+def example_jobs(today: date | None = None, profile: str | None = None) -> list[dict]:
+    """The test example's jobs (senior Salesforce roles; see tests/fixtures/example_settings.yaml)."""
     d = today or date.today()
     if profile == "partner":
         return partner_jobs(d)
@@ -76,8 +79,53 @@ def partner_jobs(d: date) -> list[dict]:
     ]
 
 
-def h1b_index() -> H1BIndex:
+def example_h1b_index() -> H1BIndex:
     rows = {normalize(n): {"name": n, "initial": i, "continuing": c, "denials": 1, "_best": i + c}
             for n, i, c in [("ACME ANALYTICS INC", 40, 210), ("INITECH LLC", 3, 18), ("NORTHWIND HEALTH CORP", 2, 9),
                             ("UMBRELLA CORPORATION", 12, 50)]}
+    return H1BIndex(rows, [2021, 2022, 2023])
+
+
+_DATA = ("Join our data platform team as a {title}. You'll build batch and streaming pipelines in Python and SQL, "
+         "model data in Snowflake, orchestrate with Airflow, and work with Spark on AWS. {extra}")
+_SWE = ("We're hiring a {title} to build backend services in Java and Python, design REST APIs, write unit tests, "
+        "and ship with Git and CI/CD on AWS. Computer science fundamentals (data structures, algorithms). {extra}")
+
+
+def jobs(today: date | None = None, profile: str | None = None) -> list[dict]:
+    """--demo jobs for the real settings: kept, and dropped by each rule."""
+    d = today or date.today()
+
+    def j(n, title, company, location, desc, extra="", **kw):
+        return {"key": f"jsearch:new{n}", "source": "jsearch", "title": title, "company": company, "location": location,
+                "locations": kw.pop("locations", [location]), "remote": kw.pop("remote", False), "country": "US",
+                "url": f"https://example.com/jobs/new-{n}", "description": desc.format(title=title, extra=extra),
+                "posted": (d - timedelta(days=kw.pop("days", 1))).isoformat(), "salary": kw.pop("salary", None),
+                "via": kw.pop("via", "LinkedIn"), "also_via": kw.pop("also_via", []), **kw}
+    return [
+        j(1, "Data Engineer I", "Acme Analytics", "Austin, TX", _DATA, "0-2 years of experience. New grads welcome.",
+          salary="$95k–$115k/yr", also_via=["Glassdoor"]),
+        j(2, "Software Development Engineer", "Northwind Health", "Seattle, WA", _SWE,
+          "1+ years of experience. We participate in E-Verify.", via="Indeed"),
+        j(3, "Associate Data Scientist", "Globex Consulting", "Remote", _DATA,
+          "Python, SQL, statistics and machine learning. Visa sponsorship is available.", remote=True, locations=[]),
+        j(4, "Software Engineer - New Grad", "Initech", "San Francisco, CA", _SWE, "2026 graduates.", via="Dice",
+          salary="$130k–$150k/yr"),
+        j(5, "Software Engineer II", "Umbrella Corp", "Chicago, IL", _SWE, "2-3 years of experience.", via="ZipRecruiter"),
+        # dropped:
+        j(6, "Senior Data Engineer", "Acme Analytics", "Austin, TX", _DATA, "6+ years of experience."),
+        j(7, "Software Engineer", "Hooli", "Denver, CO", _SWE, "5+ years of professional experience."),
+        j(8, "Data Scientist", "Vandelay", "Boston, MA", _DATA, "Must be authorized to work without sponsorship."),
+        j(9, "Software Engineer", "Contoso", "Dallas, TX", _SWE, "H-1B transfers only."),
+        j(10, "Software Engineering Intern", "Initech", "Austin, TX", _SWE),
+        j(11, "Data Engineer", "Tiny Startup", "Miami, FL", _DATA, "Join a 5-person team."),  # no sponsor evidence
+        j(12, "Software Engineer", "Fabrikam", "Toronto, Ontario, Canada", _SWE, country="CA"),
+    ]
+
+
+def h1b_index() -> H1BIndex:
+    """--demo USCIS data: new (initial) and continuing approvals per employer."""
+    rows = {normalize(n): {"name": n, "initial": i, "continuing": c, "denials": 1, "_best": i + c}
+            for n, i, c in [("ACME ANALYTICS INC", 40, 210), ("NORTHWIND HEALTH CORP", 12, 30), ("INITECH LLC", 3, 18),
+                            ("UMBRELLA CORPORATION", 1, 50), ("CONTOSO LTD", 0, 25)]}
     return H1BIndex(rows, [2021, 2022, 2023])

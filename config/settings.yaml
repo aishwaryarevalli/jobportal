@@ -1,6 +1,7 @@
 # =============================================================================
 #  Job Portal — daily job briefing settings
-#  Everything you might want to change lives here. Secrets live in .env.
+#  Search: entry-level (0–3 years) data engineer / data scientist / software engineer / SDE jobs, anywhere in the US,
+#  only at companies with evidence of sponsoring NEW H-1B petitions (you're on OPT). Secrets live in .env.
 #  Jobs are rated against skills.have / skills.gaps below (no AI, no resume file needed).
 # =============================================================================
 
@@ -16,40 +17,37 @@ app:
 # What you are looking for
 # -----------------------------------------------------------------------------
 search:
-  # Search phrases sent to Google for Jobs
-  queries:                         # each one is 1 JSearch request per run (free plan: 200/month, shared with profiles)
-    - "senior salesforce developer"
-    - "senior salesforce engineer"
-    - "salesforce technical lead"
-    - "staff salesforce engineer"
-    - "salesforce engineering manager"
-  # "lead salesforce developer" and "staff salesforce developer" were dropped to make room for a second profile;
-  # Google still returns those titles for the phrases above, and the title rules below still accept them.
+  # Search phrases sent to Google for Jobs. Each is 1 JSearch request per run: 8 x ~22 weekdays = ~176 of the
+  # free plan's 200 a month. Career sites are read in full anyway, so they aren't limited by these phrases.
+  queries:
+    - "entry level data engineer"
+    - "junior data engineer"
+    - "entry level data scientist"
+    - "junior data scientist"
+    - "entry level software engineer"
+    - "new grad software engineer"
+    - "software development engineer I"
+    - "associate software engineer"
   employment_types: [FULLTIME]     # FULLTIME / PARTTIME / CONTRACTOR to keep (empty = any). Contract roles are
                                    # dropped unless CONTRACTOR is listed; see employment_kind() in jobportal/screen.py
   # A job title must match `title_must_match`, `title_role` AND `title_seniority`, and must NOT match
   # `title_exclude`. (Python regular expressions, case-insensitive.)
-  title_must_match: '\b(salesforce|sfdc|force\.com|apex|lwc)\b'
-  title_role: '\b(developer|engineer|lead|architect|programmer|devops|manager)\b'
-  # senior and above only: a plain "Salesforce Developer" / "Engineer II" is skipped
-  title_seniority: '\b(senior|sr\.?|snr|lead|staff|principal|architect|manager|iii|iv)\b|tech(nical)? lead'
-  # Managers: first-line engineering / development managers are kept (incl. "Associate Manager"); senior management
-  # and non-engineering managers (product, project, program, account, sales, marketing…) are skipped.
-  title_exclude: '\b(intern(ship)?|junior|jr\.?|entry[- ]level|apprentice|graduate|director|vp|vice president|head of|chief|recruiter|account executive|sales rep|trainer|instructor|tutor|qa|quality assurance|tester|test automation)\b|\bassociate\b(?! (engineering |development |technical )?manager)|\b(senior|sr\.?|general|product|project|program|account|sales|marketing|operations|customer success|partner|territory|community|office|hr|talent|channel|release|business|business systems|delivery|admin(istrator)?|crm admin) manager\b|\b(developer|engineer)\s+(i|ii|1|2)\b(?!i)'
+  # Roles: data engineer, data scientist, software engineer / developer, SDE
+  title_must_match: '\bdata engineer(ing)?\b|\bdata scientist\b|\bsoftware (development |dev )?engineer(ing)?\b|\bsoftware developer\b|\bsde\b|\bswe\b'
+  title_role: '.'                  # any (the role is already in title_must_match)
+  title_seniority: '.'             # any level that title_exclude doesn't drop
+  # Entry level to 3 years: senior / lead / staff / principal / manager titles, level III and above, and internships,
+  # co-ops and contract roles are skipped. Level I, II, associate, junior, new grad and plain titles are kept.
+  title_exclude: '\b(senior|sr\.?|snr|staff|principal|lead|manager|management|director|head of|vp|vice president|chief|architect|distinguished|fellow|intern(ship)?s?|co-?op|apprentice(ship)?|contract(or)?|part[- ]time|iii|iv|v|vi)\b|\b(engineer|scientist|developer|sde)\s*-?\s*[3-9]\b|\bl[5-9]\b'
+  max_years_required: 3            # drop postings that ask for more years of experience than this
   max_age_days: 30                 # ignore postings older than this
-  exclude_companies:               # e.g. your current employer
-    - "Pinnacle Systems"
+  exclude_companies: []            # e.g. a company you don't want to see
 
 location:
-  allowed_work_modes: []           # e.g. [Remote] to keep only remote jobs (empty = any: Remote, Hybrid, On-site)
-  allow_remote: true               # US-remote jobs count as "anywhere in the US", wherever the company is
-  # A job is dropped when every place it lists is in one of these states (remote jobs are kept).
-  exclude_states: ["CA"]
-  # Place names that mean the same, for locations given without a state (only checked when no state is named)
-  exclude_areas: ["California", "Bay Area", "Silicon Valley", "Southern California", "SoCal", "NorCal",
-                  "San Francisco", "San Jose", "Oakland", "Palo Alto", "Mountain View", "Sunnyvale", "Santa Clara",
-                  "Cupertino", "Menlo Park", "Redwood City", "San Mateo", "Pleasanton", "Los Angeles", "Santa Monica",
-                  "Irvine", "San Diego", "Sacramento"]
+  allowed_work_modes: []           # any: Remote, Hybrid, On-site (e.g. [Remote] for remote only)
+  allow_remote: true               # US-remote jobs count as "anywhere in the US"
+  exclude_states: []               # anywhere in the US (e.g. ["CA"] to skip California-only jobs)
+  exclude_areas: []
 
 h1b:
   # opt = on (STEM) OPT, needs a NEW H-1B petition (lottery): transfers don't count, "no OPT" postings are dropped,
@@ -67,7 +65,7 @@ h1b:
   min_approvals: 5                 # h1b mode: employer counts as an H-1B sponsor at this many approvals in those years
   min_approvals_loose: 10          # ...when only a longer USCIS name matched ("Acme" ~ "ACME HOLDINGS GROUP"):
                                    # small numbers on a loose match are usually a different company
-  show_unverified: false           # list jobs with no H-1B evidence either way? (false = only count them)
+  show_unverified: false           # false: jobs without H-1B sponsorship evidence are never shown (only counted)
   aliases:                         # company name in job postings -> its legal name in the USCIS data
     Elastic: "ELASTICSEARCH INC"
   # The posting's own words (title + description) decide first: a posting that says it won't sponsor, wants US
@@ -153,73 +151,48 @@ sources:
       max_employers: 6000  # biggest first; keeps the weekly scan to roughly 10-20 minutes
       max_age_days: 7      # rescan when the list is this old
       workers: 24
-    companies:             # extra companies to always check (EXAMPLES; the scan finds most big sponsors itself)
-      - {name: "Stripe", ats: greenhouse, board: stripe}
-      - {name: "Databricks", ats: greenhouse, board: databricks}
-      - {name: "Airbnb", ats: greenhouse, board: airbnb}
-      - {name: "GitLab", ats: greenhouse, board: gitlab}
-      - {name: "Figma", ats: greenhouse, board: figma}
-      - {name: "Palantir Technologies", ats: lever, board: palantir}
-      - {name: "Spotify", ats: lever, board: spotify}
-      - {name: "Ramp", ats: ashby, board: ramp}
-      - {name: "Notion", ats: ashby, board: notion}
-      - {name: "Visa", ats: smartrecruiters, board: Visa}
+    companies: []          # extra companies to always check, e.g.  - {name: "Stripe", ats: greenhouse, board: stripe}
+                           # (find a board with: python scripts/find_board.py "Company Name")
 
 # -----------------------------------------------------------------------------
 # Your skills: used for the pre-rank and the rating (points for skills from your resume that a posting asks for)
 # -----------------------------------------------------------------------------
 skills:
-  have:   # regex: weight   (things on your resume, its certifications, and skills you confirmed)
-    'lightning web components?|\blwc\b': 3
-    '\bapex\b': 3
-    '\baura\b|lightning components?': 2
-    'visualforce': 1
-    '\bsoql\b|\bsosl\b': 1
-    'triggers?': 1
-    'batch (apex|classes|jobs)': 1
-    'rest(ful)? api|soap|web services?|integration': 2
-    'sales cloud': 2
-    'service cloud': 2
-    'community cloud|experience cloud': 1
-    'gearset|flosum|change sets|\bant\b|ci/cd|devops': 1
+  # PLACEHOLDER skills for these roles — replace with what's actually on your resume (regex: weight, 1–3).
+  have:
+    '\bpython\b': 3
+    '\bsql\b': 3
+    '\bjava\b': 2
+    'data structures|algorithms': 2
     '\bgit(hub)?\b': 1
-    'boomi|middleware': 1
-    'mulesoft': 2
-    'platform events?|change data capture|\bcdc\b': 2
-    'salesforce dx|\bsfdx\b|source[- ]driven': 2
-    'platform developer (i|ii|1|2)\b|\bpd ?(1|2|i|ii)\b|application architect|data architect|sharing and visibility': 2
-    'conga|docusign': 1
-    '\baws\b|lambda': 1
-    '\bai\b|\bllm|\bmcp\b|\brag\b': 1
-    'technical lead|tech lead|lead (a )?team|mentor': 1
-  gaps:   # common Salesforce asks that are NOT on your resume — flagged so you can see the gap
-    - CPQ
-    - Revenue Cloud
-    - Marketing Cloud
-    - Data Cloud
-    - Agentforce
-    - OmniStudio
-    - Vlocity
-    - Field Service
-    - Health Cloud
-    - Financial Services Cloud
-    - Commerce Cloud
-    - Copado
-    - Heroku
+    '\baws\b|amazon web services': 2
+    '\bspark\b|pyspark': 2
+    '\bpandas\b|numpy': 1
+    'machine learning|scikit-learn|\bml\b': 2
+    'statistics|statistical': 1
+    'rest(ful)? api': 1
+    'etl|elt|data pipelines?': 2
+    '\blinux\b': 1
+  gaps:   # common asks that are NOT on your resume — flagged so you can see the gap (PLACEHOLDER: edit)
+    - Kubernetes
+    - Scala
+    - Kafka
+    - Go
+    - C++
 
 # -----------------------------------------------------------------------------
 # Standard rating (no AI, no API key, no cost) — see jobportal/rating.py for how the score is built
 # -----------------------------------------------------------------------------
 rating:
-  max_jobs: 30                   # at most this many new jobs are rated and shown in full each run (best pre-ranked first)
-  years_experience:              # your years of experience, e.g. 8; jobs asking for more lose level points (blank = don't check)
+  max_jobs: 40                   # at most this many new jobs are rated and shown in full each run (best pre-ranked first)
+  years_experience:              # your years of experience, e.g. 1; jobs asking for more lose level points (blank = don't check)
 
 # -----------------------------------------------------------------------------
 # Report wording (a profile overrides these for its own report)
 # -----------------------------------------------------------------------------
 briefing:
-  kicker: "Salesforce jobs at companies that sponsor new H-1Bs (for OPT) · outside California · via Google Jobs + career sites"
-  job_noun: "Salesforce job"
+  kicker: "Entry-level data & software jobs (0–3 yrs) · anywhere in the US · companies that sponsor new H-1Bs (OPT) · via Google Jobs + career sites"
+  job_noun: "job"
   auth_label: "H-1B"
   evidence_label: "with H-1B sponsorship evidence"
   restricted_label: "said no sponsorship / no OPT"

@@ -73,13 +73,14 @@ def _merge(base: dict, over: dict) -> dict:
     return out
 
 
-def load_settings(path: str | os.PathLike | None = None, profile: str | None = None) -> Settings:
+def load_settings(path: str | os.PathLike | None = None, profile: str | None = None,
+                  profiles_dir: str | os.PathLike | None = None) -> Settings:
     """config/settings.yaml, plus config/profiles/<profile>.yaml on top when a profile is given."""
     p = Path(path) if path else DEFAULT_SETTINGS
     with open(p, "r", encoding="utf-8") as fh:
         data = yaml.safe_load(fh)
     if profile:
-        prof = PROFILES_DIR / f"{profile}.yaml"
+        prof = Path(profiles_dir or PROFILES_DIR) / f"{profile}.yaml"
         if not prof.exists():
             raise FileNotFoundError(f"No such profile: {prof}")
         with open(prof, "r", encoding="utf-8") as fh:

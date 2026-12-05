@@ -10,8 +10,8 @@
 #  - Secrets (repo Settings -> Secrets and variables -> Actions): GMAIL_ADDRESS, GMAIL_APP_PASSWORD, EMAIL_TO and
 #    RAPIDAPI_KEY (Google Jobs via JSearch). They never appear in the logs. Jobs are rated by fixed rules
 #    (jobportal/rating.py): no AI, no Anthropic key, no resume secret.
-#  - Two briefings run one after the other: the main profile (config/settings.yaml) and the partner
-#    profile (config/profiles/partner.yaml). Either one failing doesn't stop the other.
+#  - One briefing (config/settings.yaml). A second person's briefing can be added as a profile
+#    (config/profiles/<name>.yaml) with its own "python run.py --profile <name>" step.
 #  - Which jobs were already shown (seen_jobs.csv) and the USCIS files are kept on the
 #    `job-data` branch; commits there go through the GitHub API, so they are signed and show Verified.
 #  - The HTML + PDF of each run are attached to the run as downloadable artifacts.
@@ -115,14 +115,6 @@ jobs:
           TZ: America/Los_Angeles
         run: python run.py ${{ inputs.no_ai && '--no-ai' || '' }}
 
-      - name: Run the partner briefing
-        if: always() && steps.gate.outputs.go == 'true'
-        env:
-          JOBPORTAL_OUTPUT_DIR: out
-          JOBPORTAL_CHROME_FLAGS: "--no-sandbox"
-          TZ: America/Los_Angeles
-        run: python run.py --profile partner ${{ inputs.no_ai && '--no-ai' || '' }}
-
       - name: Keep the HTML + PDF with this run
         if: always() && steps.gate.outputs.go == 'true'
         uses: actions/upload-artifact@v4
@@ -131,8 +123,6 @@ jobs:
           path: |
             out/*.html
             out/*.pdf
-            out/partner/*.html
-            out/partner/*.pdf
           retention-days: 90
           if-no-files-found: warn
 

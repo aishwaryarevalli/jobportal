@@ -1,17 +1,16 @@
 # 💼 Job Portal — daily job briefing
 
-> Setting this up in your own GitHub account? Follow **SETUP.md**. The config in this repo is a worked
-> example (a senior Salesforce developer who needs H-1B sponsorship, plus a part-time "partner" profile) —
-> you will replace the searches, rules and skills with your own.
+> Setting this up in your own GitHub account? Follow **SETUP.md**.
 
-Every weekday morning it finds **new Senior / Lead Salesforce Developer jobs in the US, outside California,
-at employers that sponsor H-1B visas**, from Google Jobs (which covers LinkedIn, Dice, Glassdoor and more). Each one is rated against your skills by fixed rules (no AI, no API key, no cost).
-You get a PDF by email.
+Every weekday morning it finds **new entry-level (0–3 years) data engineer, data scientist, software engineer and
+SDE jobs anywhere in the US, only at companies with evidence of sponsoring new H-1B petitions** (set up for someone
+on OPT), from Google Jobs (which covers LinkedIn, Dice, Glassdoor, Indeed and more) and straight from company career
+sites. Each one is rated against your skills by fixed rules (no AI, no API key, no cost). You get a PDF by email.
 
 ```
 collect   Google for Jobs (JSearch API): LinkedIn · Dice · Glassdoor · Indeed · ZipRecruiter · company sites
           + company career sites you list (Greenhouse · Lever · Ashby · SmartRecruiters feeds, no key)
-screen    title → company → age → location (US, not California; remote is fine) → H-1B → duplicates
+screen    title → company → age → years asked (≤3) → location (US) → new-H-1B evidence → duplicates
 new only  jobs already shown in an earlier briefing are skipped (data/seen_jobs.csv)
 rate      fit score 0–100 (standard rating, no AI), why you fit, gaps, level check, H-1B note, resume tips
 deliver   Job Matches YYYY-MM-DD HH-MM-SS.html + .pdf  →  Gmail
@@ -136,51 +135,39 @@ Salary comes from Google or the career site's own pay range when there is one, o
 stated in the posting ("Not stated" when there is none). Each job shows the site it was found on and any other
 sites listing it (e.g. *via LinkedIn · also on Dice, Glassdoor*).
 
-* **Free Basic plan:** 200 requests/month. A weekday run uses 8 (5 for the main briefing, 3 for the partner profile; one per
-  search phrase, 10 jobs each), so about 176 a month, which leaves room for about 3 manual runs. More phrases or
+* **Free Basic plan:** 200 requests/month. A weekday run uses 8 (one per search phrase, 10 jobs each), so
+  about 176 a month, which leaves room for about 3 manual runs. More phrases or
   `sources.jsearch.num_pages` > 1 would go over the free limit (requests just stop; there's no charge).
 
 ## Which roles
 
-**Senior and above only**, plus first-line managers. Search phrases: senior / lead Salesforce developer, senior Salesforce
-engineer, Salesforce technical lead, staff Salesforce engineer / developer, Salesforce engineering manager. A title must
-name Salesforce (or SFDC / Apex / LWC), a role (developer, engineer, lead, architect, DevOps, manager) and a level
-(Senior, Sr, Lead, Staff, Principal, Architect, Manager, III/IV, Tech Lead). Plain "Salesforce Developer", "Engineer II",
-junior and associate roles are skipped. Engineering/development managers are kept, including "Associate Manager", but
-senior managers, directors, VPs and non-engineering managers (product, project, program, account, release, business
-systems…) are skipped. The rules are in `search:` in `config/settings.yaml`.
-* **No key, no jobs:** without the `RAPIDAPI_KEY` secret the run stops and emails you that the source was skipped.
+**Data engineer, data scientist, software engineer / developer and SDE, entry level to 3 years.** Search phrases:
+entry level / junior data engineer, entry level / junior data scientist, entry level / new grad / associate software
+engineer, software development engineer I. A title must name one of those roles (`search.title_must_match`).
+Kept: plain titles, level I and II, associate, junior, new grad. Skipped (`search.title_exclude`): senior, staff,
+principal, lead, manager, director, architect, level III and above, internships, co-ops and contract roles. A posting
+that asks for more than 3 years of experience is dropped (`search.max_years_required`; a range like "2–4 years"
+counts from its lower end). Related titles such as machine learning engineer or data analyst are not included; add
+them to `title_must_match` if you want them.
 
 ## Locations
 
-US only. A job is dropped when every place it lists is in **California** (`location.exclude_states`). That
-covers "Irvine, CA", "Los Angeles, California" and bare names like "San Diego". A job that also lists another
-US city is kept, and so is a **remote** job, even when the company itself is in California.
+Anywhere in the US: on-site, hybrid or remote (`location.exclude_states` is empty). Jobs outside the US are dropped.
 
 ## Your skills
+
+**The skills in `config/settings.yaml` are placeholders for these roles** (Python, SQL, Java, Spark, AWS…) until
+you replace them with what's on your resume.
 
 The rating reads your skills from `skills.have` (with weights) and `skills.gaps` in `config/settings.yaml`, not from
 a resume file, so no resume secret is needed. When your resume changes, update those two lists.
 
-## Two briefings: main and partner
+## A second person's briefing (optional)
 
-The same code can run two briefings each weekday, one after the other, both emailed to the same inbox.
-The second one ("partner") is an example profile — edit it for a second person, or delete it and its
-workflow step to run only one:
-
-| | Main (`config/settings.yaml`) | Partner (`config/profiles/partner.yaml`) |
-|---|---|---|
-| Roles | Senior-and-above Salesforce roles, first-line managers | .NET/C# and QA roles for a returner, AI code evaluation, non-IT part-time remote work |
-| How full-time / part-time / contract is decided | The title when it says so ("Contract", "C2C", "Part-Time"…), then clear contract wording in the description ("12-month contract", "W2 contract", "Duration: 6 months"), then Google's job type | same |
-| Work mode | Anywhere in the US except California-only; remote, hybrid or on-site | Fully remote only |
-| Hours | **Full-time only** (no contract or part-time) | **Part-time only** (no contract or full-time) |
-| Work authorization | H-1B: needs sponsorship evidence | H-4 EAD: no sponsorship needed; only citizens / green-card / clearance jobs are dropped |
-| Searches per run | 5 | 3 |
-| Output / history | `data/` | `partner/data/` |
-
-A profile file holds only the settings that differ from `config/settings.yaml`; everything else is inherited.
-Run one locally with `python run.py --profile partner`. Together they use about 176 of the 200 free JSearch
-requests a month.
+The same code can run more than one briefing. Add `config/profiles/<name>.yaml` with only the settings that differ
+from `config/settings.yaml` (searches, skills, `h1b.mode`…), and a `python run.py --profile <name>` step in
+`.github/workflows/jobs.yml`. Its history is kept in its own `<name>/data/` folder. Keep all profiles' search phrases
+within the 200 free JSearch requests a month.
 
 ## Making it your own (`config/settings.yaml`)
 

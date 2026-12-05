@@ -3,6 +3,7 @@
   title    — Salesforce developer/engineer/lead titles, not junior/manager (search.title_* regexes)
   company  — drops search.exclude_companies (e.g. your current employer)
   age      — drops postings older than search.max_age_days
+  years    — drops postings that ask for more years of experience than search.max_years_required
   location — US only; drops jobs whose only locations are in location.exclude_states (California);
              US-remote jobs are kept
   H-1B     — drops postings that say they won't sponsor; tags the rest with the evidence
@@ -17,6 +18,7 @@ from collections import Counter
 from datetime import date, timedelta
 
 from jobportal.h1b import H1BIndex, normalize, text_signal
+from jobportal.rating import years_asked
 
 US_STATES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado",
@@ -208,6 +210,7 @@ def screen(jobs: list[dict], settings, h1b: H1BIndex | None, today: date | None 
     restricted = hb.get("restricted_patterns") or []
     allowed_modes = loc.get("allowed_work_modes") or []
     wanted_types = {t.upper() for t in s.get("employment_types") or []}
+    max_years = s.get("max_years_required")
 
     dropped: Counter = Counter()
     no_sponsor: list[dict] = []
@@ -222,6 +225,11 @@ def screen(jobs: list[dict], settings, h1b: H1BIndex | None, today: date | None 
         if job.get("posted") and job["posted"] < oldest.isoformat():
             dropped[f"older than {s.get('max_age_days', 30)} days"] += 1
             continue
+        if max_years is not None:
+            asked = years_asked(job.get("description") or "")
+            if asked is not None and asked > int(max_years):
+                dropped[f"asks for more than {max_years} years"] += 1
+                continue
         ok, why = location_check(job, excluded, bool(loc.get("allow_remote", True)))
         if not ok:
             dropped[why] += 1

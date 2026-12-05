@@ -17,9 +17,12 @@ SETUP.md for first-time setup.
   the weekly career-site scan of big H-1B sponsors, `jobportal/discover.py` — and run JSON), written by
   `scripts/push_job_data.py`. The PDF is emailed and attached to each run as an
   artifact (90 days).
-- TWO example briefings run each weekday: the main profile (`config/settings.yaml`) and a second profile
-  (`--profile partner`, `config/profiles/partner.yaml`). A profile file holds only the settings that
-  differ; everything else is inherited. Each profile has its own skills and its own data folder.
+- One briefing (`config/settings.yaml`): entry-level (0–3 years) data engineer / data scientist / software
+  engineer / SDE jobs, anywhere in the US, only at companies with new-H-1B-petition evidence (`h1b.mode: opt`,
+  mandatory). Extra people can be added as profiles (`config/profiles/<name>.yaml`, `--profile <name>`).
+- Unit tests use fixed fixtures (`tests/fixtures/example_settings.yaml`, `tests/fixtures/profiles/`, and
+  `demo.example_jobs()`), so changing `config/settings.yaml` never breaks them; `test_your_search_rules` checks the
+  real config.
 
 ## When asked…
 - **"run today's jobs"**: start the workflow (Actions → Job Briefing → Run workflow, or the

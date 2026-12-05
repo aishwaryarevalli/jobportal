@@ -16,8 +16,10 @@ from jobportal.report import email_body, render_briefing
 from jobportal.screen import ExcludedPlaces, location_check, place_is_us, screen, title_ok, work_mode
 from jobportal.sources import jsearch_job, salary_from_text
 
-S = load_settings()                      # your settings (h1b.mode: opt)
-S_H1B = load_settings()                  # the same, in H-1B-transfer mode, for the tests of that mode
+FIXTURES = Path(__file__).parent / "fixtures"
+EXAMPLE = FIXTURES / "example_settings.yaml"   # fixed example rules, so your own config never breaks these tests
+S = load_settings(EXAMPLE)                    # the example, in OPT mode
+S_H1B = load_settings(EXAMPLE)                # the same, in H-1B-transfer mode, for the tests of that mode
 S_H1B["h1b"] = {**S_H1B["h1b"], "mode": "h1b"}
 TODAY = date(2026, 10, 9)
 CA = ExcludedPlaces(S["location"]["exclude_states"], S["location"]["exclude_areas"])
@@ -100,7 +102,7 @@ def test_h1b_names_and_phrases():
 
 
 def test_screen_demo_jobs():
-    res = screen(demo.jobs(TODAY), S_H1B, demo.h1b_index(), TODAY)
+    res = screen(demo.example_jobs(TODAY), S_H1B, demo.example_h1b_index(), TODAY)
     kept = {j["company"]: j for j in res["jobs"]}
     assert set(kept) == {"Acme Analytics", "Northwind Health", "Globex Consulting", "Initech", "Brightline Software"}
     acme = kept["Acme Analytics"]
@@ -218,10 +220,10 @@ def test_full_time_part_time_contract():
 def test_partner_profile():
     """H-4 EAD: no sponsorship check, remote + part-time/contract only, no senior roles, citizens-only dropped."""
     from jobportal.config import load_settings as load
-    k = load(profile="partner")
+    k = load(EXAMPLE, "partner", FIXTURES / "profiles")
     assert k.profile == "partner" and k["h1b"]["mode"] == "ead" and k.output_dir.name == "partner"
     assert S["h1b"]["mode"] == "opt" and S.profile is None  # the main profile is untouched
-    res = screen(demo.jobs(TODAY, "partner"), k, None, TODAY)
+    res = screen(demo.example_jobs(TODAY, "partner"), k, None, TODAY)
     kept = {j["company"]: j for j in res["jobs"]}
     assert set(kept) == {"Brightpath Software", "Northwind Retail"}  # the AI evaluator role is a contract
     # "without sponsorship" is fine on an EAD; the job counts as open to them
@@ -248,7 +250,7 @@ def test_partner_profile():
 def test_history_marks_jobs_seen():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "seen.csv"
-        jobs = screen(demo.jobs(TODAY), S, demo.h1b_index(), TODAY)["jobs"]
+        jobs = screen(demo.example_jobs(TODAY), S, demo.example_h1b_index(), TODAY)["jobs"]
         seen = SeenJobs(path)
         new, old = seen.split(jobs)
         assert len(new) == 5 and not old
@@ -266,7 +268,7 @@ def test_history_marks_jobs_seen():
 
 
 def test_scores_join_back_and_render():
-    jobs = screen(demo.jobs(TODAY), S, demo.h1b_index(), TODAY)["jobs"]
+    jobs = screen(demo.example_jobs(TODAY), S, demo.example_h1b_index(), TODAY)["jobs"]
     to_ai = [j for j in jobs if j["sponsor"]["status"] != "unknown"]
     analysis = rating.rate(to_ai, S, TODAY)
     scored = rating.attach_scores(analysis, to_ai)
@@ -320,7 +322,7 @@ def test_standard_rating():
     assert rating.years_asked("You have 10+ years of Salesforce experience and 3 years leading teams.") == 10
     assert rating.years_asked("Experience: 5-7 years in Apex.") == 5
     senior = {**base, "description": base["description"] + " Requires 12+ years of experience."}
-    s2 = load_settings()
+    s2 = load_settings(EXAMPLE)
     s2["h1b"] = S_H1B["h1b"]
     s2["rating"] = {"years_experience": 8}
     stretch = rating.rate_job(senior, 1, s2, TODAY)
@@ -439,7 +441,7 @@ def test_career_sites():
             pass
 
         # both sources run side by side in collect(); JSearch without a key is skipped, careers still delivers
-        s2 = load_settings()
+        s2 = load_settings(EXAMPLE)
         s2["sources"] = {"jsearch": {"enabled": True}, "careers": {"enabled": True, **cfg}}
         found, status = sources.collect(s2, Secrets(), lambda t: title_ok(t, S["search"]))
         assert status["jsearch"]["skipped"] and status["careers"]["count"] == 5 and status["careers"]["checked"] == 6
@@ -535,7 +537,7 @@ def test_career_site_scan():
         assert discover.load(Path(tmp) / "nope.csv") == []
 
     # every profile reads the main profile's list
-    k = load_settings(profile="partner")
+    k = load_settings(EXAMPLE, "partner", FIXTURES / "profiles")
     assert discover.boards_path(k) == discover.boards_path(S) == S.output_dir / "data" / discover.BOARDS_FILE
 
 
@@ -560,7 +562,7 @@ def test_opt_mode():
         assert sig(yes) == "yes", yes
 
     # employer history: only new petitions count, and one is enough. ZERO NEW (0 new + 40 transfers) doesn't qualify.
-    idx = demo.h1b_index()
+    idx = demo.example_h1b_index()
     idx = H1BIndex({**idx.rows, normalize("ZERO NEW LLC"): {"name": "ZERO NEW LLC", "initial": 0, "continuing": 40,
                                                             "denials": 0},
                     normalize("ONE PETITION INC"): {"name": "ONE PETITION INC", "initial": 1, "continuing": 0,
@@ -600,3 +602,42 @@ def test_opt_mode():
     from jobportal import discover
     names = [n for n, _ in discover.employers(idx, 10, 10, new_only=True)]
     assert names == ["ACME ANALYTICS INC", "UMBRELLA CORPORATION"]
+
+
+def test_your_search_rules():
+    """config/settings.yaml: entry-level (0–3 years) data engineer / data scientist / software engineer / SDE jobs,
+    anywhere in the US, and only at companies with evidence of sponsoring NEW H-1B petitions."""
+    me = load_settings()
+    s = me["search"]
+    keep = ["Data Engineer", "Data Engineer I", "Junior Data Engineer", "Data Engineer - Entry Level",
+            "Associate Data Scientist", "Data Scientist", "Data Scientist II", "Software Engineer",
+            "Software Engineer II", "Software Engineer - New Grad", "Associate Software Engineer",
+            "Software Development Engineer", "SDE I", "SDE-1", "Software Developer", "Software Engineer, Data Platform",
+            "Data Engineering Analyst"]
+    drop = ["Senior Data Engineer", "Sr. Software Engineer", "Staff Software Engineer", "Lead Data Scientist",
+            "Principal Data Scientist", "Software Engineering Manager", "Software Engineer III", "SDE III",
+            "Software Engineer 3", "Software Engineering Intern", "Data Science Intern", "Data Engineer Co-op",
+            "Data Architect", "Data Analyst", "Machine Learning Engineer", "Salesforce Developer",
+            "Software Engineer (Contract)", "QA Analyst", "Director of Data Science"]
+    assert [t for t in keep if not title_ok(t, s)] == []
+    assert [t for t in drop if title_ok(t, s)] == []
+
+    # 0–3 years: more than 3 years asked is dropped; ranges count from their lower end
+    assert s["max_years_required"] == 3
+    # anywhere in the US, visa: new H-1B petition evidence is mandatory
+    assert me["location"]["exclude_states"] == [] and me["location"]["allowed_work_modes"] == []
+    hb = me["h1b"]
+    assert hb["mode"] == "opt" and hb["show_unverified"] is False and hb["min_new_petitions"] == 1
+    # the free JSearch plan: 200 requests a month over ~22 weekdays
+    assert len(s["queries"]) * int(me["sources"]["jsearch"].get("num_pages", 1)) * 22 <= 200
+
+    # end to end on the --demo jobs
+    res = screen(demo.jobs(TODAY), me, demo.h1b_index(), TODAY)
+    shown = {j["company"]: j for j in res["jobs"] if j["sponsor"]["status"] != "unknown"}
+    assert set(shown) == {"Acme Analytics", "Northwind Health", "Globex Consulting", "Initech", "Umbrella Corp"}
+    assert shown["Initech"]["location"] == "San Francisco, CA"  # California counts now
+    assert shown["Acme Analytics"]["title"] == "Data Engineer I"  # not the Senior one
+    assert [j["company"] for j in res["jobs"] if j["sponsor"]["status"] == "unknown"] == ["Tiny Startup"]  # hidden
+    d = res["dropped"]
+    assert d["asks for more than 3 years"] == 1 and d["title"] == 2 and d["says no sponsorship"] == 2
+    assert d["outside the US"] == 1

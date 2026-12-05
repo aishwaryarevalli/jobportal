@@ -1,5 +1,5 @@
 # =============================================================================
-#  Second profile ("partner") — an EXAMPLE briefing for a partner / someone returning to work:
+#  TEST FIXTURE (H-4 EAD mode and profiles). Second profile ("partner") — an EXAMPLE briefing for a partner / someone returning to work:
 #  part-time, fully remote, no sponsorship needed. Run with:  python run.py --profile partner
 #  Only the settings that differ from config/settings.yaml are here; everything else is inherited.
 #  Jobs are rated against this profile's skills.have / skills.gaps (no AI, no resume file needed).

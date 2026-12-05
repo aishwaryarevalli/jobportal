@@ -4,9 +4,9 @@ This code runs entirely on GitHub: a scheduled GitHub Actions workflow searches 
 screens the results against your rules, rates the new ones against your skills (fixed rules, no AI), and emails
 you a PDF briefing on weekday mornings. Nothing runs on your computer.
 
-**The config in this repo is a worked example** — a senior Salesforce developer in the US who needs
-H-1B sponsorship (`config/settings.yaml`), plus an optional second profile (`config/profiles/partner.yaml`)
-for a partner looking for part-time remote work. You will replace the searches, title rules and skills
+**The config in this repo** (`config/settings.yaml`) searches for entry-level (0–3 years) data engineer, data
+scientist, software engineer and SDE jobs anywhere in the US, at companies that sponsor new H-1B petitions (OPT).
+Adjust the searches, title rules and skills
 with your own; the machinery (screening, H-1B evidence check, dedupe, PDF, email) stays the same.
 
 ## What you need
@@ -40,9 +40,8 @@ with your own; the machinery (screening, H-1B evidence check, dedupe, PDF, email
    - `skills.have` / `skills.gaps` — your skills (used to pre-rank postings).
    - `briefing.candidate` — your work-authorization situation, in your own words.
    - `h1b.mode` — `h1b` if you need sponsorship evidence, `ead` if you have a work permit and don't.
-4. **The second profile (optional).** `config/profiles/partner.yaml` is a complete example of a second
-   person's briefing (own searches, own skills, own data). Edit it for your second person, or delete
-   the file **and** the "Run the partner briefing" step in `.github/workflows/jobs.yml`.
+4. **A second person (optional).** Add `config/profiles/<name>.yaml` with the settings that differ, and a
+   `python run.py --profile <name>` step in `.github/workflows/jobs.yml` (see README.md).
 5. **Add your secrets.** Repo → Settings → Secrets and variables → Actions → New repository secret:
    | Secret | Value |
    |---|---|
