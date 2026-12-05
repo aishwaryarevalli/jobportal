@@ -1,0 +1,218 @@
+# =============================================================================
+#  Job Portal — daily job briefing settings
+#  Everything you might want to change lives here. Secrets live in .env.
+#  Your resume lives in config/resume.md (never committed — see README).
+# =============================================================================
+
+app:
+  name: "Job Portal"
+  timezone: "America/Los_Angeles"
+  output_dir: "output"   # local runs only (cloud runs use JOBPORTAL_OUTPUT_DIR); data/ holds the JSON, seen-jobs list and cost log
+  filename_pattern: "Job Matches {date} {time}"
+  run_timeout_minutes: 20
+  stale_lock_minutes: 45
+
+# -----------------------------------------------------------------------------
+# What you are looking for
+# -----------------------------------------------------------------------------
+search:
+  # Search phrases sent to Google for Jobs
+  queries:                         # each one is 1 JSearch request per run (free plan: 200/month, shared with profiles)
+    - "senior salesforce developer"
+    - "senior salesforce engineer"
+    - "salesforce technical lead"
+    - "staff salesforce engineer"
+    - "salesforce engineering manager"
+  # "lead salesforce developer" and "staff salesforce developer" were dropped to make room for a second profile;
+  # Google still returns those titles for the phrases above, and the title rules below still accept them.
+  employment_types: [FULLTIME]     # FULLTIME / PARTTIME / CONTRACTOR to keep (empty = any). Contract roles are
+                                   # dropped unless CONTRACTOR is listed; see employment_kind() in jobportal/screen.py
+  # A job title must match `title_must_match`, `title_role` AND `title_seniority`, and must NOT match
+  # `title_exclude`. (Python regular expressions, case-insensitive.)
+  title_must_match: '\b(salesforce|sfdc|force\.com|apex|lwc)\b'
+  title_role: '\b(developer|engineer|lead|architect|programmer|devops|manager)\b'
+  # senior and above only: a plain "Salesforce Developer" / "Engineer II" is skipped
+  title_seniority: '\b(senior|sr\.?|snr|lead|staff|principal|architect|manager|iii|iv)\b|tech(nical)? lead'
+  # Managers: first-line engineering / development managers are kept (incl. "Associate Manager"); senior management
+  # and non-engineering managers (product, project, program, account, sales, marketing…) are skipped.
+  title_exclude: '\b(intern(ship)?|junior|jr\.?|entry[- ]level|apprentice|graduate|director|vp|vice president|head of|chief|recruiter|account executive|sales rep|trainer|instructor|tutor|qa|quality assurance|tester|test automation)\b|\bassociate\b(?! (engineering |development |technical )?manager)|\b(senior|sr\.?|general|product|project|program|account|sales|marketing|operations|customer success|partner|territory|community|office|hr|talent|channel|release|business|business systems|delivery|admin(istrator)?|crm admin) manager\b|\b(developer|engineer)\s+(i|ii|1|2)\b(?!i)'
+  max_age_days: 30                 # ignore postings older than this
+  exclude_companies:               # e.g. your current employer
+    - "Pinnacle Systems"
+
+location:
+  allowed_work_modes: []           # e.g. [Remote] to keep only remote jobs (empty = any: Remote, Hybrid, On-site)
+  allow_remote: true               # US-remote jobs count as "anywhere in the US", wherever the company is
+  # A job is dropped when every place it lists is in one of these states (remote jobs are kept).
+  exclude_states: ["CA"]
+  # Place names that mean the same, for locations given without a state (only checked when no state is named)
+  exclude_areas: ["California", "Bay Area", "Silicon Valley", "Southern California", "SoCal", "NorCal",
+                  "San Francisco", "San Jose", "Oakland", "Palo Alto", "Mountain View", "Sunnyvale", "Santa Clara",
+                  "Cupertino", "Menlo Park", "Redwood City", "San Mateo", "Pleasanton", "Los Angeles", "Santa Monica",
+                  "Irvine", "San Diego", "Sacramento"]
+
+h1b:
+  mode: h1b                        # h1b = needs H-1B sponsorship/transfer (checks below); ead = H-4 EAD, no sponsorship needed
+  # Employer H-1B history comes from USCIS's H-1B Employer Data Hub (approved petitions per employer).
+  # The newest yearly file USCIS publishes as a plain download is FY2023; the files are cached in data/h1b/.
+  years: [2021, 2022, 2023]
+  url: "https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-{year}.csv"
+  min_approvals: 5                 # employer counts as an H-1B sponsor at this many approvals in those years
+  min_approvals_loose: 10          # ...when only a longer USCIS name matched ("Acme" ~ "ACME HOLDINGS GROUP"):
+                                   # small numbers on a loose match are usually a different company
+  show_unverified: false           # list jobs with no H-1B evidence either way? (false = only count them)
+  aliases:                         # company name in job postings -> its legal name in the USCIS data
+    Elastic: "ELASTICSEARCH INC"
+  # The posting's own words (title + description) decide first: a posting that says it won't sponsor, wants US
+  # citizens / green-card holders only, or needs a clearance / Public Trust / DoD work is always dropped.
+  # A job is shown only with positive evidence: the posting says it sponsors, or the employer had at least
+  # min_approvals approved H-1B petitions in the USCIS data. Jobs with no evidence either way are counted, not shown.
+  # Phrases (regex) that welcome H-1B transfers — checked first, because a posting can say "transfers welcome,
+  # but we can't sponsor NEW petitions", which is fine for someone who already holds an H-1B
+  transfer_patterns:
+    - 'h-?1b transfer(s| candidates)? (are |is )?(welcome|encouraged|accepted|considered|ok)'
+    - '(welcome|accept|consider|support)s? h-?1b transfers?'
+  # Phrases (regex) that mean "no sponsorship" — the job is dropped
+  no_sponsorship_patterns:
+    # a "not / unable / cannot ..." and a sponsorship word in the same sentence:
+    # "does not offer sponsorship", "not able to offer visa transfer or sponsorship", "cannot sponsor"
+    - '\b(not|unable|cannot|can.t|won.t|never|no longer)\b[^.;:!?\n]{0,60}?\b(sponsor\w*|visa transfers?|h-?1b transfers?|transfer (an? )?(h-?1b|visas?)|work visas?)'
+    - '\bsponsor\w*[^.;!?\n]{0,30}?\b(not (be )?(available|offered|provided|possible|considered|supported|applicable)|unavailable|n/a)\b'
+    - 'without (\w+ ){0,6}sponsorship'
+    - '\bno (visa|h-?1b|immigration|employment)?\s?sponsorship|\bno h-?1b|\bno visas?\b'
+    - 'h-?1b[^.;:!?\n]{0,30}?\b(not|cannot be|can.t be)\b[^.;:!?\n]{0,15}?(accepted|considered|eligible|supported)'
+  # Jobs only US citizens / green-card holders can take, or that need a clearance: dropped for every profile,
+  # whatever its work authorization
+  restricted_patterns:
+    # citizens / green-card holders only
+    - '\b(only|exclusively) (open to )?(us|u\.\s?s\.?|united states) citizens|(us|u\.\s?s\.?) citizens?( only|ship (is )?required)'
+    - '(must|required to) be (a |an )?(us|u\.\s?s\.?|united states) (citizen|person|national)|citizenship (is )?required'
+    - '(us|u\.\s?s\.?|united states) citizens?\s?(,|/|or|and|&)\s?(green card|gc|permanent residents?|lpr)(?![^.;:!?\n]*\b(h-?1b|visa)\b)'
+    - '\b(usc|gc|gc[- ]?ead)\s?(/|,|or|and|&)\s?(usc|gc|gc[- ]?ead)\b|green card holders? only|permanent residents? only'
+    # government work a visa holder usually can't do
+    - '(?<!\bno )(?<!\bno security )(?<!\bno active )\b(security |secret |active |federal )?clearance\b(?![^.;:!?\n]{0,25}\bnot (required|needed))|public trust|\bdod\b|department of defense|\bitar\b'
+  # Phrases (regex) that mean the employer will sponsor
+  sponsorship_patterns:
+    - '(visa|h-?1b|immigration) sponsorship (is |may be )?(available|provided|offered|supported|considered)'
+    - '\bwill (consider |provide )?sponsor'
+    - 'h-?1b (transfer|transfers|sponsorship)? ?(is |are )?(welcome|available|accepted|considered|ok)'
+    - 'sponsorship (is )?available'
+    - 'open to (visa )?sponsor'
+    - 'sponsorship\s?:\s?(available|yes)\b'
+
+# -----------------------------------------------------------------------------
+# Where jobs come from
+# -----------------------------------------------------------------------------
+sources:
+  # Google for Jobs via the JSearch API (RAPIDAPI_KEY in .env; free Basic plan = 200 requests/month).
+  # Google lists postings from LinkedIn, Dice, Glassdoor, Indeed, ZipRecruiter and company career sites;
+  # all of them are kept, and each job shows which sites list it.
+  jsearch:
+    enabled: true
+    date_posted: "3days"   # all | today | 3days | week | month
+    extra_params:          # extra JSearch filters (Google's own job-type filter; the screening above still applies)
+      employment_types: "FULLTIME"
+    num_pages: 1           # 10 jobs per page; each page counts as one request (3 queries x 1 page x ~22 weekdays = ~66/month)
+
+# -----------------------------------------------------------------------------
+# Pre-ranking before Claude: points for skills from your resume that a posting asks for
+# -----------------------------------------------------------------------------
+skills:
+  have:   # regex: weight   (things on your resume, its certifications, and skills you confirmed)
+    'lightning web components?|\blwc\b': 3
+    '\bapex\b': 3
+    '\baura\b|lightning components?': 2
+    'visualforce': 1
+    '\bsoql\b|\bsosl\b': 1
+    'triggers?': 1
+    'batch (apex|classes|jobs)': 1
+    'rest(ful)? api|soap|web services?|integration': 2
+    'sales cloud': 2
+    'service cloud': 2
+    'community cloud|experience cloud': 1
+    'gearset|flosum|change sets|\bant\b|ci/cd|devops': 1
+    '\bgit(hub)?\b': 1
+    'boomi|middleware': 1
+    'mulesoft': 2
+    'platform events?|change data capture|\bcdc\b': 2
+    'salesforce dx|\bsfdx\b|source[- ]driven': 2
+    'platform developer (i|ii|1|2)\b|\bpd ?(1|2|i|ii)\b|application architect|data architect|sharing and visibility': 2
+    'conga|docusign': 1
+    '\baws\b|lambda': 1
+    '\bai\b|\bllm|\bmcp\b|\brag\b': 1
+    'technical lead|tech lead|lead (a )?team|mentor': 1
+  gaps:   # common Salesforce asks that are NOT on your resume — flagged so you can see the gap
+    - CPQ
+    - Revenue Cloud
+    - Marketing Cloud
+    - Data Cloud
+    - Agentforce
+    - OmniStudio
+    - Vlocity
+    - Field Service
+    - Health Cloud
+    - Financial Services Cloud
+    - Commerce Cloud
+    - Copado
+    - Heroku
+
+# -----------------------------------------------------------------------------
+# Claude's analysis
+# -----------------------------------------------------------------------------
+ai_analysis:
+  enabled: true
+  model: "claude-opus-5-5"
+  effort: "high"                 # low | medium | high | xhigh | max — higher = deeper but costs more
+  max_tokens: 64000
+  max_jobs: 30                   # at most this many new jobs go to Claude each run (best pre-ranked first)
+  description_chars: 3500        # each job description is trimmed to this length for Claude
+  request_timeout: 600
+  max_retries: 2
+  pricing_per_million_tokens:    # USD, used only for the cost log
+    claude-opus-5-5: {input: 4.00, output: 20.00}
+    claude-opus-5:   {input: 5.00, output: 25.00}
+    claude-sonnet-5-5: {input: 2.00, output: 10.00}
+  persona: >
+    You are a senior technical recruiter and former Salesforce engineering lead who places senior
+    Salesforce developers at US companies, and who understands H-1B transfers well. You are writing a
+    daily job briefing for one specific candidate whose resume you are given. Be direct and specific:
+    compare each job's actual requirements with the candidate's actual experience, name gaps honestly,
+    and never invent facts about a job or an employer that are not in the data.
+
+# -----------------------------------------------------------------------------
+# Report wording (a profile overrides these for its own report)
+# -----------------------------------------------------------------------------
+briefing:
+  kicker: "Salesforce jobs that sponsor H-1B · outside California · via Google Jobs"
+  job_noun: "Salesforce job"
+  auth_label: "H-1B"
+  evidence_label: "with H-1B evidence"
+  restricted_label: "said no sponsorship"
+  footer: >-
+    H-1B evidence comes from USCIS's H-1B Employer Data Hub ({h1b_years}), the newest yearly files USCIS publishes for
+    download, and from each posting's own wording. A past sponsor may not sponsor this role; always confirm with the
+    recruiter that they support an H-1B transfer.
+  # What Claude is told (inserted into the instructions in jobportal/ai.py)
+  filters: >-
+    senior-and-above Salesforce titles (Senior / Lead / Staff / Principal developer or engineer, technical lead,
+    architect, or a first-line engineering/development manager), in the US (on-site jobs located only in California
+    are excluded; remote jobs are kept), posted within {max_age} days, and with some sign the employer sponsors H-1B visas.
+  candidate: >-
+    The candidate is on an H-1B visa, so moving to any of these jobs needs an H-1B transfer petition from the new
+    employer. Each job's "sponsor" field says what evidence there is: "posting" = the posting itself says it
+    sponsors; "history" = the employer had approved H-1B petitions in USCIS's {h1b_years} data (company names were
+    matched loosely — say so if the name looks like a different company). That is evidence, not a promise: a
+    company that sponsors for some roles may not for this one.
+  priority_rule: '"Apply today" only for strong fits with clear sponsor evidence.'
+  seniority_check: >-
+    is the level right for the candidate's experience as shown in the resume? For manager roles: the candidate
+    wants a FIRST-LINE manager role, so say whether this one suits a first-time manager or expects years of
+    managing managers. One or two sentences.
+  auth_note: "one sentence on the sponsorship evidence for this job and what to ask the recruiter."
+  skills_note: "which certification or Trailhead path closes the gap"
+  interview: "a senior Salesforce developer"
+
+email:
+  enabled: true
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587

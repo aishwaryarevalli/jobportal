@@ -1,0 +1,12 @@
+.env
+config/resume.md
+__pycache__/
+*.pyc
+.venv/
+logs/
+.DS_Store
+# cloud run output (GitHub Actions)
+out/
+# local run output (python run.py)
+output/
+config/resume_*.md

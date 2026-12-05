@@ -1,0 +1,146 @@
+#  Daily job briefing. It runs only here, in the cloud; nothing on a Mac is needed.
+#
+#  - Weekdays at 6:00am Pacific, summer and winter; also runnable by hand from the Actions tab. GitHub's
+#    scheduled triggers are unreliable: in Nov 2026 it delivered one a day, 5-10 hours late. So the workflow is
+#    triggered every 30 minutes across 6:00–7:59am PT plus a few backups later in the day, and
+#    scripts/should_run.py runs the first one that arrives between 6:00am and 8:00pm PT (later ones skip once
+#    today's briefing succeeded).
+#  - On-time start: an external timer (for example a Google Apps Script on a time trigger — see SETUP.md) can
+#    dispatch the workflow with from_timer ticked at 6:00am PT. GitHub's own schedule is then only the backup.
+#  - Secrets (repo Settings -> Secrets and variables -> Actions): ANTHROPIC_API_KEY, GMAIL_ADDRESS,
+#    GMAIL_APP_PASSWORD, EMAIL_TO, RAPIDAPI_KEY (Google Jobs via JSearch), RESUME_TEXT (the main resume as plain
+#    text) and RESUME_TEXT_PARTNER (the second profile's). They never appear in the logs.
+#  - Two briefings run one after the other: the main profile (config/settings.yaml) and the partner
+#    profile (config/profiles/partner.yaml). Either one failing doesn't stop the other.
+#  - Which jobs were already shown (seen_jobs.csv), the cost log and the USCIS files are kept on the
+#    `job-data` branch; commits there go through the GitHub API, so they are signed and show Verified.
+#  - The HTML + PDF of each run are attached to the run as downloadable artifacts.
+
+name: Job Briefing
+run-name: ${{ inputs.no_ai && 'Job Briefing (no AI)' || 'Job Briefing' }}
+
+on:
+  schedule:
+    # GitHub cron is UTC only and has no daylight saving, and scheduled triggers can arrive late or not at all.
+    # So: every 30 minutes (at :07/:37, avoiding the busy top of the hour) from 13:07 to 15:37 UTC, which covers
+    # 6:00–7:59am PT in both summer (PDT) and winter (PST). Then backups every two hours until 22:07 UTC
+    # (2–3pm PT) in case the morning ones are dropped. The gate below runs only the first one that arrives
+    # between 6:00am and 8:00pm PT, so a trigger GitHub delivers hours late still produces the day's briefing.
+    - cron: "7,37 13-15 * * 1-5"
+    - cron: "7 16,18,20,22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      no_ai:
+        description: "Collect + screen only (skip Claude, no cost, no email)"
+        type: boolean
+        default: false
+      from_timer:
+        description: "Started by the outside timer: run only if today's briefing hasn't run yet (leave unticked by hand)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: job-briefing
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read          # the gate checks whether today's briefing already ran
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Run once a day, from 6:00am Pacific
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FROM_TIMER: ${{ inputs.from_timer }}
+        run: python3 scripts/should_run.py --window 06:00-20:00 --step "Run the main briefing"
+
+      - name: Fetch earlier job data (which jobs were already shown)
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          mkdir -p out/data
+          if git ls-remote --exit-code origin job-data >/dev/null 2>&1; then
+            git fetch origin job-data --depth=1
+            git --work-tree=out checkout FETCH_HEAD -- . 2>/dev/null || true
+            git reset >/dev/null
+          else
+            echo "No job-data branch yet — every job will be new."
+          fi
+          echo "seen jobs: $(($(wc -l < out/data/seen_jobs.csv 2>/dev/null || echo 1) - 1))"
+
+      - name: Set up Python
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        if: steps.gate.outputs.go == 'true'
+        run: pip install --quiet -r requirements.txt
+
+      - name: Write .env and the resume from the repository secrets
+        if: steps.gate.outputs.go == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
+          RESUME_TEXT_PARTNER: ${{ secrets.RESUME_TEXT_PARTNER }}
+        run: |
+          umask 177
+          for v in ANTHROPIC_API_KEY GMAIL_ADDRESS GMAIL_APP_PASSWORD EMAIL_TO RAPIDAPI_KEY; do
+            echo "$v=${!v}"
+          done > .env
+          printf '%s\n' "$RESUME_TEXT" > config/resume.md
+          [ -s config/resume.md ] && [ "$(wc -c < config/resume.md)" -gt 200 ] || { echo "::error::RESUME_TEXT secret is missing"; exit 1; }
+          printf '%s\n' "$RESUME_TEXT_PARTNER" > config/resume_partner.md
+          [ "$(wc -c < config/resume_partner.md)" -gt 200 ] || echo "::warning::RESUME_TEXT_PARTNER secret is missing — the partner briefing will fail"
+
+      - name: Run the main briefing
+        if: steps.gate.outputs.go == 'true'
+        env:
+          JOBPORTAL_OUTPUT_DIR: out
+          JOBPORTAL_CHROME_FLAGS: "--no-sandbox"
+          TZ: America/Los_Angeles
+        run: python run.py ${{ inputs.no_ai && '--no-ai' || '' }}
+
+      - name: Run the partner briefing
+        if: always() && steps.gate.outputs.go == 'true'
+        env:
+          JOBPORTAL_OUTPUT_DIR: out
+          JOBPORTAL_CHROME_FLAGS: "--no-sandbox"
+          TZ: America/Los_Angeles
+        run: python run.py --profile partner ${{ inputs.no_ai && '--no-ai' || '' }}
+
+      - name: Keep the HTML + PDF with this run
+        if: always() && steps.gate.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-briefing-${{ github.run_number }}
+          path: |
+            out/*.html
+            out/*.pdf
+            out/partner/*.html
+            out/partner/*.pdf
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Save job data for future runs (signed commit via the API)
+        if: always() && steps.gate.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/push_job_data.py
+
+      - name: Remove the secrets and resume
+        if: always()
+        run: rm -f .env config/resume.md config/resume_partner.md

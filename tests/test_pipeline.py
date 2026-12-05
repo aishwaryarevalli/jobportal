@@ -1,0 +1,289 @@
+"""Offline tests (no network, no API cost). Run:
+.venv/bin/python -c "import tests.test_pipeline as t; [getattr(t,n)() for n in dir(t) if n.startswith('test_')]; print('ok')"
+"""
+from __future__ import annotations
+
+import re
+import tempfile
+from datetime import date
+from pathlib import Path
+
+from jobportal import ai, demo
+from jobportal.config import load_settings
+from jobportal.h1b import H1BIndex, normalize, text_signal
+from jobportal.history import SeenJobs
+from jobportal.report import email_body, render_briefing
+from jobportal.screen import ExcludedPlaces, location_check, place_is_us, screen, title_ok, work_mode
+from jobportal.sources import jsearch_job, salary_from_text
+
+S = load_settings()
+TODAY = date(2026, 10, 9)
+CA = ExcludedPlaces(S["location"]["exclude_states"], S["location"]["exclude_areas"])
+
+
+def _loc(location, **kw):
+    return location_check({"source": "jsearch", "country": "US", "location": location, "locations": [location], **kw},
+                          CA, True)[0]
+
+
+def test_titles():
+    s = S["search"]
+    # senior and above, plus first-line engineering managers
+    for t in ["Senior Salesforce Developer", "Lead Salesforce Engineer", "Sr. SFDC Developer", "Salesforce Technical Lead",
+              "Salesforce Tech Lead", "Staff Salesforce Engineer", "Staff Software Engineer-Salesforce",
+              "Principal Salesforce Developer", "Salesforce Architect", "Salesforce Developer III",
+              "Salesforce Engineering Manager", "Manager, Salesforce Development", "Salesforce Development Manager",
+              "Associate Manager, Salesforce Engineering", "Senior Salesforce DevOps Engineer"]:
+        assert title_ok(t, s), t
+    for t in ["Salesforce Developer", "Salesforce Engineer", "Salesforce Engineer II", "Salesforce Developer I",
+              "Junior Salesforce Developer", "Associate Salesforce Developer", "Salesforce Administrator",
+              "Senior Manager, Salesforce Engineering", "Director, Salesforce Engineering", "Head of Salesforce",
+              "Salesforce Product Manager", "Salesforce Project Manager", "Salesforce Program Manager",
+              "Salesforce Account Manager", "Salesforce Business Systems Manager", "Salesforce Release Manager",
+              "Salesforce QA Engineer", "Account Executive, Salesforce", "Senior Java Developer"]:
+        assert not title_ok(t, s), t
+
+
+def test_locations():
+    assert place_is_us("Austin, TX") and place_is_us("Remote - United States")
+    assert place_is_us("Bangalore, Karnataka, India") is False and place_is_us("Toronto, ON") is False
+    assert place_is_us("Remote") is None
+    assert _loc("Austin, TX") and _loc("Remote - US") and _loc("Remote")
+    for ca in ["San Francisco, CA", "Irvine, CA", "Los Angeles, California", "San Diego", "Sacramento, CA", "Bay Area"]:
+        assert not _loc(ca), ca
+    assert _loc("Pasadena, TX") and _loc("Portland, OR")  # a CA city name in another state is fine
+    assert _loc("Irvine, CA", remote=True)                 # remote job, company in California: kept
+    assert not _loc("London, UK") and not _loc("Toronto, ON")
+    assert _loc("New York, NY / San Francisco, CA")         # another US city is listed
+    assert location_check({"source": "jsearch", "country": "US", "location": "x", "locations": ["Oakland, CA"]}, CA, True) \
+        == (False, "only in CA")
+    assert location_check({"source": "jsearch", "country": "IN", "location": "Remote", "locations": ["Remote"]}, CA, True) \
+        == (False, "outside the US")
+
+
+def test_h1b_names_and_phrases():
+    assert normalize("Acme Analytics, Inc.") == normalize("ACME ANALYTICS INC") == "ACME ANALYTICS"
+    assert normalize("Foo LLC dba Bar") == "FOO"
+    idx = H1BIndex({"PURE STORAGE": {"name": "PURE STORAGE INC", "initial": 1, "continuing": 2, "denials": 0},
+                    "ACME HOLDINGS EAST": {"name": "ACME HOLDINGS EAST LLC", "initial": 5, "continuing": 5, "denials": 0},
+                    "ELASTICSEARCH": {"name": "ELASTICSEARCH INC", "initial": 4, "continuing": 4, "denials": 0}},
+                   [2023], {"Elastic": "Elasticsearch Inc"})
+    assert idx.lookup("Pure Storage").exact and idx.lookup("purestorage").exact
+    assert not idx.lookup("Acme").exact and idx.lookup("Acme").approvals == 10
+    assert idx.lookup("Elastic").employer == "ELASTICSEARCH INC"
+    assert idx.lookup("Nobody Corp") is None
+    hb = S["h1b"]
+    sig = lambda t: text_signal(t, hb["no_sponsorship_patterns"] + hb["restricted_patterns"], hb["sponsorship_patterns"],
+                                hb["transfer_patterns"])[0]
+    # real postings that slipped through before (2026-10-12) plus common variants
+    for no in ["Must be authorized to work in the US without sponsorship.",
+               "We are unable to sponsor employment visas at this time.",
+               "UA does not offer sponsorship of job applicants for employment-based work authorization for this position.",
+               "Please note, this role is not able to offer visa transfer or sponsorship now or in the future.",
+               "Sponsorship is not available for this role.", "Visa sponsorship: N/A", "We cannot transfer H-1B visas.",
+               "H1B candidates will not be considered.", "No H1B.", "U.S. Citizens only.", "U.S. Citizenship is required.",
+               "Only US Citizens and Green Card holders.", "USC/GC only, W2.", "GC-EAD, USC",
+               "Requires an active Secret clearance.", "Public Trust is preferred.", "DoD Salesforce Release Engineer"]:
+        assert sig(no) == "no", no
+    for yes in ["Visa sponsorship is available for this role.", "We will sponsor H-1B for the right candidate.",
+                "H-1B transfer candidates are encouraged to apply. We are unable to sponsor new H-1B petitions.",
+                "U.S. Citizens, Green Card Holders, EAD Holders, and H-1B transfer candidates are encouraged to apply.",
+                "Sponsorship: available"]:
+        assert sig(yes) == "yes", yes
+    for neither in ["No security clearance required.", "Clearance not required.",
+                    "Open to US citizens, green card holders and H-1B visa holders.",
+                    "We do not discriminate on the basis of race.", "Experience with Shield, not just Sales Cloud."]:
+        assert sig(neither) != "no", neither
+    assert sig("Great benefits and a fun team.") is None
+
+
+def test_screen_demo_jobs():
+    res = screen(demo.jobs(TODAY), S, demo.h1b_index(), TODAY)
+    kept = {j["company"]: j for j in res["jobs"]}
+    assert set(kept) == {"Acme Analytics", "Northwind Health", "Globex Consulting", "Initech", "Brightline Software"}
+    acme = kept["Acme Analytics"]
+    assert acme["key"] == "jsearch:demo1" and acme["via"] == "LinkedIn" and acme["also_via"] == ["Dice", "Glassdoor"]
+    assert kept["Acme Analytics"]["sponsor"]["status"] == "history"
+    assert kept["Northwind Health"]["sponsor"]["status"] == "posting"  # "H-1B transfers welcome"
+    assert kept["Brightline Software"]["sponsor"]["status"] == "unknown"
+    assert "Agentforce" in kept["Acme Analytics"]["gaps"]
+    d = res["dropped"]
+    assert d["says no sponsorship"] == 1 and d["only in CA"] == 1 and d["outside the US"] == 1
+    assert d["title"] == 1 and d["excluded company"] == 1 and d["older than 30 days"] == 1
+    assert d["not full-time"] == 1  # the 12-month W2 contract
+    assert [n["company"] for n in res["no_sponsor"]] == ["Umbrella Corp"]
+
+
+def test_jsearch_result_shape():
+    j = jsearch_job({"job_id": "abc", "job_title": "Senior Salesforce Developer", "employer_name": "Acme",
+                     "job_city": "Austin", "job_state": "TX", "job_country": "US", "job_is_remote": False,
+                     "job_apply_link": "https://x", "job_description": "<p>LWC &amp; Apex</p>",
+                     "job_posted_at_timestamp": 1791504000, "job_min_salary": 150000, "job_max_salary": 180000,
+                     "job_salary_period": "YEAR", "job_publisher": "LinkedIn",
+                     "apply_options": [{"publisher": "LinkedIn"}, {"publisher": "Dice"}, {"publisher": "Glassdoor"}]})
+    assert j["key"] == "jsearch:abc" and j["location"] == "Austin, TX" and j["description"] == "LWC & Apex"
+    assert j["via"] == "LinkedIn" and j["also_via"] == ["Dice", "Glassdoor"] and j["salary"] == "$150k–$180k/yr"
+    r = jsearch_job({"job_id": "r", "job_title": "t", "job_is_remote": True, "job_city": "Irvine", "job_state": "CA"})
+    assert r["remote"] and r["location"] == "Remote (company in Irvine, CA)"
+    a = jsearch_job({"job_id": "a", "job_title": "t", "job_is_remote": True, "job_location": "Anywhere",
+                     "job_salary_string": "60–68 an hour", "job_country": None})
+    assert a["location"] == "Remote" and a["salary"] == "60–68 an hour" and a["country"] == "US"
+
+
+def test_work_mode():
+    j = lambda title="Senior Salesforce Developer", location="Austin, TX", description="", **kw: \
+        {"title": title, "location": location, "description": description, **kw}
+    assert work_mode(j(description="Hybrid schedule: 3 days a week in the office.")) == "Hybrid"
+    assert work_mode(j(description="Must work 2 days per week on site.", remote=True)) == "Hybrid"  # beats Google's flag
+    assert work_mode(j(title="Sr Salesforce Dev - Hybrid")) == "Hybrid"
+    assert work_mode(j(location="Remote")) == "Remote" and work_mode(j(remote=True)) == "Remote"
+    assert work_mode(j(description="This is a fully remote position.")) == "Remote"
+    assert work_mode(j(description="This role is on-site in Austin.")) == "On-site"
+    assert work_mode(j(description="Build LWC components.")) == "Likely on-site"
+    assert work_mode(j(description="Experience with hybrid cloud architectures.")) == "Likely on-site"
+
+
+def test_salary_from_posting_text():
+    cases = {"The base pay range for this role is $130,000 - $160,000 per year.": "$130k–$160k/yr",
+             "Pay: $60-$68/hr on W2.": "$60–$68/hr", "Salary: $145K to $175K": "$145k–$175k/yr",
+             "Compensation $120,000.00 – $150,000.00 USD annually": "$120k–$150k/yr",
+             "$55.00 - $65.00 an hour": "$55–$65/hr", "Rate: $75 per hour": "$75/hr",
+             "We grew from $5 - $10 million in revenue.": None, "401k match up to $5,000.": None, "No pay here.": None}
+    for text, want in cases.items():
+        assert salary_from_text(text) == want, (text, salary_from_text(text))
+    # Google's own salary wins; the posting text is only the fallback
+    j = jsearch_job({"job_id": "s", "job_title": "t", "job_description": "Base pay $130,000 - $160,000 per year."})
+    assert j["salary"] == "$130k–$160k/yr"
+    j = jsearch_job({"job_id": "s", "job_title": "t", "job_salary_string": "150K–180K a year",
+                     "job_description": "Base pay $130,000 - $160,000 per year."})
+    assert j["salary"] == "150K–180K a year"
+
+
+def test_one_slow_search_does_not_fail_the_run():
+    import requests
+    from jobportal import sources
+    from jobportal.config import Secrets
+    calls = []
+
+    def fake_get_json(url, params=None, headers=None):
+        calls.append(params["query"])
+        if params["query"].startswith("slow"):
+            raise requests.Timeout("read timed out")
+        return {"data": {"jobs": [{"job_id": params["query"], "job_title": "Senior Salesforce Developer",
+                                   "employer_name": "Acme", "job_city": "Austin", "job_state": "TX"}]}}
+
+    real, real_sleep = sources.get_json, sources.time.sleep
+    sources.get_json, sources.time.sleep = fake_get_json, lambda s: None
+    try:
+        jobs, problems = sources.jsearch({}, ["slow one", "fast one"], lambda t: True, Secrets(rapidapi_key="k"))
+        assert len(jobs) == 1 and problems == ['"slow one": Timeout'] and calls.count("slow one in United States") == 2
+        try:
+            sources.jsearch({}, ["slow a", "slow b"], lambda t: True, Secrets(rapidapi_key="k"))
+            assert False, "every search failing must be an error"
+        except RuntimeError as e:
+            assert "every search failed" in str(e)
+    finally:
+        sources.get_json, sources.time.sleep = real, real_sleep
+
+
+def test_full_time_part_time_contract():
+    from jobportal.screen import employment_kind, hours_ok
+    job = lambda title, types=(), desc="": {"title": title, "employment_types": list(types), "description": desc}
+    full, part = {"FULLTIME"}, {"PARTTIME"}
+    # the title decides when it says so
+    assert employment_kind(job(".NET Programmer - Contract - Remote", ["FULLTIME"])) == {"CONTRACTOR"}
+    assert employment_kind(job("Customer Support - Part Time", ["FULLTIME"])) == {"PARTTIME"}
+    assert employment_kind(job("Salesforce Developer (C2C)")) == {"CONTRACTOR"}
+    # clear contract wording in the description beats Google's "full-time" label
+    assert employment_kind(job("Senior Salesforce Developer", ["FULLTIME"], "This is a 12-month W2 contract.")) == {"CONTRACTOR"}
+    assert employment_kind(job("Senior Salesforce Developer", ["FULLTIME"], "Duration: 6 months")) == {"CONTRACTOR"}
+    # "contract" as a subject area is not a contract job
+    assert employment_kind(job("Senior Salesforce Developer", ["FULLTIME"], "Build contract management and CLM flows.")) == {"FULLTIME"}
+    # Main profile: full-time only
+    assert hours_ok(job("Senior Salesforce Developer", ["FULLTIME"]), full)
+    assert not hours_ok(job("Senior Salesforce Developer", ["CONTRACTOR"]), full)
+    assert not hours_ok(job("Salesforce Lead - Contract to Hire", ["FULLTIME"]), full)
+    assert not hours_ok(job("Senior Salesforce Developer (Part-Time)"), full)
+    assert hours_ok(job("Senior Salesforce Developer"), full)                      # unknown: kept
+    # Partner profile: part-time only, no contracts
+    assert hours_ok(job("Customer Support Specialist", ["PARTTIME"]), part)
+    assert not hours_ok(job("AI Code Evaluator", ["CONTRACTOR"]), part)
+    assert not hours_ok(job("AI Code Evaluator (Part-Time, 1099)"), part)        # part-time but a contract
+    assert not hours_ok(job("Virtual Assistant (Full-Time)", ["FULLTIME", "PARTTIME"]), part)
+    assert not hours_ok(job(".NET Developer", ["FULLTIME"]), part)
+
+
+def test_partner_profile():
+    """H-4 EAD: no sponsorship check, remote + part-time/contract only, no senior roles, citizens-only dropped."""
+    from jobportal.config import load_settings as load
+    k = load(profile="partner")
+    assert k.profile == "partner" and k["h1b"]["mode"] == "ead" and k.output_dir.name == "partner"
+    assert S["h1b"]["mode"] == "h1b" and S.profile is None  # the main profile is untouched
+    res = screen(demo.jobs(TODAY, "partner"), k, None, TODAY)
+    kept = {j["company"]: j for j in res["jobs"]}
+    assert set(kept) == {"Brightpath Software", "Northwind Retail"}  # the AI evaluator role is a contract
+    # "without sponsorship" is fine on an EAD; the job counts as open to them
+    assert kept["Brightpath Software"]["sponsor"]["status"] == "ead"
+    assert all(j["work_mode"] == "Remote" for j in kept.values())
+    d = res["dropped"]
+    assert d["not remote"] == 1 and d["not part-time"] == 2 and d["title"] == 1
+    assert d["US citizens / green card / clearance only"] == 1
+    # the partner briefing renders with its own wording
+    to_ai = res["jobs"]
+    ctx = {"run_name": "t", "date": "2026-10-13", "date_long": "Tue", "date_short": "Tue, Oct 13", "generated_at": "4:00 AM",
+           "demo": True, "model": "sample", "cost_usd": 0, "analysis": ai.sample_analysis(to_ai), "no_ai_reason": "",
+           "max_jobs": 25, "h1b_years": "", "sources": {}, "dropped": d, "no_sponsor": [],
+           "scored": ai.attach_scores(ai.sample_analysis(to_ai), to_ai), "more_new": [], "unverified": [], "still_open": [],
+           "brief": dict(k["briefing"]), "profile": "partner",
+           "counts": {"raw": 7, "new": 2, "scored": 2, "unverified": 0, "no_sponsor": 1, "still_open": 0,
+                      "seen_before": 0, "strong": 1}}
+    html = render_briefing(ctx)
+    assert "H-4 EAD" in html and ">Work auth<" in html and "with H-1B evidence" not in html
+    from jobportal.report import email_subject
+    assert "Partner: 2 new remote part-time jobs" in email_subject(ctx)
+
+
+def test_history_marks_jobs_seen():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "seen.csv"
+        jobs = screen(demo.jobs(TODAY), S, demo.h1b_index(), TODAY)["jobs"]
+        seen = SeenJobs(path)
+        new, old = seen.split(jobs)
+        assert len(new) == 5 and not old
+        seen.record(jobs, "2026-10-09", {jobs[0]["key"]: {"fit_score": 88, "verdict": "Strong match"}})
+        seen.save()
+        again = SeenJobs(path)
+        new, old = again.split(jobs)
+        assert not new and len(old) == 5
+        assert next(j for j in old if j["key"] == jobs[0]["key"])["seen"]["fit_score"] == "88"
+        # an earlier match that no longer has H-1B evidence must not come back as "still open"
+        assert all(j["sponsor"]["status"] != "unknown" for j in old if j["key"] == jobs[0]["key"])
+        # the same job found later on a different source is not "new"
+        moved = {**jobs[0], "key": "jsearch:other-id"}
+        assert again.find(moved) is not None
+
+
+def test_scores_join_back_and_render():
+    jobs = screen(demo.jobs(TODAY), S, demo.h1b_index(), TODAY)["jobs"]
+    to_ai = [j for j in jobs if j["sponsor"]["status"] != "unknown"]
+    analysis = ai.sample_analysis(to_ai)
+    scored = ai.attach_scores(analysis, to_ai)
+    assert len(scored) == len(to_ai) and scored[0]["ai"]["fit_score"] >= scored[-1]["ai"]["fit_score"]
+    assert ai.slim_job(to_ai[0], 1, 50)["description_is_partial"] is True
+    ctx = {"run_name": "test", "date": "2026-10-09", "date_long": "Friday", "date_short": "Fri, Oct 9",
+           "generated_at": "7:00 AM", "demo": True, "model": "sample", "cost_usd": 0.41, "analysis": analysis,
+           "no_ai_reason": "", "max_jobs": 30, "h1b_years": "FY2021–FY2023", "sources": {"demo": {"count": 12}},
+           "dropped": {"title": 1}, "no_sponsor": [], "scored": scored, "more_new": [], "unverified": [],
+           "still_open": [{**jobs[0], "seen": {"fit_score": "80", "first_seen": "2026-10-01"}}],
+           "counts": {"raw": 12, "new": 5, "scored": 4, "unverified": 1, "no_sponsor": 1, "still_open": 1,
+                      "seen_before": 0, "strong": 1}}
+    html = render_briefing(ctx)
+    assert "Why you fit" in html and "Interview prep" in html and "Earlier good matches" in html
+    assert ">Salary<" in html and "Not stated" in html and "$150k–$185k/yr" in html
+    assert ">Work mode<" in html and any(m in html for m in ("Hybrid", "Remote", "On-site"))
+    body, plain = email_body(ctx)
+    assert scored[0]["url"] in body and scored[0]["title"] in plain
+    assert ">Salary<" in body and "$150k–$185k/yr" in body and "Earlier good matches" in body
+    assert ">Work mode<" in body
+    # without Claude, the jobs still render (pre-rank instead of fit score)
+    assert "PRE-RANK" in render_briefing({**ctx, "analysis": None, "scored": to_ai, "no_ai_reason": "--no-ai"})

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Matches — {{ date }}</title>
+<style>
+  @page { size: Letter; margin: 14mm 12mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+  body { margin:0; background:#ecfdf5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:#1e293b; font-size:13px; line-height:1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px; }
+  @media print { body { background:#fff; } .wrap { padding:0; max-width:none; } }
+  a { color:#1d4ed8; }
+
+  .hero { background:#064e3b; background-image:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#0ea5e9 100%); color:#fff; border-radius:14px; padding:22px 24px; margin-bottom:14px; }
+  .hero .kicker { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#a7f3d0; font-weight:700; }
+  .hero h1 { font-size:22px; margin:4px 0 6px; line-height:1.3; }
+  .hero .meta { color:#a7f3d0; font-size:12px; }
+  .stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .stat { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:10px; padding:5px 12px; }
+  .stat b { font-size:18px; display:block; line-height:1.1; }
+  .stat span { font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:#d1fae5; }
+
+  .card { background:#fff; border-radius:12px; padding:16px 20px; margin-bottom:14px; border:1px solid #e2e8f0; border-top:5px solid var(--accent,#10b981); }
+  h2 { font-size:16px; margin:0 0 10px; color:#0f172a; break-after:avoid; page-break-after:avoid; }
+  h2 .num { display:inline-block; min-width:24px; height:24px; line-height:24px; text-align:center; border-radius:7px; background:var(--accent,#10b981); color:#fff; font-size:12px; margin-right:8px; }
+  .c1{--accent:#10b981}.c2{--accent:#2563eb}.c3{--accent:#8b5cf6}.c4{--accent:#0ea5e9}.c5{--accent:#64748b}.c6{--accent:#f59e0b}.c7{--accent:#14b8a6}.c8{--accent:#475569}
+  p { margin:0 0 8px; }
+  ul, ol { margin:4px 0 8px; padding-left:20px; }
+  li { margin-bottom:3px; }
+  .small { font-size:11px; color:#64748b; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { padding:6px 8px; border-bottom:1px solid #f1f5f9; vertical-align:top; text-align:left; }
+  th { font-size:11px; color:#475569; background:#f8fafc; }
+  tr { break-inside:avoid; page-break-inside:avoid; }
+
+  .job { border:1px solid #e2e8f0; border-left:6px solid var(--sc,#10b981); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .job .top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; break-after:avoid; page-break-after:avoid; }
+  .job .t { font-size:16px; font-weight:800; color:#0f172a; text-decoration:none; }
+  .job .co { font-size:12px; color:#334155; font-weight:600; }
+  .job .facts { font-size:11px; color:#64748b; margin-top:2px; }
+  .job li { break-inside:avoid; }
+  .scorebox { text-align:center; border-radius:9px; padding:3px 10px; color:#fff; font-weight:800; font-size:18px; line-height:1.1; background:var(--sc,#10b981); min-width:54px; }
+  .scorebox small { display:block; font-size:8px; font-weight:600; letter-spacing:.05em; }
+  .pill { display:inline-block; font-weight:700; font-size:11px; padding:1px 8px; border-radius:999px; white-space:nowrap; margin:3px 4px 0 0; }
+  .pri { background:#0f172a; color:#fff; }
+  .pay { background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
+  .nopay { background:#f8fafc; color:#64748b; border:1px solid #e2e8f0; font-weight:600; }
+  .mode { white-space:nowrap; font-weight:700; font-size:11px; }
+  .mode.Remote { color:#047857; } .mode.Hybrid { color:#1d4ed8; } .mode.On-site { color:#475569; } .mode.Likely { color:#94a3b8; font-weight:600; font-style:italic; }
+  .sal { white-space:nowrap; font-weight:700; color:#065f46; } .sal.none { font-weight:400; color:#94a3b8; }
+  .oneline { margin:6px 0 2px; font-weight:600; color:#0f172a; }
+  .cols { display:block; margin-top:4px; }
+  @media screen { .cols { display:flex; gap:14px; } }
+  .cols > div { flex:1; }
+  .lbl { font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin:6px 0 2px; }
+  .lbl.g { color:#15803d; } .lbl.r { color:#b91c1c; } .lbl.b { color:#1d4ed8; } .lbl.p { color:#7c3aed; }
+  .tip { background:#faf5ff; border:1px solid #e9d5ff; color:#581c87; border-radius:6px; padding:5px 9px; font-size:12px; margin-top:6px; }
+  .apply { display:inline-block; margin-top:8px; background:#1d4ed8; color:#fff !important; text-decoration:none; font-weight:700; font-size:12px; padding:4px 12px; border-radius:7px; }
+  .note { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:8px; padding:8px 12px; font-size:12px; margin-bottom:10px; }
+  .sample { background:#fef2f2; border:2px dashed #ef4444; color:#991b1b; border-radius:10px; padding:10px 14px; margin-bottom:14px; font-weight:700; }
+  .qa { background:#ecfeff; border:1px solid #a5f3fc; border-radius:10px; padding:12px 14px; }
+  .qa h3 { margin:0 0 6px; color:#155e75; font-size:15px; }
+  .bottom { background:#0f172a; color:#e2e8f0; border-radius:12px; padding:14px 18px; margin-bottom:14px; break-inside:avoid; }
+  .bottom b { color:#fff; }
+  .yes { color:#15803d; font-weight:700; } .no { color:#b91c1c; font-weight:700; }
+</style>
+</head>
+<body><div class="wrap">
+{% set a = analysis or {} %}{% set b = brief or {} %}{% set auth = b.auth_label or "H-1B" %}
+<div class="hero">
+  <div class="kicker">Job Portal · {{ b.kicker or "Salesforce jobs that sponsor H-1B · outside California · via Google Jobs" }}</div>
+  <h1>{{ a.headline or ("No new matching jobs today" if not counts.new else counts.new ~ " new jobs found today") }}</h1>
+  <div class="meta">{{ date_long }} · generated {{ generated_at }}{% if model %} · analysis by {{ model }}{% endif %}</div>
+  <div class="stats">
+    <div class="stat"><b>{{ counts.new }}</b><span>new jobs</span></div>
+    {% if analysis %}<div class="stat"><b>{{ counts.strong }}</b><span>strong matches</span></div>{% endif %}
+    <div class="stat"><b>{{ counts.scored }}</b><span>{{ b.evidence_label or "with H-1B evidence" }}</span></div>
+    <div class="stat"><b>{{ counts.no_sponsor }}</b><span>{{ b.restricted_label or "said no sponsorship" }}</span></div>
+    <div class="stat"><b>{{ counts.still_open }}</b><span>earlier matches open</span></div>
+  </div>
+</div>
+
+{% if demo %}<div class="sample">DEMO RUN — these are made-up jobs and a sample analysis, to test the layout. Nothing here is real.</div>{% endif %}
+{% if not analysis and scored %}<div class="note">No Claude analysis in this run ({{ no_ai_reason }}). Jobs are in pre-rank order: points for resume skills the posting asks for, a senior title and sponsorship evidence.</div>{% endif %}
+
+{% if analysis %}
+<div class="card c1">
+  <h2><span class="num">1</span>Today in 30 seconds</h2>
+  <p>{{ a.summary }}</p>
+  {% if a.action_plan %}<div class="lbl b">Your plan for today</div>
+  <ol>{% for s in a.action_plan %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}
+</div>
+{% endif %}
+
+{% if scored %}
+<div class="card c2">
+  <h2><span class="num">2</span>New jobs{% if analysis %}, best fit first{% endif %}</h2>
+  <table style="margin-bottom:12px"><tr><th>{{ "Resume match" if analysis else "Pre-rank" }}</th><th>Job</th><th>Location</th><th>Work mode</th><th>Salary</th><th>{{ auth }}</th></tr>
+  {% for j in scored %}{% set fs = (j.ai or {}).get('fit_score') %}<tr>
+    <td><b style="color:{{ score_color(fs) if fs is not none else '#64748b' }}">{{ fs if fs is not none else j.pre_rank }}</b></td>
+    <td><a href="{{ j.url }}">{{ j.title }}</a><br><span class="small">{{ j.company }}</span></td>
+    <td class="small">{{ j.location }}</td>
+    <td class="mode {{ (j.work_mode or '').split(' ')[0] }}">{{ j.work_mode or "Not stated" }}</td>
+    <td class="sal {{ '' if j.salary else 'none' }}">{{ j.salary or "Not stated" }}</td>
+    <td class="small">{{ j.sponsor.label }}</td></tr>{% endfor %}
+  </table>
+  {% for j in scored %}{% set m = j.ai or {} %}{% set fs = m.get('fit_score') %}{% set sc = score_color(fs) %}{% set ss = sponsor_styles[j.sponsor.status] %}
+  <div class="job" style="--sc:{{ sc }}">
+    <div class="top">
+      <div>
+        <a class="t" href="{{ j.url }}">{{ j.title }}</a>
+        <div class="co">{{ j.company }} · {{ j.location }}</div>
+        <div class="facts">{% if j.posted %}posted {{ j.posted }} · {% endif %}via {{ j.via or j.source }}{% if j.also_via %} · also on {{ j.also_via|join(', ') }}{% endif %}</div>
+        <span class="pill nopay">🏢 {{ j.work_mode or "Work mode not stated" }}</span>
+        <span class="pill {{ 'pay' if j.salary else 'nopay' }}">💵 {{ j.salary or "Salary not stated" }}</span>
+        <span class="pill" style="color:{{ ss[0] }};background:{{ ss[1] }}" title="{{ j.sponsor.detail }}">🛂 {{ j.sponsor.label }}</span>
+        {% if m.verdict %}<span class="pill" style="color:#fff;background:{{ verdict_colors[m.verdict] }}">{{ m.verdict }}</span>{% endif %}
+        {% if m.apply_priority %}<span class="pill pri">{{ m.apply_priority }}</span>{% endif %}
+      </div>
+      <div class="scorebox">{{ fs if fs is not none else j.pre_rank }}<small>{{ "RESUME MATCH" if fs is not none else "PRE-RANK" }}</small></div>
+    </div>
+    {% if m %}
+    <div class="oneline">{{ m.one_line }}</div>
+    <div class="cols">
+      <div><div class="lbl g">Why you fit</div><ul>{% for x in m.why_you_fit %}<li>{{ x }}</li>{% endfor %}</ul></div>
+      <div><div class="lbl r">Gaps</div>{% if m.gaps %}<ul>{% for x in m.gaps %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p class="small">None found.</p>{% endif %}</div>
+    </div>
+    <div class="lbl b">Level</div><p>{{ m.seniority_check }}</p>
+    <div class="lbl p">{{ auth }}</div><p>{{ m.h1b_note }}</p>
+    {% for t in m.resume_tips %}<div class="tip">✏️ {{ t }}</div>{% endfor %}
+    {% else %}
+    <p class="small">Resume skills it asks for: {{ j.skills_matched|join(', ') or 'none detected' }}{% if j.gaps %} · Not on your resume: {{ j.gaps|join(', ') }}{% endif %}</p>
+    {% endif %}
+    <a class="apply" href="{{ j.url }}">Open the posting →</a>
+  </div>
+  {% endfor %}
+</div>
+{% elif not counts.new %}
+<div class="card c2"><h2><span class="num">2</span>New jobs</h2><p>Nothing new matched your filters since the last run. The sections below show earlier matches that are still open.</p></div>
+{% endif %}
+
+{% if a.skills_in_demand %}
+<div class="card c3">
+  <h2><span class="num">3</span>Skills these jobs ask for</h2>
+  <table><tr><th>Skill</th><th>Jobs</th><th>On your resume?</th><th>Note</th></tr>
+  {% for s in a.skills_in_demand %}<tr><td><b>{{ s.skill }}</b></td><td>{{ s.jobs }}</td>
+    <td class="{{ 'yes' if s.on_your_resume else 'no' }}">{{ "Yes" if s.on_your_resume else "No" }}</td><td>{{ s.note }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if a.interview_prep %}
+<div class="card c4">
+  <h2><span class="num">4</span>Interview prep</h2>
+  <div class="qa"><h3>❓ {{ a.interview_prep.question }}</h3>
+    <div class="lbl b">What they want to hear</div><p>{{ a.interview_prep.what_they_want }}</p>
+    <div class="lbl g">A strong answer, from your experience</div><p>{{ a.interview_prep.sample_answer }}</p></div>
+</div>
+{% endif %}
+
+{% if more_new %}
+<div class="card c5">
+  <h2><span class="num">5</span>More new jobs (not scored today)</h2>
+  <p class="small">{{ (b.evidence_label or "with H-1B evidence")|capitalize }}, but beyond today's limit of {{ max_jobs }} for Claude. Highest pre-rank first.</p>
+  <table><tr><th>Job</th><th>Location</th><th>Work mode</th><th>Salary</th><th>{{ auth }}</th><th>Pre-rank</th></tr>
+  {% for j in more_new %}<tr><td><a href="{{ j.url }}">{{ j.title }}</a><br><span class="small">{{ j.company }}</span></td><td>{{ j.location }}</td><td class="mode {{ (j.work_mode or '').split(' ')[0] }}">{{ j.work_mode or "Not stated" }}</td><td class="sal {{ '' if j.salary else 'none' }}">{{ j.salary or "Not stated" }}</td><td class="small">{{ j.sponsor.label }}</td><td>{{ j.pre_rank }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if unverified %}
+<div class="card c6">
+  <h2><span class="num">6</span>New, but no H-1B evidence</h2>
+  <p class="small">These match everything else, but the employer isn't in the USCIS H-1B data (or the name didn't match) and the posting doesn't mention sponsorship. Many staffing firms sponsor under a different legal name. Ask before applying.</p>
+  <table><tr><th>Job</th><th>Location</th><th>Work mode</th><th>Salary</th><th>Pre-rank</th></tr>
+  {% for j in unverified %}<tr><td><a href="{{ j.url }}">{{ j.title }}</a><br><span class="small">{{ j.company }} · via {{ j.via or j.source }}</span></td><td>{{ j.location }}</td><td class="mode {{ (j.work_mode or '').split(' ')[0] }}">{{ j.work_mode or "Not stated" }}</td><td class="sal {{ '' if j.salary else 'none' }}">{{ j.salary or "Not stated" }}</td><td>{{ j.pre_rank }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if still_open %}
+<div class="card c7">
+  <h2><span class="num">7</span>Earlier good matches, still open</h2>
+  <table><tr><th>Resume match</th><th>Job</th><th>Work mode</th><th>Salary</th><th>First seen</th></tr>
+  {% for j in still_open %}<tr><td><b style="color:{{ score_color(j.seen.fit_score|int) }}">{{ j.seen.fit_score }}</b></td><td><a href="{{ j.url }}">{{ j.title }}</a><br><span class="small">{{ j.company }} · {{ j.location }}</span></td><td class="mode {{ (j.work_mode or '').split(' ')[0] }}">{{ j.work_mode or "Not stated" }}</td><td class="sal {{ '' if j.salary else 'none' }}">{{ j.salary or "Not stated" }}</td><td>{{ j.seen.first_seen }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<div class="card c8">
+  <h2><span class="num">8</span>How this list was made</h2>
+  <table>
+    <tr><th>Source</th><th>Matching titles</th><th>Status</th></tr>
+    {% for name, s in sources.items() %}<tr><td>{{ name }}</td><td>{{ s.count }}</td><td class="small">{{ ("skipped — " ~ s.skipped) if s.skipped else (s.error or "ok") }}</td></tr>{% endfor %}
+  </table>
+  <p class="small" style="margin-top:8px">Filtered out: {% for k, v in dropped.items() %}{{ v }} {{ k }}{{ ", " if not loop.last }}{% else %}nothing{% endfor %}.
+  {{ counts.seen_before }} jobs were already in earlier briefings.</p>
+  {% if no_sponsor %}<p class="small"><b>Postings that said they won't sponsor</b> (hidden): {% for j in no_sponsor[:12] %}{{ j.company }} — {{ j.title }}{{ "; " if not loop.last }}{% endfor %}{% if no_sponsor|length > 12 %} … and {{ no_sponsor|length - 12 }} more{% endif %}.</p>{% endif %}
+  <p class="small">{{ b.footer or "H-1B evidence comes from USCIS's H-1B Employer Data Hub (" ~ h1b_years ~ ") and from each posting's own wording. Always confirm with the recruiter that they support an H-1B transfer." }}</p>
+</div>
+
+{% if a.bottom_line %}<div class="bottom"><b>Bottom line.</b> {{ a.bottom_line }}</div>{% endif %}
+<p class="small">Job Portal v{{ version }} · {{ run_name }}{% if cost_usd %} · Claude cost ≈ ${{ "%.2f"|format(cost_usd) }}{% endif %}</p>
+</div></body>
+</html>
