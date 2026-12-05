@@ -1,6 +1,7 @@
 # Job Portal — notes for whoever maintains this code
 
-Daily job briefing. Python collects and screens jobs from Google for Jobs (via the JSearch API), rates the new
+Daily job briefing. Python collects jobs from Google for Jobs (via the JSearch API) and from company career sites
+(public Greenhouse / Lever / Ashby / SmartRecruiters feeds, `jobportal/careers.py`), screens them, rates the new
 ones with fixed rules (`jobportal/rating.py`, no AI), Chrome makes a PDF, Gmail sends it. See README.md, and
 SETUP.md for first-time setup.
 
@@ -31,11 +32,12 @@ SETUP.md for first-time setup.
 
 ## Rules
 - No AI scoring and no new API keys or paid/new subscriptions: the rating stays rule-based. The only outside
-  service is the free JSearch plan (RAPIDAPI_KEY) and Gmail.
+  services are the free JSearch plan (RAPIDAPI_KEY), the keyless public career-site feeds, and Gmail.
 - Never delete or overwrite anything in the output `data/` folders (seen_jobs.csv is the memory of what
   was shown).
 - Never print or echo secret values or the resume's contact details. Never commit `.env` or
   `config/resume*.md`. Keep the GitHub repo private.
 - H-1B evidence is evidence, not a guarantee. Always tell the user to confirm transfer support with the
   recruiter. Never suggest putting skills on a resume that it doesn't show.
-- Job sources: ONLY Google for Jobs via JSearch. Don't scrape LinkedIn, Dice or Glassdoor directly.
+- Job sources: Google for Jobs via JSearch, plus companies' public career-site feeds (Greenhouse, Lever, Ashby,
+  SmartRecruiters). Never scrape LinkedIn, Indeed, Dice or Glassdoor directly.

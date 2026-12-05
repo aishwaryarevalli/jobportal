@@ -10,6 +10,7 @@ You get a PDF by email.
 
 ```
 collect   Google for Jobs (JSearch API): LinkedIn · Dice · Glassdoor · Indeed · ZipRecruiter · company sites
+          + company career sites you list (Greenhouse · Lever · Ashby · SmartRecruiters feeds, no key)
 screen    title → company → age → location (US, not California; remote is fine) → H-1B → duplicates
 new only  jobs already shown in an earlier briefing are skipped (data/seen_jobs.csv)
 rate      fit score 0–100 (standard rating, no AI), why you fit, gaps, level check, H-1B note, resume tips
@@ -93,14 +94,29 @@ Past sponsorship doesn't guarantee this role. Always confirm with the recruiter 
 
 ## Where the jobs come from
 
-Only **Google for Jobs**, read through the [JSearch API](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch)
-on RapidAPI (the `RAPIDAPI_KEY` secret). LinkedIn, Dice and Glassdoor have no public job-search APIs, but Google
-lists their postings. Work mode is **Hybrid** when the posting says so ("hybrid", "3 days a week in the office"), **Remote** when Google or the
+Two sources run side by side, and a job found by both is shown once (listed as *via LinkedIn · also on Acme careers
+site*):
+
+1. **Google for Jobs**, read through the [JSearch API](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch)
+   on RapidAPI (the `RAPIDAPI_KEY` secret). LinkedIn, Dice, Indeed and Glassdoor have no public job-search APIs and
+   are never scraped directly, but Google lists their postings.
+2. **Company career sites** (`jobportal/careers.py`), read from the public job feeds of the hiring systems most
+   companies use: **Greenhouse, Lever, Ashby and SmartRecruiters**. No key, no account, no limit, and the postings
+   come straight from the company, so they're often the freshest. Only the companies in
+   `sources.careers.companies` are checked; the ones in the repo are examples. To add a company, find its board:
+   ```bash
+   python scripts/find_board.py "Capital One" "Workiva"
+   ```
+   and paste the line it prints into the list. Companies on Workday, iCIMS or Taleo aren't covered by this
+   source (JSearch still finds their jobs through Google). A board that stops working is reported in the
+   briefing's "How this list was made" section, and the rest still run.
+
+Turn either source off with `sources.jsearch.enabled` / `sources.careers.enabled`. With JSearch off, no key is
+needed at all. Work mode is **Hybrid** when the posting says so ("hybrid", "3 days a week in the office"), **Remote** when Google or the
 posting says remote, **On-site** when it says on-site / in-office, otherwise **Likely on-site**.
-Salary comes from Google when it has one, otherwise from the pay range stated in the posting ("Not stated"
-when there is none). Each job shows the site Google found it on and any other sites listing it (e.g. *via
-LinkedIn · also on Dice, Glassdoor*). Google also lists jobs from Indeed, ZipRecruiter and company career sites,
-and those are kept too.
+Salary comes from Google or the career site's own pay range when there is one, otherwise from the pay range
+stated in the posting ("Not stated" when there is none). Each job shows the site it was found on and any other
+sites listing it (e.g. *via LinkedIn · also on Dice, Glassdoor*).
 
 * **Free Basic plan:** 200 requests/month. A weekday run uses 8 (5 for the main briefing, 3 for the partner profile; one per
   search phrase, 10 jobs each), so about 176 a month, which leaves room for about 3 manual runs. More phrases or
@@ -156,6 +172,7 @@ requests a month.
 | Skip a company (e.g. my current employer) | `search.exclude_companies` |
 | Exclude more states / places | `location.exclude_states` (e.g. `["CA", "WA"]`), `location.exclude_areas` |
 | Get more jobs per run | `search.queries`, `sources.jsearch.num_pages`, `date_posted` (watch the 200/month limit) |
+| Watch a company's own careers site | `sources.careers.companies` (find the board with `scripts/find_board.py`) |
 | Change how jobs are pre-ranked | `skills.have` (resume skills, weighted), `skills.gaps` |
 | Rate more or fewer jobs per day | `rating.max_jobs` |
 | Mark jobs asking for more years than you have | `rating.years_experience` |

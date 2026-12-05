@@ -113,6 +113,25 @@ sources:
     extra_params:          # extra JSearch filters (Google's own job-type filter; the screening above still applies)
       employment_types: "FULLTIME"
     num_pages: 1           # 10 jobs per page; each page counts as one request (3 queries x 1 page x ~22 weekdays = ~66/month)
+  # Company career sites, read from the public job feeds of their hiring systems: no key, no cost, no limit.
+  # Only the companies listed here are checked. For each: name (as in job postings / the USCIS H-1B data),
+  # ats (greenhouse | lever | ashby | smartrecruiters) and board (from the careers URL: boards.greenhouse.io/<board>,
+  # jobs.lever.co/<board>, jobs.ashbyhq.com/<board>, jobs.smartrecruiters.com/<board>).
+  # Find a company's board with:  python scripts/find_board.py "Company Name"
+  # A board that stops working (the company changed systems) is reported in the briefing; the rest still run.
+  careers:
+    enabled: true
+    companies:             # EXAMPLES of large H-1B sponsors on these systems; replace with companies you want
+      - {name: "Stripe", ats: greenhouse, board: stripe}
+      - {name: "Databricks", ats: greenhouse, board: databricks}
+      - {name: "Airbnb", ats: greenhouse, board: airbnb}
+      - {name: "GitLab", ats: greenhouse, board: gitlab}
+      - {name: "Figma", ats: greenhouse, board: figma}
+      - {name: "Palantir Technologies", ats: lever, board: palantir}
+      - {name: "Spotify", ats: lever, board: spotify}
+      - {name: "Ramp", ats: ashby, board: ramp}
+      - {name: "Notion", ats: ashby, board: notion}
+      - {name: "Visa", ats: smartrecruiters, board: Visa}
 
 # -----------------------------------------------------------------------------
 # Your skills: used for the pre-rank and the rating (points for skills from your resume that a posting asks for)

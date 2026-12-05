@@ -1,9 +1,12 @@
 """Collect job postings and normalise them to one shape.
 
-The only source is Google for Jobs, through the JSearch API on RapidAPI (RAPIDAPI_KEY). Google gathers
-postings from LinkedIn, Dice, Glassdoor, Indeed, ZipRecruiter, company career sites and more; each job
-records which site Google found it on ("via") and every other site listing it ("also_via").
-LinkedIn, Dice and Glassdoor have no public job-search APIs of their own.
+Two sources, both on by default:
+  jsearch  Google for Jobs, through the JSearch API on RapidAPI (RAPIDAPI_KEY). Google gathers postings from
+           LinkedIn, Dice, Glassdoor, Indeed, ZipRecruiter, company career sites and more; each job records which
+           site Google found it on ("via") and every other site listing it ("also_via").
+  careers  company career sites, read from the public job feeds of Greenhouse, Lever, Ashby and SmartRecruiters
+           (no key): see jobportal/careers.py. The same job found by both is kept once (screen.dedupe_key).
+LinkedIn, Dice, Indeed and Glassdoor have no public job-search APIs of their own and are not scraped.
 
 Each job is a plain dict (so it can be saved as JSON as-is):
   key, source, title, company, location, locations[], remote (True/False/None), url,
@@ -184,7 +187,9 @@ def collect(settings, secrets: Secrets, wanted: TitleCheck) -> tuple[list[dict],
     queries = settings["search"]["queries"]
     status: dict[str, dict] = {}
     jobs: list[dict] = []
-    runners = {"jsearch": lambda c: jsearch(c, queries, wanted, secrets)}
+    from jobportal.careers import careers  # here, not at the top: careers.py imports helpers from this module
+    runners = {"jsearch": lambda c: jsearch(c, queries, wanted, secrets),
+               "careers": lambda c: careers(c, wanted)}
     for name, fn in runners.items():
         cfg = src.get(name) or {}
         if not cfg.get("enabled"):
@@ -193,7 +198,9 @@ def collect(settings, secrets: Secrets, wanted: TitleCheck) -> tuple[list[dict],
             found, problems = fn(cfg)
             status[name] = {"count": len(found)}
             if problems:  # some phrases failed, the rest worked: still a usable run
-                status[name]["error"] = f"{len(problems)} of {len(settings['search']['queries'])} searches failed: " + "; ".join(problems)
+                what = "searches" if name == "jsearch" else "career sites"
+                total = len(queries) if name == "jsearch" else len((cfg.get("companies") or []))
+                status[name]["error"] = f"{len(problems)} of {total} {what} failed: " + "; ".join(problems)
             jobs.extend(found)
         except SkipSource as e:
             status[name] = {"count": 0, "skipped": str(e)}

@@ -328,3 +328,124 @@ def test_standard_rating():
     assert any(d["skill"] == "Lightning Web Components" and d["on_your_resume"] for d in analysis["skills_in_demand"])
     assert all(not k.startswith("_") for m in analysis["matches"] for k in m)
     assert "anthropic" not in sys.modules  # no AI library is loaded
+
+
+def test_career_sites():
+    """Company career-site feeds (Greenhouse, Lever, Ashby, SmartRecruiters): parsed into the same job shape,
+    title-filtered, screened like any other job, and merged with the same job found through JSearch."""
+    import requests
+    from jobportal import careers, sources
+    from jobportal.config import Secrets
+    from jobportal.screen import dedupe_key, employment_kind
+    desc = "<p>Build Lightning Web Components and Apex. 7+ years of Salesforce experience.</p>"
+    feeds = {
+        "boards-api.greenhouse.io/v1/boards/acme/jobs": {"jobs": [
+            {"id": 11, "title": "Senior Salesforce Developer", "location": {"name": "Austin, TX"},
+             "absolute_url": "https://boards.greenhouse.io/acme/jobs/11", "updated_at": "2026-10-08T10:00:00-05:00",
+             "first_published": "2026-10-07T09:00:00-05:00", "content": "&lt;p&gt;Build LWC and Apex.&lt;/p&gt;"},
+            {"id": 12, "title": "Account Executive", "location": {"name": "Austin, TX"}, "content": ""}]},
+        "api.lever.co/v0/postings/globex": [
+            {"id": "lv-1", "text": "Lead Salesforce Engineer", "hostedUrl": "https://jobs.lever.co/globex/lv-1",
+             "categories": {"location": "Remote - US", "commitment": "Full-time"}, "workplaceType": "remote",
+             "country": "US", "createdAt": 1791460800000, "descriptionPlain": "Own our Salesforce org.",
+             "lists": [{"text": "Requirements", "content": "<li>Apex</li><li>LWC</li>"}],
+             "salaryRange": {"min": 160000, "max": 190000, "currency": "USD", "interval": "per-year-salary"}},
+            {"id": "lv-2", "text": "Senior Salesforce Developer", "hostedUrl": "https://jobs.lever.co/globex/lv-2",
+             "categories": {"location": "Toronto", "commitment": "Contract"}, "country": "CA", "createdAt": 1791460800000,
+             "descriptionPlain": "6-month contract."}],
+        "api.ashbyhq.com/posting-api/job-board/initech": {"jobs": [
+            {"id": "ab-1", "title": "Staff Salesforce Engineer", "location": "New York, NY",
+             "secondaryLocations": [{"location": "San Francisco, CA"}], "isRemote": False, "isListed": True,
+             "employmentType": "FullTime", "jobUrl": "https://jobs.ashbyhq.com/initech/ab-1",
+             "publishedAt": "2026-10-06T12:00:00.000+00:00", "descriptionPlain": "Apex and LWC.",
+             "address": {"postalAddress": {"addressCountry": "United States"}},
+             "compensation": {"compensationTierSummary": "$170K – $210K"}},
+            {"id": "ab-2", "title": "Senior Salesforce Developer", "isListed": False, "location": "Remote"}]},
+        "api.smartrecruiters.com/v1/companies/Umbrella/postings": {"totalFound": 1, "content": [
+            {"id": "sr-1", "name": "Senior Salesforce Developer", "releasedDate": "2026-10-05T16:54:54.835Z",
+             "location": {"city": "Chicago", "region": "IL", "country": "us", "remote": False},
+             "typeOfEmployment": {"label": "Full-time"}}]},
+        "api.smartrecruiters.com/v1/companies/Umbrella/postings/sr-1": {
+            "postingUrl": "https://jobs.smartrecruiters.com/Umbrella/sr-1",
+            "jobAd": {"sections": {"jobDescription": {"text": desc}, "qualifications": {"text": "<li>Apex</li>"}}}},
+    }
+
+    def fake_get_json(url, params=None, headers=None):
+        key = url.split("://", 1)[1]
+        if key not in feeds:
+            resp = requests.Response()
+            resp.status_code = 404
+            raise requests.HTTPError("404", response=resp)
+        return feeds[key]
+
+    cfg = {"companies": [{"name": "Acme Analytics", "ats": "greenhouse", "board": "acme"},
+                         {"name": "Globex", "ats": "lever", "board": "globex"},
+                         {"name": "Initech", "ats": "ashby", "board": "initech"},
+                         {"name": "Umbrella Corp", "ats": "smartrecruiters", "board": "Umbrella"},
+                         {"name": "Gone Inc", "ats": "greenhouse", "board": "gone"},
+                         {"name": "Typo", "ats": "workday", "board": "x"}]}
+    real, real_sleep = careers.get_json, careers.time.sleep
+    careers.get_json, careers.time.sleep = fake_get_json, lambda s: None
+    try:
+        jobs, problems = careers.careers(cfg, lambda t: title_ok(t, S["search"]))
+        by = {j["key"]: j for j in jobs}
+        assert set(by) == {"greenhouse:acme:11", "lever:globex:lv-1", "lever:globex:lv-2", "ashby:initech:ab-1",
+                           "smartrecruiters:Umbrella:sr-1"}  # Account Executive and the unlisted job are skipped
+        gh = by["greenhouse:acme:11"]
+        assert gh["description"] == "Build LWC and Apex." and gh["posted"] == "2026-10-07" and gh["location"] == "Austin, TX"
+        assert gh["source"] == "careers" and gh["via"] == "Acme Analytics careers site" and gh["company"] == "Acme Analytics"
+        lv = by["lever:globex:lv-1"]
+        assert lv["remote"] is True and lv["salary"] == "$160k–$190k/yr" and lv["employment_types"] == ["FULLTIME"]
+        assert "• Apex" in lv["description"] and lv["country"] == "US" and lv["posted"] == "2026-10-08"
+        assert employment_kind(by["lever:globex:lv-2"]) == {"CONTRACTOR"}
+        ab = by["ashby:initech:ab-1"]
+        assert ab["salary"] == "$170K – $210K" and ab["locations"] == ["New York, NY", "San Francisco, CA"]
+        sr = by["smartrecruiters:Umbrella:sr-1"]
+        assert sr["location"] == "Chicago, IL" and "7+ years" in sr["description"] and sr["country"] == "US"
+        assert sr["url"] == "https://jobs.smartrecruiters.com/Umbrella/sr-1"
+        assert any("Gone Inc: HTTP 404" in p for p in problems) and any("unknown hiring system 'workday'" in p for p in problems)
+
+        # screened like any other job: the Canadian contract job is dropped, New York + San Francisco is kept
+        res = screen(jobs, S, None, TODAY)
+        kept = {j["key"] for j in res["jobs"]}
+        assert "lever:globex:lv-2" not in kept and "ashby:initech:ab-1" in kept and "greenhouse:acme:11" in kept
+
+        # the same job through JSearch and the careers site is shown once, listed on both
+        js = jsearch_job({"job_id": "x", "job_title": "Senior Salesforce Developer", "employer_name": "Acme Analytics, Inc.",
+                          "job_city": "Austin", "job_state": "TX", "job_publisher": "LinkedIn",
+                          "job_description": "Build LWC and Apex.", "job_posted_at_datetime_utc": "2026-10-08T00:00:00Z"})
+        assert dedupe_key(js) == dedupe_key(gh)
+        both = screen([js, gh], S, None, TODAY)
+        assert len(both["jobs"]) == 1 and both["dropped"]["duplicate (same job listed twice)"] == 1
+        one = both["jobs"][0]
+        assert {one["via"], *one["also_via"]} == {"LinkedIn", "Acme Analytics careers site"}
+
+        # every company failing is an error; no companies listed means the source is skipped
+        try:
+            careers.careers({"companies": [{"name": "Gone", "ats": "lever", "board": "gone"}]}, lambda t: True)
+            assert False, "every career site failing must be an error"
+        except RuntimeError as e:
+            assert "every career site failed" in str(e)
+        try:
+            careers.careers({"companies": []}, lambda t: True)
+            assert False
+        except sources.SkipSource:
+            pass
+
+        # both sources run side by side in collect(); JSearch without a key is skipped, careers still delivers
+        s2 = load_settings()
+        s2["sources"] = {"jsearch": {"enabled": True}, "careers": {"enabled": True, **cfg}}
+        found, status = sources.collect(s2, Secrets(), lambda t: title_ok(t, S["search"]))
+        assert status["jsearch"]["skipped"] and status["careers"]["count"] == 5
+        assert "2 of 6 career sites failed" in status["careers"]["error"]
+    finally:
+        careers.get_json, careers.time.sleep = real, real_sleep
+
+
+def test_find_board_names():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("find_board", Path(__file__).parent.parent / "scripts" / "find_board.py")
+    fb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fb)
+    assert fb.candidates("Capital One, Inc.")[:3] == ["capitalone", "capital-one", "CapitalOne"]
+    assert "palantir" in fb.candidates("Palantir Technologies")
