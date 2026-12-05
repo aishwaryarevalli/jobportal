@@ -1,0 +1,2687 @@
+{
+ "run_name": "Job Matches 2026-12-05 15-09-53",
+ "date": "2026-12-05",
+ "date_long": "Saturday, December 5, 2026",
+ "date_short": "Sat, Dec 5",
+ "generated_at": "3:09 PM PST",
+ "demo": false,
+ "model": null,
+ "cost_usd": 0,
+ "analysis": {
+  "headline": "Best match today: Software Engineer (Java/Python) at WorldQuant (score 77).",
+  "summary": "18 new jobs rated: 2 good matches, 3 stretches, 13 weak matches. 3 remote, 7 with a salary listed. Most asked for: Python, Java, TypeScript.",
+  "matches": [
+   {
+    "id": "J1",
+    "fit_score": 77,
+    "verdict": "Good match",
+    "apply_priority": "Apply this week",
+    "one_line": "16 of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for SQL, which is on your resume.",
+     "Asks for Data pipelines, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kubernetes, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer (Java/Python)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "18 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your SQL work near the top of your resume, using the posting's own words.",
+     "Don't claim Kubernetes. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 45,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 8,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J2",
+    "fit_score": 72,
+    "verdict": "Good match",
+    "apply_priority": "Apply this week",
+    "one_line": "8 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for SQL, which is on your resume.",
+     "Asks for Data pipelines, which is on your resume.",
+     "Asks for Snowflake, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Analytics Engineer) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "96 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your SQL work near the top of your resume, using the posting's own words.",
+     "Put your Data pipelines work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 29,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 20,
+     "details": 8,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J3",
+    "fit_score": 65,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "7 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for SQL, which is on your resume.",
+     "Asks for Machine learning, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Data Scientist) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "10 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your SQL work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 25,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J6",
+    "fit_score": 56,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "7 of your skills match; 1 gap; $112k\u2013$136k/yr.",
+    "why_you_fit": [
+     "Asks for Java, which is on your resume.",
+     "Asks for Algorithms, which is on your resume.",
+     "Asks for Kafka, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kubernetes, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 3+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "4 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Java work near the top of your resume, using the posting's own words.",
+     "Put your Algorithms work near the top of your resume, using the posting's own words.",
+     "Don't claim Kubernetes. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 17,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J9",
+    "fit_score": 50,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "2 of your skills match; $170k\u2013$282k/yr.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Machine Learning, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Machine Learning Engineer - Agentic AI) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "13 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Machine Learning work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 10,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J5",
+    "fit_score": 48,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "5 of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Machine learning, which is on your resume.",
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kubernetes, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 3+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "23 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Machine learning work near the top of your resume, using the posting's own words.",
+     "Don't claim Kubernetes. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 19,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 5,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J13",
+    "fit_score": 48,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; 1 gap; $130k\u2013$180k/yr.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kotlin, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer I, Fullstack (Disputes Platform)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "32 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Don't claim Kotlin. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 6,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 18,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J8",
+    "fit_score": 44,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "3 of your skills match; 2 gaps; $130k\u2013$180k/yr.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for AWS, which is on your resume.",
+     "Asks for CI/CD, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kubernetes, which is not on your resume.",
+     "Asks for Kotlin, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer I, Backend (Continuous Delivery)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "32 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your AWS work near the top of your resume, using the posting's own words.",
+     "Don't claim Kubernetes. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 11,
+     "gaps": -12,
+     "level": 15,
+     "work_auth": 15,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J14",
+    "fit_score": 44,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; $116k\u2013$150k/yr.",
+    "why_you_fit": [
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "Asks for 3+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "16 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Java work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 4,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J15",
+    "fit_score": 44,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; $116k\u2013$150k/yr.",
+    "why_you_fit": [
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "Asks for 3+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "16 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Java work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 4,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J18",
+    "fit_score": 44,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "few of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "None of your listed skills appear in the posting text."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 2+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "96 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 0,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 20,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J10",
+    "fit_score": 42,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "3 of your skills match; 1 gap; $137k\u2013$151k/yr.",
+    "why_you_fit": [
+     "Asks for Data structures, which is on your resume.",
+     "Asks for Unit test, which is on your resume.",
+     "Asks for Agile, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Go, which is not on your resume."
+    ],
+    "seniority_check": "The title (Full Stack Engineer) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "17 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Data structures work near the top of your resume, using the posting's own words.",
+     "Put your Unit test work near the top of your resume, using the posting's own words.",
+     "Don't claim Go. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 8,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J11",
+    "fit_score": 42,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "2 of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "Asks for ML, which is on your resume.",
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kotlin, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 2+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your ML work near the top of your resume, using the posting's own words.",
+     "Put your Java work near the top of your resume, using the posting's own words.",
+     "Don't claim Kotlin. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 8,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J7",
+    "fit_score": 41,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "4 of your skills match; 2 gaps; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for AWS, which is on your resume.",
+     "Asks for Kafka, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume.",
+     "Asks for Terraform, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer II - Flows Experience) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "14 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your AWS work near the top of your resume, using the posting's own words.",
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 13,
+     "gaps": -12,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J4",
+    "fit_score": 40,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "5 of your skills match; 3 gaps; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Data pipeline, which is on your resume.",
+     "Asks for ML, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Go, which is not on your resume.",
+     "Asks for TypeScript, which is not on your resume.",
+     "Asks for System Design, which is not on your resume."
+    ],
+    "seniority_check": "The title (Applied AI Engineer) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "10 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Data pipeline work near the top of your resume, using the posting's own words.",
+     "Don't claim Go. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 23,
+     "gaps": -18,
+     "level": 15,
+     "work_auth": 15,
+     "details": 5,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J16",
+    "fit_score": 37,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; 2 gaps; salary not stated.",
+    "why_you_fit": [
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume.",
+     "Asks for Kotlin, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer, Toast Delivery Services) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Java work near the top of your resume, using the posting's own words.",
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 4,
+     "gaps": -12,
+     "level": 15,
+     "work_auth": 15,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J17",
+    "fit_score": 34,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "few of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "None of your listed skills appear in the posting text."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 2+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "96 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 0,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 20,
+     "details": 5,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J12",
+    "fit_score": 31,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "2 of your skills match; 2 gaps; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Docker, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume.",
+     "Asks for Node.js, which is not on your resume."
+    ],
+    "seniority_check": "The title (Full-Stack Software Engineer, (Forward Deployed), GPS) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "10 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Docker work near the top of your resume, using the posting's own words.",
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 8,
+     "gaps": -12,
+     "level": 15,
+     "work_auth": 15,
+     "details": 5,
+     "scam_cap": false
+    }
+   }
+  ],
+  "skills_in_demand": [
+   {
+    "skill": "Python",
+    "jobs": 9,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Java",
+    "jobs": 8,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "TypeScript",
+    "jobs": 6,
+    "on_your_resume": false,
+    "note": "Not on your resume. A gap to address honestly."
+   },
+   {
+    "skill": "Algorithms",
+    "jobs": 5,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Machine learning",
+    "jobs": 5,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Docker",
+    "jobs": 4,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "CI/CD",
+    "jobs": 4,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Kubernetes",
+    "jobs": 4,
+    "on_your_resume": false,
+    "note": "Not on your resume. A gap to address honestly."
+   }
+  ],
+  "action_plan": [
+   "This week: Software Engineer (Java/Python) at WorldQuant; Analytics Engineer at Stripe.",
+   "The most common gap today is TypeScript (6 jobs). Address it honestly in cover notes, or plan to learn it.",
+   "Before you spend time on an application, confirm with the recruiter that they'll sponsor a new H-1B (lottery) for someone on OPT, and whether they use E-Verify (for STEM OPT)."
+  ],
+  "interview_prep": null,
+  "bottom_line": ""
+ },
+ "no_ai_reason": "",
+ "max_jobs": 50,
+ "h1b_years": "FY2021\u2013FY2023",
+ "sources": {
+  "jsearch": {
+   "count": 22
+  },
+  "careers": {
+   "count": 958,
+   "checked": 228
+  }
+ },
+ "dropped": {
+  "not full-time": 1,
+  "says no sponsorship": 15,
+  "asks for more than 3 years": 53,
+  "older than 30 days": 779,
+  "duplicate (same job listed twice)": 6,
+  "outside the US": 46
+ },
+ "brief": {
+  "kicker": "Entry-level data & software jobs (0\u20133 yrs) \u00b7 anywhere in the US \u00b7 companies that sponsor new H-1Bs (OPT) \u00b7 via Google Jobs + career sites",
+  "job_noun": "job",
+  "auth_label": "H-1B",
+  "evidence_label": "with H-1B sponsorship evidence",
+  "restricted_label": "said no sponsorship / no OPT",
+  "footer": "Only companies with evidence of sponsoring NEW H-1B petitions are shown: the posting says it sponsors, or the employer had new (first-time) H-1B petitions approved in USCIS's H-1B Employer Data Hub (FY2021\u2013FY2023). Postings that only accept H-1B transfers or say no OPT / CPT are hidden. A past sponsor may not sponsor this role; always confirm with the recruiter that they'll file a new H-1B (lottery) for someone on OPT, and whether they use E-Verify, which a STEM OPT extension requires."
+ },
+ "profile": null,
+ "no_sponsor": [
+  {
+   "title": "Data Scientist, Junior",
+   "company": "Booz Allen Hamilton",
+   "location": "Rose Hill, Virginia",
+   "url": "https://www.adzuna.com/details/5987557842",
+   "phrase": "\u2026ining, or machine learning techniques \u2022 Ability to obtain a Secret clearance \u2022 HS diploma or GED Nice If You Have: \u2022 Experience in the d\u2026"
+  },
+  {
+   "title": "Mid Level Software Developer, Hypervelocity/C++ Sign On Bonus",
+   "company": "Amentum",
+   "location": "Dahlgren, Virginia",
+   "url": "https://www.amentumcareers.com/jobs/mid-level-software-developer-hypervelocity-c-sign-on-bonus-dahlgren-virginia-united-states",
+   "phrase": "\u2026\u2022 Must have an Active SECRET US Government Clearance. Note: US Citizenship is required to obtain a SECRET Clearance. \u2022 3+ years of C++ experience\u2026"
+  },
+  {
+   "title": "Software Engineer",
+   "company": "The Mitre Corporation",
+   "location": "McLean, Virginia",
+   "url": "https://careers.mitre.org/us/en/job/R117614/Software-Engineer",
+   "phrase": "\u2026borative software development practices \u2022 Active or current DoD or federal government security clearance This requisition r\u2026"
+  },
+  {
+   "title": "Associate Software Engineer - Node.js / Go (Golang)",
+   "company": "ConceptSolutions",
+   "location": "Reston, Virginia",
+   "url": "https://bebee.com/us/jobs/associate-software-engineer-nodejs-go-golang-conceptsolutions-reston--appcast-7428_4cb41fd965746ec4dc251fecd26920a7cb8bc5466f33db49f7e002c2ea30c291",
+   "phrase": "\u2026the Washington, DC metropolitan area.Security Requirement: U.S. citizenship required. Candidates must be eligible to obtain and maintain a DoW s\u2026"
+  },
+  {
+   "title": "Associate Software Engineer I \u2013 CDS / Engine System Software - Onsite",
+   "company": "Pratt & Whitney",
+   "location": "East Hartford, Connecticut",
+   "url": "https://www.indeed.com/viewjob?jk=0bf384228d865d91",
+   "phrase": "\u2026. Citizen, U.S. Person, or Immigration Status Requirements: Security Clearance Type: None/Not Required Security Clearance Status: Not Requ\u2026"
+  },
+  {
+   "title": "F-22 Simulation Software Engineer (Associate, Experienced, and S Jobs",
+   "company": "Boeing",
+   "location": "Berkeley, Missouri",
+   "url": "https://www.clearancejobs.com/jobs/9359974/f-22-simulation-software-engineer-associate-experienced-and-s",
+   "phrase": "\u2026ance Post-Start is required. Visa Sponsorship Employer will not sponsor applicants for employment visa status. Shift This position\u2026"
+  },
+  {
+   "title": "Scientific AI Engineer",
+   "company": "Harvard University",
+   "location": "Boston, MA",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990017237646-scientific-ai-engineer",
+   "phrase": "\u2026week. \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position. \u2022 Pre-Employment Screening: Identity \u2022 I\u2026"
+  },
+  {
+   "title": "Research Associate - Data Science and AI for Leaders, Division of Research and Faculty Development",
+   "company": "Harvard University",
+   "location": "Boston, MA",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990017126326-research-associate-data-science-and-ai-for-leaders-division-of-research-and-faculty-development",
+   "phrase": "\u2026week \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position \u2022 Pre-Employment Screening: Education, Id\u2026"
+  },
+  {
+   "title": "Software Developer",
+   "company": "Harvard University",
+   "location": "Remote (company in Boston, MA)",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990017041556-software-developer",
+   "phrase": "\u2026week \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position \u2022 Pre-Employment Screening: Identity \u2022 Ot\u2026"
+  },
+  {
+   "title": "Bioinformatics Software Engineer",
+   "company": "Harvard University",
+   "location": "Boston, MA",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990017041546-bioinformatics-software-engineer",
+   "phrase": "\u2026week \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position. \u2022 Pre-Employment Screening: Identity \u2022 O\u2026"
+  },
+  {
+   "title": "Data Scientist",
+   "company": "Harvard University",
+   "location": "Cambridge, MA",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990016725996-data-scientist",
+   "phrase": "\u2026week \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position \u2022 Pre-Employment Screening: Identity \u2022 Ot\u2026"
+  },
+  {
+   "title": "Full Stack Application Developer",
+   "company": "Arista Networks",
+   "location": "Cary, NC",
+   "url": "https://jobs.smartrecruiters.com/AristaNetworks/744000163713504-full-stack-application-developer",
+   "phrase": "\u2026rized to work for any employer in the U.S. The Company will not sponsor applicants for work visas for this position at this time. A\u2026"
+  },
+  {
+   "title": "2027 Launchpad Software Engineer Program",
+   "company": "IMC",
+   "location": "Chicago, United States",
+   "url": "https://job-boards.eu.greenhouse.io/imc/jobs/5039502101",
+   "phrase": "\u2026for a summer 2028 internship. Please note that immigration sponsorship is not offered for this specific opening. About Us IMC is a research-drive\u2026"
+  },
+  {
+   "title": "Strategy Data Scientist",
+   "company": "BILL",
+   "location": "United States",
+   "url": "https://www.bill.com/job?6267029004&gh_jid=6267029004",
+   "phrase": "\u2026g Visa Sponsorship:&nbsp; Please note that this position is not eligible for visa sponsorship. Applicants must have authorization to work in the United S\u2026"
+  }
+ ],
+ "scored": [
+  {
+   "key": "greenhouse:worldquant:4732216006",
+   "source": "careers",
+   "title": "Software Engineer (Java/Python)",
+   "company": "WorldQuant",
+   "location": "Budapest",
+   "locations": [
+    "Budapest"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/worldquant/jobs/4732216006",
+   "posted": "2026-11-30",
+   "salary": null,
+   "via": "WorldQuant careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "WORLDQUANT LLC",
+   "sponsor": {
+    "status": "history",
+    "label": "18 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: WORLDQUANT LLC \u2014 18 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 62 extensions/transfers, 3 denied, FY2021\u20132023"
+   },
+   "skill_points": 60,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "data pipelines",
+    "Spark",
+    "pandas",
+    "Snowflake",
+    "Databricks",
+    "Java",
+    "data structures",
+    "Kafka",
+    "Docker",
+    "CI/CD",
+    "JUnit",
+    "agile",
+    "Git",
+    "Linux"
+   ],
+   "gaps": [
+    "Kubernetes"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "WORLDQUANT|software engineer",
+   "pre_rank": 75,
+   "ai": {
+    "id": "J1",
+    "fit_score": 77,
+    "verdict": "Good match",
+    "apply_priority": "Apply this week",
+    "one_line": "16 of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for SQL, which is on your resume.",
+     "Asks for Data pipelines, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kubernetes, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer (Java/Python)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "18 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your SQL work near the top of your resume, using the posting's own words.",
+     "Don't claim Kubernetes. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 45,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 8,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 6074
+  },
+  {
+   "key": "greenhouse:stripe:8430938",
+   "source": "careers",
+   "title": "Analytics Engineer",
+   "company": "Stripe",
+   "location": "New York or San Francisco",
+   "locations": [
+    "New York or San Francisco"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://stripe.com/jobs/search?gh_jid=8430938",
+   "posted": "2026-11-30",
+   "salary": null,
+   "via": "Stripe careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "STRIPE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "96 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: STRIPE INC \u2014 96 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 568 extensions/transfers, 12 denied, FY2021\u20132023"
+   },
+   "skill_points": 32,
+   "skills_matched": [
+    "SQL",
+    "data pipelines",
+    "Snowflake",
+    "Databricks",
+    "data modeling",
+    "dbt",
+    "Tableau",
+    "data quality"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "STRIPE|analytics engineer",
+   "pre_rank": 47,
+   "ai": {
+    "id": "J2",
+    "fit_score": 72,
+    "verdict": "Good match",
+    "apply_priority": "Apply this week",
+    "one_line": "8 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for SQL, which is on your resume.",
+     "Asks for Data pipelines, which is on your resume.",
+     "Asks for Snowflake, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Analytics Engineer) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "96 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your SQL work near the top of your resume, using the posting's own words.",
+     "Put your Data pipelines work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 29,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 20,
+     "details": 8,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 2882
+  },
+  {
+   "key": "greenhouse:stitchfix:8406513",
+   "source": "careers",
+   "title": "Data Scientist",
+   "company": "Stitch Fix",
+   "location": "Remote, USA",
+   "locations": [
+    "Remote, USA"
+   ],
+   "remote": true,
+   "country": "",
+   "url": "https://www.stitchfix.com/careers/jobs?gh_jid=8406513&gh_jid=8406513",
+   "posted": "2026-11-20",
+   "salary": null,
+   "via": "Stitch Fix careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "STITCH FIX INC",
+   "sponsor": {
+    "status": "history",
+    "label": "10 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: STITCH FIX INC \u2014 10 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 59 extensions/transfers, 3 denied, FY2021\u20132023"
+   },
+   "skill_points": 28,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "machine learning",
+    "Algorithms",
+    "statistical",
+    "A/B testing",
+    "Matplotlib"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "STITCH FIX|data scientist",
+   "pre_rank": 43,
+   "ai": {
+    "id": "J3",
+    "fit_score": 65,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "7 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for SQL, which is on your resume.",
+     "Asks for Machine learning, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Data Scientist) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "10 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your SQL work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 25,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 5796
+  },
+  {
+   "key": "jsearch:UXU0RU9MOVdWN0pKU285a0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV2hKZFd4VVJFOWxPWFV6Wm1SdVRscHhRVE5IV0VkU1dtNXpTMnRtUWtoWWNITjZaMjUwUTFKME1WSkZjRlJ6VFd0eGFsbHNTVmxSUkZkWmVHWjFlalF3TlV4WVpGbFNObFUyUWpKRFYzZGFOWGRmVUUxa05HNDRNWEJ5V0daek1YaEpSWHBSUW1sYVN6aE1WR3RRYjJSbFkxcFdkMEV6VkdkT01saFRWRWN0Y21jNVUxWVNGM2cxYTFWaExVeEtTMGxFYjNkT05GQTFORVExYjBGakdpSkJTRTR3UlRkR1RXTnJPV2hFUVhOd05WUXdOakpIZUhSdGFqQjZabkZIVVdOUjowN2EzNDNlYg",
+   "source": "jsearch",
+   "title": "Software Engineer II - Discover Studio",
+   "company": "Qualtrics",
+   "location": "Reston, Virginia",
+   "locations": [
+    "Reston, Virginia"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://www.qualtrics.com/careers/us/en/job/8357630/Software-Engineer-II-Discover-Studio",
+   "posted": null,
+   "salary": "$112k\u2013$136k/yr",
+   "via": "Qualtrics",
+   "also_via": [],
+   "employment_types": [],
+   "sponsor": {
+    "status": "history",
+    "label": "4 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: QUALTRICS LLC \u2014 4 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 186 extensions/transfers, 3 denied, FY2021\u20132023"
+   },
+   "skill_points": 19,
+   "skills_matched": [
+    "Java",
+    "algorithms",
+    "Kafka",
+    "Docker",
+    "CI/CD",
+    "unit test",
+    "Agile"
+   ],
+   "gaps": [
+    "Kubernetes"
+   ],
+   "work_mode": "Hybrid",
+   "dedupe_key": "QUALTRICS|software engineer ii discover studio",
+   "pre_rank": 34,
+   "ai": {
+    "id": "J6",
+    "fit_score": 56,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "7 of your skills match; 1 gap; $112k\u2013$136k/yr.",
+    "why_you_fit": [
+     "Asks for Java, which is on your resume.",
+     "Asks for Algorithms, which is on your resume.",
+     "Asks for Kafka, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kubernetes, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 3+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "4 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Java work near the top of your resume, using the posting's own words.",
+     "Put your Algorithms work near the top of your resume, using the posting's own words.",
+     "Don't claim Kubernetes. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 17,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 7953
+  },
+  {
+   "key": "greenhouse:didi:8356571",
+   "source": "careers",
+   "title": "Machine Learning Engineer - Agentic AI",
+   "company": "DiDi Labs",
+   "location": "San Jose, CA",
+   "locations": [
+    "San Jose, CA"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/didi/jobs/8356571",
+   "posted": "2026-11-05",
+   "salary": "$170k\u2013$282k/yr",
+   "via": "DiDi Labs careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "DIDI USA INC DBA DIDI LABS INC",
+   "sponsor": {
+    "status": "history",
+    "label": "13 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: DIDI USA INC DBA DIDI LABS INC \u2014 13 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 33 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 11,
+   "skills_matched": [
+    "Python",
+    "Machine Learning"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "DIDI LABS|machine learning engineer agentic ai",
+   "pre_rank": 26,
+   "ai": {
+    "id": "J9",
+    "fit_score": 50,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "2 of your skills match; $170k\u2013$282k/yr.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Machine Learning, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Machine Learning Engineer - Agentic AI) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "13 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Machine Learning work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 10,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 4595
+  },
+  {
+   "key": "greenhouse:imc:4960533101",
+   "source": "careers",
+   "title": "Software Engineer - AI Tooling",
+   "company": "IMC",
+   "location": "Chicago, United States",
+   "locations": [
+    "Chicago, United States"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4960533101",
+   "posted": "2026-11-06",
+   "salary": null,
+   "via": "IMC careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "IMC AMERICAS INC",
+   "sponsor": {
+    "status": "history",
+    "label": "23 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: IMC AMERICAS INC \u2014 23 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 8 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 21,
+   "skills_matched": [
+    "Python",
+    "machine learning",
+    "Java",
+    "algorithms",
+    "Docker"
+   ],
+   "gaps": [
+    "Kubernetes"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "IMC|software engineer ai tooling",
+   "pre_rank": 36,
+   "ai": {
+    "id": "J5",
+    "fit_score": 48,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "5 of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Machine learning, which is on your resume.",
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kubernetes, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 3+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "23 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Machine learning work near the top of your resume, using the posting's own words.",
+     "Don't claim Kubernetes. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 19,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 5,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 4709
+  },
+  {
+   "key": "greenhouse:affirm:8221921003",
+   "source": "careers",
+   "title": "Software Engineer I, Fullstack (Disputes Platform)",
+   "company": "Affirm",
+   "location": "Remote US",
+   "locations": [
+    "Remote US"
+   ],
+   "remote": true,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/affirm/jobs/8221921003",
+   "posted": "2026-12-01",
+   "salary": "$130k\u2013$180k/yr",
+   "via": "Affirm careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "AFFIRM INC",
+   "sponsor": {
+    "status": "history",
+    "label": "32 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: AFFIRM INC \u2014 32 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 205 extensions/transfers, 7 denied, FY2021\u20132023"
+   },
+   "skill_points": 6,
+   "skills_matched": [
+    "Python"
+   ],
+   "gaps": [
+    "Kotlin"
+   ],
+   "work_mode": "Remote",
+   "dedupe_key": "AFFIRM|software engineer i fullstack",
+   "pre_rank": 21,
+   "ai": {
+    "id": "J13",
+    "fit_score": 48,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; 1 gap; $130k\u2013$180k/yr.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kotlin, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer I, Fullstack (Disputes Platform)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "32 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Don't claim Kotlin. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 6,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 18,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 4594
+  },
+  {
+   "key": "greenhouse:affirm:8181183003",
+   "source": "careers",
+   "title": "Software Engineer I, Backend (Continuous Delivery)",
+   "company": "Affirm",
+   "location": "Remote US",
+   "locations": [
+    "Remote US"
+   ],
+   "remote": true,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/affirm/jobs/8181183003",
+   "posted": "2026-11-12",
+   "salary": "$130k\u2013$180k/yr",
+   "via": "Affirm careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "AFFIRM INC",
+   "sponsor": {
+    "status": "history",
+    "label": "32 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: AFFIRM INC \u2014 32 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 205 extensions/transfers, 7 denied, FY2021\u20132023"
+   },
+   "skill_points": 13,
+   "skills_matched": [
+    "Python",
+    "AWS",
+    "CI/CD"
+   ],
+   "gaps": [
+    "Kubernetes",
+    "Kotlin"
+   ],
+   "work_mode": "Remote",
+   "dedupe_key": "AFFIRM|software engineer i backend",
+   "pre_rank": 28,
+   "ai": {
+    "id": "J8",
+    "fit_score": 44,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "3 of your skills match; 2 gaps; $130k\u2013$180k/yr.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for AWS, which is on your resume.",
+     "Asks for CI/CD, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kubernetes, which is not on your resume.",
+     "Asks for Kotlin, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer I, Backend (Continuous Delivery)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "32 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your AWS work near the top of your resume, using the posting's own words.",
+     "Don't claim Kubernetes. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 11,
+     "gaps": -12,
+     "level": 15,
+     "work_auth": 15,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 5404
+  },
+  {
+   "key": "greenhouse:ixllearning:8963047002",
+   "source": "careers",
+   "title": "Software Engineer",
+   "company": "IXL Learning",
+   "location": "San Mateo, CA",
+   "locations": [
+    "San Mateo, CA"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://www.ixl.com/company/jobs?gh_jid=8963047002",
+   "posted": "2026-11-25",
+   "salary": "$116k\u2013$150k/yr",
+   "via": "IXL Learning careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "IXL LEARNING INC",
+   "sponsor": {
+    "status": "history",
+    "label": "16 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: IXL LEARNING INC \u2014 16 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 19 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 4,
+   "skills_matched": [
+    "Java"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "IXL LEARNING|software engineer",
+   "pre_rank": 19,
+   "ai": {
+    "id": "J14",
+    "fit_score": 44,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; $116k\u2013$150k/yr.",
+    "why_you_fit": [
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "Asks for 3+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "16 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Java work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 4,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 3300
+  },
+  {
+   "key": "greenhouse:ixllearning:8963067002",
+   "source": "careers",
+   "title": "Software Engineer, Core Technology",
+   "company": "IXL Learning",
+   "location": "San Mateo, CA",
+   "locations": [
+    "San Mateo, CA"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://www.ixl.com/company/jobs?gh_jid=8963067002",
+   "posted": "2026-11-25",
+   "salary": "$116k\u2013$150k/yr",
+   "via": "IXL Learning careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "IXL LEARNING INC",
+   "sponsor": {
+    "status": "history",
+    "label": "16 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: IXL LEARNING INC \u2014 16 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 19 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 4,
+   "skills_matched": [
+    "Java"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "IXL LEARNING|software engineer core technology",
+   "pre_rank": 19,
+   "ai": {
+    "id": "J15",
+    "fit_score": 44,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; $116k\u2013$150k/yr.",
+    "why_you_fit": [
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "Asks for 3+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "16 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Java work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 4,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 3354
+  },
+  {
+   "key": "greenhouse:stripe:8289422",
+   "source": "careers",
+   "title": "Frontend Engineer, Payments & Risk",
+   "company": "Stripe",
+   "location": "N/A",
+   "locations": [
+    "N/A"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://stripe.com/jobs/search?gh_jid=8289422",
+   "posted": "2026-12-04",
+   "salary": null,
+   "via": "Stripe careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "STRIPE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "96 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: STRIPE INC \u2014 96 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 568 extensions/transfers, 12 denied, FY2021\u20132023"
+   },
+   "skill_points": 0,
+   "skills_matched": [],
+   "gaps": [
+    "TypeScript"
+   ],
+   "work_mode": "On-site",
+   "dedupe_key": "STRIPE|frontend engineer payments risk",
+   "pre_rank": 15,
+   "ai": {
+    "id": "J18",
+    "fit_score": 44,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "few of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "None of your listed skills appear in the posting text."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 2+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "96 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 0,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 20,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 3438
+  },
+  {
+   "key": "greenhouse:scopely:5476480008",
+   "source": "careers",
+   "title": "Full Stack Engineer",
+   "company": "Scopely",
+   "location": "US - United States",
+   "locations": [
+    "US - United States"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/scopely/jobs/5476480008?gh_jid=5476480008",
+   "posted": "2026-11-09",
+   "salary": "$137k\u2013$151k/yr",
+   "via": "Scopely careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "SCOPELY INC",
+   "sponsor": {
+    "status": "history",
+    "label": "17 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: SCOPELY INC \u2014 17 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 22 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 9,
+   "skills_matched": [
+    "data structures",
+    "unit test",
+    "agile"
+   ],
+   "gaps": [
+    "Go"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "SCOPELY|full stack engineer",
+   "pre_rank": 24,
+   "ai": {
+    "id": "J10",
+    "fit_score": 42,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "3 of your skills match; 1 gap; $137k\u2013$151k/yr.",
+    "why_you_fit": [
+     "Asks for Data structures, which is on your resume.",
+     "Asks for Unit test, which is on your resume.",
+     "Asks for Agile, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Go, which is not on your resume."
+    ],
+    "seniority_check": "The title (Full Stack Engineer) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "17 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Data structures work near the top of your resume, using the posting's own words.",
+     "Put your Unit test work near the top of your resume, using the posting's own words.",
+     "Don't claim Go. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 8,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 5102
+  },
+  {
+   "key": "greenhouse:toast:8386144",
+   "source": "careers",
+   "title": "Software Engineer II, Support AI",
+   "company": "Toast",
+   "location": "Remote, US",
+   "locations": [
+    "Remote, US"
+   ],
+   "remote": true,
+   "country": "",
+   "url": "https://careers.toasttab.com/jobs?gh_jid=8386144",
+   "posted": "2026-11-17",
+   "salary": null,
+   "via": "Toast careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "TOAST INC",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: TOAST INC \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 73 extensions/transfers, 5 denied, FY2021\u20132023"
+   },
+   "skill_points": 9,
+   "skills_matched": [
+    "ML",
+    "Java"
+   ],
+   "gaps": [
+    "Kotlin"
+   ],
+   "work_mode": "Hybrid",
+   "dedupe_key": "TOAST|software engineer ii support ai",
+   "pre_rank": 24,
+   "ai": {
+    "id": "J11",
+    "fit_score": 42,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "2 of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "Asks for ML, which is on your resume.",
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Kotlin, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 2+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your ML work near the top of your resume, using the posting's own words.",
+     "Put your Java work near the top of your resume, using the posting's own words.",
+     "Don't claim Kotlin. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 8,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 7604
+  },
+  {
+   "key": "greenhouse:klaviyo:8199437003",
+   "source": "careers",
+   "title": "Software Engineer II - Flows Experience",
+   "company": "Klaviyo",
+   "location": "Boston, MA",
+   "locations": [
+    "Boston, MA"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://www.klaviyo.com/careers/jobs/8199437003?gh_jid=8199437003",
+   "posted": "2026-11-12",
+   "salary": null,
+   "via": "Klaviyo careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "KLAVIYO INC",
+   "sponsor": {
+    "status": "history",
+    "label": "14 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: KLAVIYO INC \u2014 14 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 47 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 15,
+   "skills_matched": [
+    "Python",
+    "AWS",
+    "Kafka",
+    "CI/CD"
+   ],
+   "gaps": [
+    "TypeScript",
+    "Terraform"
+   ],
+   "work_mode": "On-site",
+   "dedupe_key": "KLAVIYO|software engineer ii flows experience",
+   "pre_rank": 30,
+   "ai": {
+    "id": "J7",
+    "fit_score": 41,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "4 of your skills match; 2 gaps; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for AWS, which is on your resume.",
+     "Asks for Kafka, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume.",
+     "Asks for Terraform, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer II - Flows Experience) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "14 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your AWS work near the top of your resume, using the posting's own words.",
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 13,
+     "gaps": -12,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 7340
+  },
+  {
+   "key": "greenhouse:scaleai:4751059005",
+   "source": "careers",
+   "title": "Applied AI Engineer",
+   "company": "Scale AI",
+   "location": "Kuwait City, Kuwait",
+   "locations": [
+    "Kuwait City, Kuwait"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4751059005",
+   "posted": "2026-11-06",
+   "salary": null,
+   "via": "Scale AI careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "SCALE AI INC",
+   "sponsor": {
+    "status": "history",
+    "label": "10 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: SCALE AI INC \u2014 10 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 27 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 26,
+   "skills_matched": [
+    "Python",
+    "data pipeline",
+    "ML",
+    "Java",
+    "AWS"
+   ],
+   "gaps": [
+    "Go",
+    "TypeScript",
+    "System Design"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "SCALE AI|applied ai engineer",
+   "pre_rank": 41,
+   "ai": {
+    "id": "J4",
+    "fit_score": 40,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "5 of your skills match; 3 gaps; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Data pipeline, which is on your resume.",
+     "Asks for ML, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Go, which is not on your resume.",
+     "Asks for TypeScript, which is not on your resume.",
+     "Asks for System Design, which is not on your resume."
+    ],
+    "seniority_check": "The title (Applied AI Engineer) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "10 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Data pipeline work near the top of your resume, using the posting's own words.",
+     "Don't claim Go. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 23,
+     "gaps": -18,
+     "level": 15,
+     "work_auth": 15,
+     "details": 5,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 5112
+  },
+  {
+   "key": "greenhouse:toast:8167216",
+   "source": "careers",
+   "title": "Software Engineer, Toast Delivery Services",
+   "company": "Toast",
+   "location": "Remote, US",
+   "locations": [
+    "Remote, US"
+   ],
+   "remote": true,
+   "country": "",
+   "url": "https://careers.toasttab.com/jobs?gh_jid=8167216",
+   "posted": "2026-12-04",
+   "salary": null,
+   "via": "Toast careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "TOAST INC",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: TOAST INC \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 73 extensions/transfers, 5 denied, FY2021\u20132023"
+   },
+   "skill_points": 4,
+   "skills_matched": [
+    "Java"
+   ],
+   "gaps": [
+    "TypeScript",
+    "Kotlin"
+   ],
+   "work_mode": "Hybrid",
+   "dedupe_key": "TOAST|software engineer toast delivery services",
+   "pre_rank": 19,
+   "ai": {
+    "id": "J16",
+    "fit_score": 37,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; 2 gaps; salary not stated.",
+    "why_you_fit": [
+     "Asks for Java, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume.",
+     "Asks for Kotlin, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer, Toast Delivery Services) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Java work near the top of your resume, using the posting's own words.",
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 4,
+     "gaps": -12,
+     "level": 15,
+     "work_auth": 15,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 6410
+  },
+  {
+   "key": "greenhouse:stripe:8353949",
+   "source": "careers",
+   "title": "Frontend Engineer, Link",
+   "company": "Stripe",
+   "location": "N/A",
+   "locations": [
+    "N/A"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://stripe.com/jobs/search?gh_jid=8353949",
+   "posted": "2026-11-10",
+   "salary": null,
+   "via": "Stripe careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "STRIPE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "96 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: STRIPE INC \u2014 96 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 568 extensions/transfers, 12 denied, FY2021\u20132023"
+   },
+   "skill_points": 0,
+   "skills_matched": [],
+   "gaps": [
+    "TypeScript"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "STRIPE|frontend engineer link",
+   "pre_rank": 15,
+   "ai": {
+    "id": "J17",
+    "fit_score": 34,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "few of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "None of your listed skills appear in the posting text."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume."
+    ],
+    "seniority_check": "Asks for 2+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "96 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 0,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 20,
+     "details": 5,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 3730
+  },
+  {
+   "key": "greenhouse:scaleai:4751645005",
+   "source": "careers",
+   "title": "Full-Stack Software Engineer, (Forward Deployed), GPS",
+   "company": "Scale AI",
+   "location": "Kuwait City, Kuwait",
+   "locations": [
+    "Kuwait City, Kuwait"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4751645005",
+   "posted": "2026-11-06",
+   "salary": null,
+   "via": "Scale AI careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "SCALE AI INC",
+   "sponsor": {
+    "status": "history",
+    "label": "10 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: SCALE AI INC \u2014 10 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 27 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 9,
+   "skills_matched": [
+    "Python",
+    "Docker"
+   ],
+   "gaps": [
+    "TypeScript",
+    "Node.js"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "SCALE AI|full stack software engineer gps",
+   "pre_rank": 24,
+   "ai": {
+    "id": "J12",
+    "fit_score": 31,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "2 of your skills match; 2 gaps; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Docker, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume.",
+     "Asks for Node.js, which is not on your resume."
+    ],
+    "seniority_check": "The title (Full-Stack Software Engineer, (Forward Deployed), GPS) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "10 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Docker work near the top of your resume, using the posting's own words.",
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 8,
+     "gaps": -12,
+     "level": 15,
+     "work_auth": 15,
+     "details": 5,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 4539
+  }
+ ],
+ "more_new": [],
+ "unverified": [],
+ "still_open": [
+  {
+   "key": "smartrecruiters:abbvie:3743990017239256",
+   "source": "careers",
+   "title": "Associate Data Engineer I",
+   "company": "AbbVie",
+   "location": "Mettawa, IL",
+   "locations": [
+    "Mettawa, IL"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017239256-associate-data-engineer-i",
+   "posted": "2026-12-04",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 36,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "data pipelines",
+    "machine learning",
+    "data warehousing",
+    "Java",
+    "algorithms"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate data engineer i",
+   "pre_rank": 51,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017239256",
+    "dedupe_key": "ABBVIE|associate data engineer i",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Associate Data Engineer I",
+    "company": "AbbVie",
+    "location": "Mettawa, IL",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017239256-associate-data-engineer-i",
+    "fit_score": "90",
+    "verdict": "Strong match",
+    "sponsor": "history"
+   },
+   "description_chars": 3854
+  },
+  {
+   "key": "smartrecruiters:abbvie:3743990017238816",
+   "source": "careers",
+   "title": "Associate Data Engineer II",
+   "company": "AbbVie",
+   "location": "Mettawa, IL",
+   "locations": [
+    "Mettawa, IL"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017238816-associate-data-engineer-ii",
+   "posted": "2026-12-04",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 36,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "data pipelines",
+    "machine learning",
+    "data warehousing",
+    "Java",
+    "algorithms"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate data engineer ii",
+   "pre_rank": 51,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017238816",
+    "dedupe_key": "ABBVIE|associate data engineer ii",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Associate Data Engineer II",
+    "company": "AbbVie",
+    "location": "Mettawa, IL",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017238816-associate-data-engineer-ii",
+    "fit_score": "90",
+    "verdict": "Strong match",
+    "sponsor": "history"
+   },
+   "description_chars": 4048
+  },
+  {
+   "key": "smartrecruiters:abbvie:3743990017066596",
+   "source": "careers",
+   "title": "Associate Data Scientist II \u2013 Early Discovery Science",
+   "company": "AbbVie",
+   "location": "North Chicago, IL",
+   "locations": [
+    "North Chicago, IL"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017066596-associate-data-scientist-ii-early-discovery-science",
+   "posted": "2026-11-24",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 30,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "ETL",
+    "algorithms",
+    "statistics",
+    "Power BI",
+    "GitHub"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate data scientist ii early discovery science",
+   "pre_rank": 45,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017066596",
+    "dedupe_key": "ABBVIE|associate data scientist ii early discovery science",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Associate Data Scientist II \u2013 Early Discovery Science",
+    "company": "AbbVie",
+    "location": "North Chicago, IL",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017066596-associate-data-scientist-ii-early-discovery-science",
+    "fit_score": "85",
+    "verdict": "Strong match",
+    "sponsor": "history"
+   },
+   "description_chars": 5601
+  },
+  {
+   "key": "greenhouse:waymo:8435392",
+   "source": "careers",
+   "title": "Machine Learning Engineer, DRV, Scenes",
+   "company": "Waymo",
+   "location": "Mountain View, California, United States, San Francisco, California, United States",
+   "locations": [
+    "Mountain View, California, United States, San Francisco, California, United States"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://careers.withwaymo.com/jobs?gh_jid=8435392",
+   "posted": "2026-12-01",
+   "salary": null,
+   "via": "Waymo careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "WAYMO LLC",
+   "sponsor": {
+    "status": "history",
+    "label": "108 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: WAYMO LLC \u2014 108 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 351 extensions/transfers, 5 denied, FY2021\u20132023"
+   },
+   "skill_points": 21,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Machine Learning"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "WAYMO|machine learning engineer drv scenes",
+   "pre_rank": 36,
+   "seen": {
+    "key": "greenhouse:waymo:8435392",
+    "dedupe_key": "WAYMO|machine learning engineer drv scenes",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Machine Learning Engineer, DRV, Scenes",
+    "company": "Waymo",
+    "location": "Mountain View, California, United States, San Francisco, California, United States",
+    "url": "https://careers.withwaymo.com/jobs?gh_jid=8435392",
+    "fit_score": "82",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 3983
+  },
+  {
+   "key": "ashby:openai:d3a2e1c6-05b1-4fb7-a644-8f77067a3f2b",
+   "source": "careers",
+   "title": "Data Scientist, Experimentation Partnerships",
+   "company": "Openai",
+   "location": "Remote (company in San Francisco)",
+   "locations": [
+    "San Francisco"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/d3a2e1c6-05b1-4fb7-a644-8f77067a3f2b",
+   "posted": "2026-12-04",
+   "salary": "$401K \u2013 $445K \u2022 Offers Equity",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 23,
+   "skills_matched": [
+    "Python",
+    "Spark",
+    "ML",
+    "data model",
+    "statistical",
+    "data quality"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "OPENAI|data scientist experimentation partnerships",
+   "pre_rank": 38,
+   "seen": {
+    "key": "ashby:openai:d3a2e1c6-05b1-4fb7-a644-8f77067a3f2b",
+    "dedupe_key": "OPENAI|data scientist experimentation partnerships",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Data Scientist, Experimentation Partnerships",
+    "company": "Openai",
+    "location": "Remote (company in San Francisco)",
+    "url": "https://jobs.ashbyhq.com/openai/d3a2e1c6-05b1-4fb7-a644-8f77067a3f2b",
+    "fit_score": "81",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 5600
+  },
+  {
+   "key": "ashby:snowflake:588be0e2-889d-4324-a72a-48fc0b1d9594",
+   "source": "careers",
+   "title": "Software Engineer \u2014 Engineering Systems, Continuous Integration",
+   "company": "Snowflake",
+   "location": "Remote (company in US-WA-Bellevue)",
+   "locations": [
+    "US-WA-Bellevue"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/snowflake/588be0e2-889d-4324-a72a-48fc0b1d9594",
+   "posted": "2026-11-30",
+   "salary": "$236K \u2013 $339.2K",
+   "via": "Snowflake careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "SNOWFLAKE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "57 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: SNOWFLAKE INC \u2014 57 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 392 extensions/transfers, 4 denied, FY2021\u20132023"
+   },
+   "skill_points": 28,
+   "skills_matched": [
+    "Python",
+    "Snowflake",
+    "Java",
+    "AWS",
+    "data structures",
+    "CI/CD",
+    "GitHub"
+   ],
+   "gaps": [
+    "Kubernetes",
+    "Go"
+   ],
+   "work_mode": "Remote",
+   "dedupe_key": "SNOWFLAKE|software engineer engineering systems continuous integration",
+   "pre_rank": 43,
+   "seen": {
+    "key": "ashby:snowflake:588be0e2-889d-4324-a72a-48fc0b1d9594",
+    "dedupe_key": "SNOWFLAKE|software engineer engineering systems continuous integration",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Software Engineer \u2014 Engineering Systems, Continuous Integration",
+    "company": "Snowflake",
+    "location": "Remote (company in US-WA-Bellevue)",
+    "url": "https://jobs.ashbyhq.com/snowflake/588be0e2-889d-4324-a72a-48fc0b1d9594",
+    "fit_score": "80",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6158
+  },
+  {
+   "key": "ashby:openai:f6cada21-0f54-4d8a-884e-e3c64edd4789",
+   "source": "careers",
+   "title": "Data Scientist, Integrity",
+   "company": "Openai",
+   "location": "Remote (company in San Francisco)",
+   "locations": [
+    "San Francisco"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/f6cada21-0f54-4d8a-884e-e3c64edd4789",
+   "posted": "2026-11-20",
+   "salary": "$265K \u2013 $380K \u2022 Offers Equity",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 19,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "ML",
+    "statistical"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "OPENAI|data scientist integrity",
+   "pre_rank": 34,
+   "seen": {
+    "key": "ashby:openai:f6cada21-0f54-4d8a-884e-e3c64edd4789",
+    "dedupe_key": "OPENAI|data scientist integrity",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Data Scientist, Integrity",
+    "company": "Openai",
+    "location": "Remote (company in San Francisco)",
+    "url": "https://jobs.ashbyhq.com/openai/f6cada21-0f54-4d8a-884e-e3c64edd4789",
+    "fit_score": "80",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 5990
+  },
+  {
+   "key": "ashby:thumbtack:41a2b5a1-eff3-4a32-9e5f-e51f7e7856e8",
+   "source": "careers",
+   "title": "Data Scientist II, Marketing",
+   "company": "Thumbtack",
+   "location": "Remote, United States",
+   "locations": [
+    "Remote, United States"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/thumbtack/41a2b5a1-eff3-4a32-9e5f-e51f7e7856e8",
+   "posted": "2026-11-19",
+   "salary": "$165k\u2013$213k/yr",
+   "via": "Thumbtack careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "THUMBTACK INC",
+   "sponsor": {
+    "status": "history",
+    "label": "10 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: THUMBTACK INC \u2014 10 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 65 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 19,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "machine learning",
+    "statistics"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "THUMBTACK|data scientist ii marketing",
+   "pre_rank": 34,
+   "seen": {
+    "key": "ashby:thumbtack:41a2b5a1-eff3-4a32-9e5f-e51f7e7856e8",
+    "dedupe_key": "THUMBTACK|data scientist ii marketing",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Data Scientist II, Marketing",
+    "company": "Thumbtack",
+    "location": "Remote, United States",
+    "url": "https://jobs.ashbyhq.com/thumbtack/41a2b5a1-eff3-4a32-9e5f-e51f7e7856e8",
+    "fit_score": "80",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6398
+  },
+  {
+   "key": "smartrecruiters:abbvie:3743990017239216",
+   "source": "careers",
+   "title": "Associate Full-Stack Software Engineer II",
+   "company": "AbbVie",
+   "location": "Mettawa, IL",
+   "locations": [
+    "Mettawa, IL"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017239216-associate-full-stack-software-engineer-ii",
+   "posted": "2026-12-04",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 26,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "data model",
+    "AWS",
+    "Docker",
+    "CI/CD"
+   ],
+   "gaps": [
+    ".NET",
+    "TypeScript",
+    "Node.js"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate full stack software engineer ii",
+   "pre_rank": 41,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017239216",
+    "dedupe_key": "ABBVIE|associate full stack software engineer ii",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Associate Full-Stack Software Engineer II",
+    "company": "AbbVie",
+    "location": "Mettawa, IL",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017239216-associate-full-stack-software-engineer-ii",
+    "fit_score": "76",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6447
+  },
+  {
+   "key": "smartrecruiters:abbvie:3743990017096576",
+   "source": "careers",
+   "title": "Associate AI Applications Engineer II",
+   "company": "AbbVie",
+   "location": "North Chicago, IL",
+   "locations": [
+    "North Chicago, IL"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017096576-associate-ai-applications-engineer-ii",
+   "posted": "2026-11-25",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 21,
+   "skills_matched": [
+    "Python",
+    "machine learning",
+    "AWS",
+    "CI/CD",
+    "Git",
+    "REST API"
+   ],
+   "gaps": [
+    "TypeScript"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate ai applications engineer ii",
+   "pre_rank": 36,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017096576",
+    "dedupe_key": "ABBVIE|associate ai applications engineer ii",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Associate AI Applications Engineer II",
+    "company": "AbbVie",
+    "location": "North Chicago, IL",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017096576-associate-ai-applications-engineer-ii",
+    "fit_score": "75",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 4918
+  },
+  {
+   "key": "jsearch:dlVOTDRub2VIQUpleTBNRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVEpyTFVaNGNWcHJTaTFHTmpKWlNFdDRNamx4TmpSVE5rSndkRTlCWWxwTlFYSXRiRzgxVmtoR2RWRjBXR1IzYkdZdGMwSldiRlZDWkVKa2EzSnZWSEpSYUZSU1VuWmxOV1oxVERFMWVrNTJOMDFWVTFScVdYRm5Remt5VUdGWGJFdHZXVzVSTWtZMlZIZFlMVEpEYW1aTlN6QmhhbWgyZW5oNlJUSndNR1ZUTldZdFoyb1NGM2hLYTFWaE4wOWxUM0ZwZFRWT2IxQjJjWFZGYlVGTkdpSkJTRTR3UlRkSGRWaHpaVTVsV0ROWFIwSnRUM2N3ZVRGV1QxWlVRV3hUY0RsQjo5MzVhNjAwZA",
+   "source": "jsearch",
+   "title": "Data Engineer II - AMZ27252.1",
+   "company": "Amazon",
+   "location": "Reading, Massachusetts",
+   "locations": [
+    "Reading, Massachusetts"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://www.theladders.com/job/data-engineer-ii-amz27252-1-amazon-reading-ma_90142539",
+   "posted": null,
+   "salary": "$179k/yr",
+   "via": "Ladders",
+   "also_via": [],
+   "employment_types": [],
+   "sponsor": {
+    "status": "history",
+    "label": "10,229 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: AMAZON COM SERVICES LLC \u2014 10,229 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 25,856 extensions/transfers, 595 denied, FY2021\u20132023 (name matched loosely \u2014 check it's the same company)"
+   },
+   "skill_points": 21,
+   "skills_matched": [
+    "SQL",
+    "ETL",
+    "data modeling",
+    "data structures"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "AMAZON|data engineer ii amz27252 1",
+   "pre_rank": 36,
+   "seen": {
+    "key": "jsearch:dlVOTDRub2VIQUpleTBNRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa1ZaVEZndFZuZzNaVFpGVTBFeFJFbFhWRmhZYTAxd1FscHJVV3hYT0doWFFUSmhkVzVtVjJGbVVFTnpRVE5hYjB3dFMwcEpOalZQVTFCdk5YSjRUblpmT0hwa1Z6aE1ZbFExY2s5aFEzTmFWR1pzY2xjd1NHdDNNMnhTZFY5WVQySmlUM0JVVlVGaFZWYzVTek5vYUZsMmJXRjBPVWszV2xSeFpuUXdZMlE0V2t4eGJYRVNGMDgwVlZWaE5WQmtUalUzWW5ObFRWQnpjSEZvZVZGdkdpSkJTRTR3UlRkRlZFOVhjR0ZUUjBOc1JWZFNkRTUxUmpad1NVeEVVRkIzV2s1bjo5MzVhNjAwZA",
+    "dedupe_key": "AMAZON|data engineer ii amz27252 1",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Data Engineer II - AMZ27252.1",
+    "company": "Amazon",
+    "location": "Reading, Massachusetts",
+    "url": "https://www.theladders.com/job/data-engineer-ii-amz27252-1-amazon-reading-ma_90142539",
+    "fit_score": "72",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 2778
+  },
+  {
+   "key": "ashby:openai:73875295-889e-4373-b20f-654e85c66ba4",
+   "source": "careers",
+   "title": "Applied Scientist, Product Policy Research & Measurement",
+   "company": "Openai",
+   "location": "San Francisco; US - Remote",
+   "locations": [
+    "San Francisco",
+    "US - Remote"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/73875295-889e-4373-b20f-654e85c66ba4",
+   "posted": "2026-11-14",
+   "salary": "$347K \u2013 $385K \u2022 Offers Equity",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 15,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "statistical"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "OPENAI|applied scientist product policy research measurement",
+   "pre_rank": 30,
+   "seen": {
+    "key": "ashby:openai:73875295-889e-4373-b20f-654e85c66ba4",
+    "dedupe_key": "OPENAI|applied scientist product policy research measurement",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Applied Scientist, Product Policy Research & Measurement",
+    "company": "Openai",
+    "location": "San Francisco; US - Remote",
+    "url": "https://jobs.ashbyhq.com/openai/73875295-889e-4373-b20f-654e85c66ba4",
+    "fit_score": "72",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6051
+  },
+  {
+   "key": "greenhouse:sambanovasystems:6270341004",
+   "source": "careers",
+   "title": "Field Application Engineer: Model Bring-up and Inference",
+   "company": "SambaNova",
+   "location": "Austin, Texas, United States",
+   "locations": [
+    "Austin, Texas, United States"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6270341004",
+   "posted": "2026-11-24",
+   "salary": null,
+   "via": "SambaNova careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "SAMBANOVA SYSTEMS INC",
+   "sponsor": {
+    "status": "history",
+    "label": "50 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: SAMBANOVA SYSTEMS INC \u2014 50 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 48 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 17,
+   "skills_matched": [
+    "Python",
+    "ML",
+    "algorithms",
+    "Linux"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "SAMBANOVA|field application engineer model bring up and inference",
+   "pre_rank": 32,
+   "seen": {
+    "key": "greenhouse:sambanovasystems:6270341004",
+    "dedupe_key": "SAMBANOVA|field application engineer model bring up and inference",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Field Application Engineer: Model Bring-up and Inference",
+    "company": "SambaNova",
+    "location": "Austin, Texas, United States",
+    "url": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6270341004",
+    "fit_score": "71",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6825
+  },
+  {
+   "key": "greenhouse:nuro:8430558",
+   "source": "careers",
+   "title": "Machine Learning Engineer, Sensor Simulation",
+   "company": "Nuro",
+   "location": "Mountain View, California (HQ)",
+   "locations": [
+    "Mountain View, California (HQ)"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://nuro.ai/careersitem?gh_jid=8430558",
+   "posted": "2026-11-30",
+   "salary": null,
+   "via": "Nuro careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "NURO INC",
+   "sponsor": {
+    "status": "history",
+    "label": "66 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: NURO INC \u2014 66 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 140 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 15,
+   "skills_matched": [
+    "Python",
+    "Machine Learning",
+    "algorithms"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "NURO|machine learning engineer sensor simulation",
+   "pre_rank": 30,
+   "seen": {
+    "key": "greenhouse:nuro:8430558",
+    "dedupe_key": "NURO|machine learning engineer sensor simulation",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Machine Learning Engineer, Sensor Simulation",
+    "company": "Nuro",
+    "location": "Mountain View, California (HQ)",
+    "url": "https://nuro.ai/careersitem?gh_jid=8430558",
+    "fit_score": "70",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 3960
+  },
+  {
+   "key": "ashby:openai:a984559b-a1b7-49d3-9610-8f9b84fac656",
+   "source": "careers",
+   "title": "Applied Scientist, Life Sciences",
+   "company": "Openai",
+   "location": "Remote (company in San Francisco)",
+   "locations": [
+    "San Francisco"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/a984559b-a1b7-49d3-9610-8f9b84fac656",
+   "posted": "2026-12-03",
+   "salary": "$230K \u2013 $350K \u2022 Offers Equity",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 11,
+   "skills_matched": [
+    "Python",
+    "ML"
+   ],
+   "gaps": [],
+   "work_mode": "Hybrid",
+   "dedupe_key": "OPENAI|applied scientist life sciences",
+   "pre_rank": 26,
+   "seen": {
+    "key": "ashby:openai:a984559b-a1b7-49d3-9610-8f9b84fac656",
+    "dedupe_key": "OPENAI|applied scientist life sciences",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "title": "Applied Scientist, Life Sciences",
+    "company": "Openai",
+    "location": "Remote (company in San Francisco)",
+    "url": "https://jobs.ashbyhq.com/openai/a984559b-a1b7-49d3-9610-8f9b84fac656",
+    "fit_score": "70",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6300
+  }
+ ],
+ "counts": {
+  "raw": 980,
+  "new": 18,
+  "scored": 18,
+  "unverified": 0,
+  "no_sponsor": 14,
+  "still_open": 15,
+  "seen_before": 62,
+  "strong": 0
+ }
+}
