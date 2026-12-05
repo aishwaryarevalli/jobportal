@@ -31,6 +31,7 @@ _SCAM = re.compile(r"\b(pay|paid|payment)\b[^.\n]{0,30}\b(to start|for training|
                    r"|\bdeposit (a |the )?(check|cheque)\b|\b(telegram|whatsapp)\b[^.\n]{0,40}\b(interview|contact|chat)"
                    r"|\b(interview|contact|chat)\b[^.\n]{0,40}\b(telegram|whatsapp)\b", re.I)
 _MANAGER = re.compile(r"\bmanager\b", re.I)
+_EVERIFY = re.compile(r"\be-?verify\b", re.I)
 
 
 def _label(text: str) -> str:
@@ -64,6 +65,7 @@ def rate_job(job: dict, n: int, settings, today: date | None = None) -> dict:
     """One job's rating, in the shape the briefing renders (job["ai"])."""
     today = today or date.today()
     sk, rcfg = settings["skills"], dict(settings.get("rating") or {})
+    mode = (settings.get("h1b") or {}).get("mode", "h1b")
     text = f"{job['title']}\n{job.get('description') or ''}"
     matched, gaps = _skills(text, sk["have"], sk.get("gaps") or [])
     total = sum(int(w) for w in sk["have"].values()) or 1
@@ -114,6 +116,8 @@ def rate_job(job: dict, n: int, settings, today: date | None = None) -> dict:
     why = [f"Asks for {m}, which is on your resume." for m in names[:3]]
     if status == "posting":
         why.append("The posting itself says it sponsors.")
+    if mode == "opt" and _EVERIFY.search(desc):
+        why.append("Mentions E-Verify, which a STEM OPT extension requires.")
     if not why:
         why = ["None of your listed skills appear in the posting text."]
     gap_lines = [f"Asks for {g}, which is not on your resume." for g in gaps[:4]]
@@ -135,15 +139,23 @@ def rate_job(job: dict, n: int, settings, today: date | None = None) -> dict:
     bits.append(job.get("salary") or "salary not stated")
     return {"id": f"J{n}", "fit_score": score, "verdict": verdict, "apply_priority": priority,
             "one_line": "; ".join(bits) + ".", "why_you_fit": why, "gaps": gap_lines,
-            "seniority_check": " ".join(level_notes), "h1b_note": _auth_note(sp),
+            "seniority_check": " ".join(level_notes), "h1b_note": _auth_note(sp, mode, desc),
             "resume_tips": tips,
             "breakdown": {"skills": skills_pts, "gaps": gap_pts, "level": level_pts, "work_auth": auth_pts,
                           "details": details, "scam_cap": bool(scam)},
             "_skills": [(p, m) for p, m, _ in matched], "_gaps": gaps}
 
 
-def _auth_note(sp: dict) -> str:
+def _auth_note(sp: dict, mode: str = "h1b", desc: str = "") -> str:
     status, detail = sp.get("status"), sp.get("detail") or ""
+    if mode == "opt" and status in ("posting", "history"):
+        loose = " The company name was matched loosely, so check it's the same employer." if "loosely" in detail else ""
+        first = (f"The posting says it sponsors (\"{detail}\")." if status == "posting"
+                 else f"{sp.get('label')}. Past petitions don't guarantee this role.")
+        ev = (" The posting mentions E-Verify, which a STEM OPT extension requires." if _EVERIFY.search(desc or "")
+              else " Also ask whether they use E-Verify, which a STEM OPT extension requires.")
+        return (f"{first} Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone "
+                f"on OPT, not only transfers.{ev}{loose}")
     if status == "ead":
         return "No sponsorship needed (H-4 EAD), and the posting doesn't limit it to citizens or green-card holders."
     if status == "posting":
@@ -206,8 +218,12 @@ def rate(jobs: list[dict], settings, today: date | None = None) -> dict:
         plan.append(f"The most common gap today is {g['skill']} ({g['jobs']} job{'s' if g['jobs'] != 1 else ''}). "
                     "Address it honestly in cover notes, or plan to learn it.")
     if any((by_id[m["id"]].get("sponsor") or {}).get("status") in ("posting", "history") for m in matches):
-        plan.append("Before you spend time on an application, confirm with the recruiter that they support an "
-                    "H-1B transfer.")
+        if (settings.get("h1b") or {}).get("mode") == "opt":
+            plan.append("Before you spend time on an application, confirm with the recruiter that they'll sponsor a "
+                        "new H-1B (lottery) for someone on OPT, and whether they use E-Verify (for STEM OPT).")
+        else:
+            plan.append("Before you spend time on an application, confirm with the recruiter that they support an "
+                        "H-1B transfer.")
     if not plan:
         plan.append("Nothing urgent today. Skim the stretch roles in case one is worth a closer look.")
 

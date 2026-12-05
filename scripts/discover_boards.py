@@ -31,6 +31,7 @@ def main() -> int:
     settings = load_settings()
     careers = dict((settings["sources"].get("careers") or {}))
     cfg = dict(careers.get("scan") or {})
+    cfg["new_only"] = settings["h1b"].get("mode") == "opt"  # OPT: only employers that file new H-1B petitions
     if not careers.get("enabled") or not cfg.get("enabled"):
         print("Career-site scan is off (sources.careers.scan.enabled).")
         return 0
@@ -43,7 +44,7 @@ def main() -> int:
     if not h1b.rows:
         print("No USCIS H-1B data available, so there is nothing to scan. The previous list is kept.")
         return 0
-    todo = discover.employers(h1b, int(cfg.get("min_approvals", 20)), int(cfg.get("max_employers", 6000)))
+    todo = discover.employers(h1b, int(cfg.get("min_approvals", 20)), int(cfg.get("max_employers", 6000)), cfg["new_only"])
     rows = discover.scan(h1b, cfg)
     if not rows:  # not saved, so the next run tries again instead of waiting a week
         print("The scan found no career sites (feeds unreachable?). Nothing saved; the next run will try again.")

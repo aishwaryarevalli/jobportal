@@ -52,12 +52,18 @@ location:
                   "Irvine", "San Diego", "Sacramento"]
 
 h1b:
-  mode: h1b                        # h1b = needs H-1B sponsorship/transfer (checks below); ead = H-4 EAD, no sponsorship needed
+  # opt = on (STEM) OPT, needs a NEW H-1B petition (lottery): transfers don't count, "no OPT" postings are dropped,
+  #       employer history counts only new petitions (min_new_petitions)
+  # h1b = already on an H-1B, needs a transfer: "transfers welcome" counts, history counts all approvals (min_approvals)
+  # ead = H-4 EAD: no sponsorship needed
+  mode: opt
   # Employer H-1B history comes from USCIS's H-1B Employer Data Hub (approved petitions per employer).
   # The newest yearly file USCIS publishes as a plain download is FY2023; the files are cached in data/h1b/.
   years: [2021, 2022, 2023]
   url: "https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-{year}.csv"
-  min_approvals: 5                 # employer counts as an H-1B sponsor at this many approvals in those years
+  min_new_petitions: 5             # opt mode: employer counts as a sponsor at this many NEW H-1B petitions approved
+  min_new_petitions_loose: 10      # ...when only a longer USCIS name matched
+  min_approvals: 5                 # h1b mode: employer counts as an H-1B sponsor at this many approvals in those years
   min_approvals_loose: 10          # ...when only a longer USCIS name matched ("Acme" ~ "ACME HOLDINGS GROUP"):
                                    # small numbers on a loose match are usually a different company
   show_unverified: false           # list jobs with no H-1B evidence either way? (false = only count them)
@@ -91,6 +97,20 @@ h1b:
     - '\b(usc|gc|gc[- ]?ead)\s?(/|,|or|and|&)\s?(usc|gc|gc[- ]?ead)\b|green card holders? only|permanent residents? only'
     # government work a visa holder usually can't do
     - '(?<!\bno )(?<!\bno security )(?<!\bno active )\b(security |secret |active |federal )?clearance\b(?![^.;:!?\n]{0,25}\bnot (required|needed))|public trust|\bdod\b|department of defense|\bitar\b'
+  # opt mode: extra phrases that drop a job — transfers only, no new petitions, no OPT / CPT / F-1
+  opt_no_patterns:
+    - '\bh-?1b transfers? only\b|\bonly (accept(ing|s)? |consider(ing|s)? )?h-?1b transfers?\b|\btransfers? only\b'
+    - '\bno new (h-?1b|visa|petitions?|sponsorship)\b|\b(not|unable|cannot|can.t)\b[^.;:!?\n]{0,30}\bnew (h-?1b|petitions?)\b'
+    - '\b(no|not accepting|cannot accept|can.t accept|unable to accept|will not accept|won.t accept|not open to|not considering)\s+(?:[a-z0-9-]+\s*[/,&]\s*){0,4}(opt|cpt|f-?1|stem opt)\b(?![^.;\n]{0,25}\b(welcome|accepted|ok|encouraged|eligible|considered))'
+    - '\b(opt|cpt|f-?1)\b(?:\s*[/,&]\s*[a-z0-9-]+){0,3}[^.;:!?\n]{0,30}\b(not (be )?(accepted|considered|eligible|allowed)|need not apply)'
+  # opt mode: phrases that mean the employer will sponsor a NEW H-1B (an "H-1B transfers welcome" doesn't count)
+  opt_sponsorship_patterns:
+    - '(visa|h-?1b|immigration) sponsorship (is |may be )?(available|provided|offered|supported|considered)'
+    - '\bwill (consider |provide )?sponsor'
+    - 'h-?1b sponsorship (is |are )?(welcome|available|accepted|considered|ok)'
+    - 'sponsorship (is )?available'
+    - 'open to (visa )?sponsor'
+    - 'sponsorship\s?:\s?(available|yes)\b'
   # Phrases (regex) that mean the employer will sponsor
   sponsorship_patterns:
     - '(visa|h-?1b|immigration) sponsorship (is |may be )?(available|provided|offered|supported|considered)'
@@ -127,7 +147,8 @@ sources:
     # daily, on top of the companies listed below. The list is kept in data/career_boards.csv on the job-data branch.
     scan:
       enabled: true
-      min_approvals: 20    # employers with this many H-1B approvals (FY years in h1b.years) are checked
+      min_approvals: 10    # employers with this many H-1B approvals (FY years in h1b.years) are checked;
+                           # in opt mode only NEW petitions count, so the number is lower
       max_employers: 6000  # biggest first; keeps the weekly scan to roughly 10-20 minutes
       max_age_days: 7      # rescan when the list is this old
       workers: 24
@@ -196,15 +217,17 @@ rating:
 # Report wording (a profile overrides these for its own report)
 # -----------------------------------------------------------------------------
 briefing:
-  kicker: "Salesforce jobs that sponsor H-1B · outside California · via Google Jobs"
+  kicker: "Salesforce jobs at companies that sponsor new H-1Bs (for OPT) · outside California · via Google Jobs + career sites"
   job_noun: "Salesforce job"
   auth_label: "H-1B"
-  evidence_label: "with H-1B evidence"
-  restricted_label: "said no sponsorship"
+  evidence_label: "with H-1B sponsorship evidence"
+  restricted_label: "said no sponsorship / no OPT"
   footer: >-
-    H-1B evidence comes from USCIS's H-1B Employer Data Hub ({h1b_years}), the newest yearly files USCIS publishes for
-    download, and from each posting's own wording. A past sponsor may not sponsor this role; always confirm with the
-    recruiter that they support an H-1B transfer.
+    Only companies with evidence of sponsoring NEW H-1B petitions are shown: the posting says it sponsors, or the
+    employer had new (first-time) H-1B petitions approved in USCIS's H-1B Employer Data Hub ({h1b_years}). Postings
+    that only accept H-1B transfers or say no OPT / CPT are hidden. A past sponsor may not sponsor this role; always
+    confirm with the recruiter that they'll file a new H-1B (lottery) for someone on OPT, and whether they use
+    E-Verify, which a STEM OPT extension requires.
 
 email:
   enabled: true

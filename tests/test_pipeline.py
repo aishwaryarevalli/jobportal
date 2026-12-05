@@ -16,7 +16,9 @@ from jobportal.report import email_body, render_briefing
 from jobportal.screen import ExcludedPlaces, location_check, place_is_us, screen, title_ok, work_mode
 from jobportal.sources import jsearch_job, salary_from_text
 
-S = load_settings()
+S = load_settings()                      # your settings (h1b.mode: opt)
+S_H1B = load_settings()                  # the same, in H-1B-transfer mode, for the tests of that mode
+S_H1B["h1b"] = {**S_H1B["h1b"], "mode": "h1b"}
 TODAY = date(2026, 10, 9)
 CA = ExcludedPlaces(S["location"]["exclude_states"], S["location"]["exclude_areas"])
 
@@ -98,7 +100,7 @@ def test_h1b_names_and_phrases():
 
 
 def test_screen_demo_jobs():
-    res = screen(demo.jobs(TODAY), S, demo.h1b_index(), TODAY)
+    res = screen(demo.jobs(TODAY), S_H1B, demo.h1b_index(), TODAY)
     kept = {j["company"]: j for j in res["jobs"]}
     assert set(kept) == {"Acme Analytics", "Northwind Health", "Globex Consulting", "Initech", "Brightline Software"}
     acme = kept["Acme Analytics"]
@@ -218,7 +220,7 @@ def test_partner_profile():
     from jobportal.config import load_settings as load
     k = load(profile="partner")
     assert k.profile == "partner" and k["h1b"]["mode"] == "ead" and k.output_dir.name == "partner"
-    assert S["h1b"]["mode"] == "h1b" and S.profile is None  # the main profile is untouched
+    assert S["h1b"]["mode"] == "opt" and S.profile is None  # the main profile is untouched
     res = screen(demo.jobs(TODAY, "partner"), k, None, TODAY)
     kept = {j["company"]: j for j in res["jobs"]}
     assert set(kept) == {"Brightpath Software", "Northwind Retail"}  # the AI evaluator role is a contract
@@ -299,6 +301,7 @@ def test_standard_rating():
             "description": ("Build Lightning Web Components and Apex triggers, batch Apex and REST integrations. "
                             "Sales Cloud and Service Cloud. Gearset CI/CD, Git, MuleSoft, platform events, SFDX. "
                             "Platform Developer II preferred. Mentor the team. " * 3)}
+    S = S_H1B  # noqa: N806 — this test covers the transfer-mode wording; OPT wording is in test_opt_mode
     one = rating.rate_job(base, 1, S, TODAY)
     assert one == rating.rate_job(copy.deepcopy(base), 1, S, TODAY)  # deterministic
     assert one["verdict"] == "Strong match" and one["fit_score"] >= 85 and one["apply_priority"] == "Apply today"
@@ -318,6 +321,7 @@ def test_standard_rating():
     assert rating.years_asked("Experience: 5-7 years in Apex.") == 5
     senior = {**base, "description": base["description"] + " Requires 12+ years of experience."}
     s2 = load_settings()
+    s2["h1b"] = S_H1B["h1b"]
     s2["rating"] = {"years_experience": 8}
     stretch = rating.rate_job(senior, 1, s2, TODAY)
     assert stretch["breakdown"]["level"] == 5 and any("12+ years" in g for g in stretch["gaps"])
@@ -453,7 +457,7 @@ def test_career_sites():
             j for j in jobs2 if j["source"] == "careers" and j["key"].startswith("greenhouse"))
         idx = H1BIndex({normalize("GLOBEX CORPORATION"): {"name": "GLOBEX CORPORATION", "initial": 30, "continuing": 70,
                                                            "denials": 1}}, [2023])
-        r = screen([{**lv2, "company": "Globex Labs"}], S, idx, TODAY)["jobs"][0]
+        r = screen([{**lv2, "company": "Globex Labs"}], S_H1B, idx, TODAY)["jobs"][0]
         assert r["sponsor"]["status"] == "history" and "100 H-1B approvals" in r["sponsor"]["label"]
     finally:
         careers.get_json, careers.time.sleep = real, real_sleep
@@ -533,3 +537,57 @@ def test_career_site_scan():
     # every profile reads the main profile's list
     k = load_settings(profile="partner")
     assert discover.boards_path(k) == discover.boards_path(S) == S.output_dir / "data" / discover.BOARDS_FILE
+
+
+def test_opt_mode():
+    """On OPT the candidate needs a NEW H-1B petition: transfers don't count, transfer-only / no-new-H-1B / no-OPT
+    postings are dropped, and employer history counts only new petitions."""
+    hb = S["h1b"]
+    assert hb["mode"] == "opt"
+    no = hb["no_sponsorship_patterns"] + hb["restricted_patterns"] + hb["opt_no_patterns"]
+    sig = lambda t: text_signal(t, no, hb["opt_sponsorship_patterns"], [])[0]  # noqa: E731
+    for dropped in ["H-1B transfers only.", "We only accept H1B transfers at this time.",
+                    "H-1B transfer candidates are encouraged to apply. We are unable to sponsor new H-1B petitions.",
+                    "No new H-1B sponsorship.", "No OPT/CPT.", "No C2C, OPT or CPT candidates.",
+                    "Not accepting OPT candidates.", "OPT/CPT candidates will not be considered.",
+                    "F-1 OPT need not apply.", "Must be authorized to work without sponsorship.",
+                    "US citizens and green card holders only."]:
+        assert sig(dropped) == "no", dropped
+    for neutral in ["H-1B transfers welcome.", "No C2C. OPT EAD welcome.", "No C2C, OPT EAD welcome.",
+                    "Great team, 401k match."]:
+        assert sig(neutral) is None, neutral  # a transfer welcome is not evidence for someone on OPT
+    for yes in ["Visa sponsorship is available for this role.", "We will sponsor H-1B for the right candidate."]:
+        assert sig(yes) == "yes", yes
+
+    # employer history: only new petitions count. ACME (40 new) qualifies; INITECH (3 new + 18 transfers) does not.
+    idx = demo.h1b_index()
+    jobs = [{"key": f"k{i}", "source": "careers", "title": "Senior Salesforce Developer", "company": c,
+             "location": "Austin, TX", "locations": ["Austin, TX"], "remote": False, "country": "US",
+             "url": "u", "description": d, "posted": "2026-10-08", "salary": None, "via": "x", "also_via": []}
+            for i, (c, d) in enumerate([("Acme Analytics", "Build LWC."), ("Initech", "Build LWC."),
+                                        ("Northwind Health", "H-1B transfers welcome."),
+                                        ("Globex", "Visa sponsorship is available."),
+                                        ("Hooli", "H-1B transfers only.")])]
+    res = screen(jobs, S, idx, TODAY)
+    by = {j["company"]: j for j in res["jobs"]}
+    assert by["Acme Analytics"]["sponsor"]["status"] == "history"
+    assert by["Acme Analytics"]["sponsor"]["label"].startswith("40 new H-1B petitions approved")
+    assert by["Initech"]["sponsor"]["status"] == "unknown"           # transfers/extensions don't count
+    assert by["Northwind Health"]["sponsor"]["status"] == "unknown"  # 2 new petitions, and "transfers welcome" ≠ yes
+    assert by["Globex"]["sponsor"]["status"] == "posting"
+    assert "Hooli" not in by and res["dropped"]["says no sponsorship"] == 1
+    # the same data in transfer mode keeps the old behaviour
+    h = {j["company"]: j for j in screen(jobs, S_H1B, idx, TODAY)["jobs"]}
+    assert h["Initech"]["sponsor"]["status"] == "history" and h["Northwind Health"]["sponsor"]["status"] == "posting"
+
+    # the rating's notes tell an OPT candidate what to ask
+    m = rating.rate_job({**by["Acme Analytics"], "description": "Build LWC. We participate in E-Verify."}, 1, S, TODAY)
+    assert "new H-1B petition (the lottery)" in m["h1b_note"] and "E-Verify" in m["h1b_note"]
+    assert any("STEM OPT" in w for w in m["why_you_fit"])
+    plan = rating.rate([by["Acme Analytics"]], S, TODAY)["action_plan"]
+    assert any("new H-1B (lottery)" in p for p in plan) and not any("transfer." in p for p in plan)
+
+    # the weekly scan ranks employers by new petitions in OPT mode
+    from jobportal import discover
+    names = [n for n, _ in discover.employers(idx, 10, 10, new_only=True)]
+    assert names == ["ACME ANALYTICS INC", "UMBRELLA CORPORATION"]

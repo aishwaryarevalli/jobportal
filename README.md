@@ -78,6 +78,16 @@ never suggested as something to claim.
 
 ## How the H-1B check works
 
+**Set `h1b.mode` for your situation** (the repo is set to `opt`):
+
+| Mode | For | What counts as sponsorship |
+|---|---|---|
+| `opt` | On (STEM) OPT, needs a **new** H-1B petition (lottery) | The posting says it sponsors, or the employer had **new** H-1B petitions approved (`h1b.min_new_petitions`). "H-1B transfers welcome" doesn't count; "transfers only", "no new H-1B" and "No OPT/CPT" postings are dropped. Notes remind you to ask about the lottery and E-Verify (needed for a STEM OPT extension). |
+| `h1b` | Already on an H-1B, needs a transfer | Transfers welcome, sponsorship wording, or any approvals (`h1b.min_approvals`) |
+| `ead` | H-4 EAD | No sponsorship needed; only citizens / green-card / clearance jobs are dropped |
+
+The details below describe `h1b` mode; `opt` mode works the same way with the differences above.
+
 1. **The posting's own words decide first** (title and description). "H-1B transfers welcome" or "visa sponsorship
    available" counts as a yes. A job is **dropped** when the posting says it won't sponsor in any wording
    ("does not offer sponsorship", "not able to offer visa transfer or sponsorship", "without sponsorship"…), asks for

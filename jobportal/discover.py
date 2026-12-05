@@ -113,16 +113,16 @@ def display_name(uscis_name: str) -> str:
                     for w in words) or uscis_name
 
 
-def employers(h1b: H1BIndex, min_approvals: int, limit: int) -> list[tuple[str, int]]:
-    """(USCIS name, approvals), biggest first."""
-    rows = [(r["name"], r["initial"] + r["continuing"]) for r in h1b.rows.values()]
+def employers(h1b: H1BIndex, min_approvals: int, limit: int, new_only: bool = False) -> list[tuple[str, int]]:
+    """(USCIS name, approvals), biggest first. new_only (OPT mode): count only new H-1B petitions."""
+    rows = [(r["name"], r["initial"] + (0 if new_only else r["continuing"])) for r in h1b.rows.values()]
     rows = [r for r in rows if r[1] >= min_approvals]
     return sorted(rows, key=lambda r: -r[1])[:limit]
 
 
 def scan(h1b: H1BIndex, cfg: dict, today: date | None = None, session: requests.Session | None = None) -> list[dict]:
     today = today or date.today()
-    todo = employers(h1b, int(cfg.get("min_approvals", 20)), int(cfg.get("max_employers", 6000)))
+    todo = employers(h1b, int(cfg.get("min_approvals", 20)), int(cfg.get("max_employers", 6000)), bool(cfg.get("new_only")))
     log.info("Scanning %d employers with %d+ H-1B approvals for career sites…", len(todo), int(cfg.get("min_approvals", 20)))
     session = session or requests.Session()
     found: list[dict] = []

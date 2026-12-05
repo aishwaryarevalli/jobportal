@@ -190,7 +190,11 @@ def hours_ok(job: dict, wanted: set[str]) -> bool:
 def screen(jobs: list[dict], settings, h1b: H1BIndex | None, today: date | None = None) -> dict:
     """Returns {"jobs": kept (best pre-rank first), "dropped": Counter of reasons, "no_sponsor": [...]}
 
-    h1b.mode "h1b": the job needs H-1B sponsorship evidence (posting wording or USCIS history).
+    h1b.mode "h1b": the job needs H-1B sponsorship evidence (posting wording or USCIS history); for someone who
+    already holds an H-1B, so "transfers welcome" counts.
+    h1b.mode "opt": for someone on (STEM) OPT who needs a NEW H-1B petition (cap lottery): transfers don't count,
+    "transfers only" / "no new H-1B" / "no OPT/CPT" postings are dropped, and employer history counts only new
+    petitions (USCIS "initial" approvals, h1b.min_new_petitions).
     h1b.mode "ead": work authorization needs no sponsorship (H-4 EAD), so only citizen / green-card / clearance
     restrictions drop a job, and every other job counts as open to the candidate."""
     today = today or date.today()
@@ -232,6 +236,9 @@ def screen(jobs: list[dict], settings, h1b: H1BIndex | None, today: date | None 
         text = f"{job['title']}\n{job['description']}"
         if mode == "ead":
             signal, phrase = text_signal(text, restricted, [], [])
+        elif mode == "opt":
+            signal, phrase = text_signal(text, (hb.get("no_sponsorship_patterns") or []) + restricted
+                                         + (hb.get("opt_no_patterns") or []), hb.get("opt_sponsorship_patterns") or [], [])
         else:
             signal, phrase = text_signal(text, (hb.get("no_sponsorship_patterns") or []) + restricted,
                                          hb.get("sponsorship_patterns") or [], hb.get("transfer_patterns") or [])
@@ -247,7 +254,13 @@ def screen(jobs: list[dict], settings, h1b: H1BIndex | None, today: date | None 
                                  "green-card holders or ask for a clearance"}
         elif signal == "yes":
             sponsor = {"status": "posting", "label": "Posting says it sponsors", "detail": phrase}
-        elif rec and rec.approvals >= int(hb.get("min_approvals" if rec.exact else "min_approvals_loose", 1)):
+        elif mode == "opt" and rec and rec.initial >= int(hb.get("min_new_petitions" if rec.exact else "min_new_petitions_loose", 1)):
+            sponsor = {"status": "history", "label": f"{rec.initial:,} new H-1B petitions approved ({rec.years})",
+                       "detail": f"USCIS: {rec.employer} — {rec.initial:,} new H-1B petitions approved (first-time "
+                                 f"H-1Bs, the kind an OPT candidate needs), plus {rec.approvals - rec.initial:,} "
+                                 f"extensions/transfers, {rec.denials:,} denied, {rec.years}"
+                                 + ("" if rec.exact else " (name matched loosely — check it's the same company)")}
+        elif mode != "opt" and rec and rec.approvals >= int(hb.get("min_approvals" if rec.exact else "min_approvals_loose", 1)):
             sponsor = {"status": "history", "label": f"{rec.approvals:,} H-1B approvals ({rec.years})",
                        "detail": f"USCIS: {rec.employer} — {rec.initial:,} new + {rec.approvals - rec.initial:,} "
                                  f"extensions/transfers approved, {rec.denials:,} denied, {rec.years}"

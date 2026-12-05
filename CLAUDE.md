@@ -38,7 +38,8 @@ SETUP.md for first-time setup.
   was shown).
 - Never print or echo secret values or the resume's contact details. Never commit `.env` or
   `config/resume*.md`. Keep the GitHub repo private.
-- H-1B evidence is evidence, not a guarantee. Always tell the user to confirm transfer support with the
-  recruiter. Never suggest putting skills on a resume that it doesn't show.
+- The owner is on initial OPT: `h1b.mode: opt` (needs a NEW H-1B petition; transfers don't count). H-1B evidence
+  is evidence, not a guarantee. Always tell the user to confirm with the recruiter that they'll sponsor a new
+  H-1B (lottery) for someone on OPT. Never suggest putting skills on a resume that it doesn't show.
 - Job sources: Google for Jobs via JSearch, plus companies' public career-site feeds (Greenhouse, Lever, Ashby,
   SmartRecruiters). Never scrape LinkedIn, Indeed, Dice or Glassdoor directly.
