@@ -240,7 +240,7 @@ def screen(jobs: list[dict], settings, h1b: H1BIndex | None, today: date | None 
             if not any(n["company"] == job["company"] and n["title"] == job["title"] for n in no_sponsor):
                 no_sponsor.append({k: job[k] for k in ("title", "company", "location", "url")} | {"phrase": phrase})
             continue
-        rec = h1b.lookup(job["company"]) if (h1b and mode != "ead") else None
+        rec = h1b.lookup(job.get("h1b_employer") or job["company"]) if (h1b and mode != "ead") else None
         if mode == "ead":
             sponsor = {"status": "ead", "label": "No sponsorship needed (H-4 EAD)",
                        "detail": "H-4 EAD allows work for any US employer; the posting doesn't limit it to citizens or "

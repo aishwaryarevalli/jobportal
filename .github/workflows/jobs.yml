@@ -50,7 +50,7 @@ permissions:
 jobs:
   briefing:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - name: Check out the code
         uses: actions/checkout@v4
@@ -98,6 +98,14 @@ jobs:
           for v in GMAIL_ADDRESS GMAIL_APP_PASSWORD EMAIL_TO RAPIDAPI_KEY; do
             echo "$v=${!v}"
           done > .env
+
+      - name: Weekly scan for career sites of big H-1B sponsors (skips itself when the list is recent)
+        if: steps.gate.outputs.go == 'true'
+        continue-on-error: true          # a failed scan never stops the briefing; the previous list is kept
+        timeout-minutes: 30
+        env:
+          JOBPORTAL_OUTPUT_DIR: out
+        run: python scripts/discover_boards.py
 
       - name: Run the main briefing
         if: steps.gate.outputs.go == 'true'

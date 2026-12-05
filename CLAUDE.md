@@ -13,8 +13,9 @@ SETUP.md for first-time setup.
   dispatch the workflow with `from_timer` ticked for an on-time start; GitHub's schedule is the backup.
 - Secrets (GitHub Actions): GMAIL_ADDRESS, GMAIL_APP_PASSWORD, EMAIL_TO, RAPIDAPI_KEY. Secrets live only in GitHub —
   never recreate a local `.env` or commit `config/resume*.md`.
-- Data kept between runs: the `job-data` branch (`data/seen_jobs.csv`, `data/h1b/`,
-  run JSON), written by `scripts/push_job_data.py`. The PDF is emailed and attached to each run as an
+- Data kept between runs: the `job-data` branch (`data/seen_jobs.csv`, `data/h1b/`, `data/career_boards.csv` —
+  the weekly career-site scan of big H-1B sponsors, `jobportal/discover.py` — and run JSON), written by
+  `scripts/push_job_data.py`. The PDF is emailed and attached to each run as an
   artifact (90 days).
 - TWO example briefings run each weekday: the main profile (`config/settings.yaml`) and a second profile
   (`--profile partner`, `config/profiles/partner.yaml`). A profile file holds only the settings that

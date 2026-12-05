@@ -2,15 +2,16 @@
 
 No API key, no account, no cost. Each feed is the same data the company's own careers page shows:
 
-  greenhouse       GET https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true
+  greenhouse       GET https://boards-api.greenhouse.io/v1/boards/{board}/jobs  (+ one call per matching job for
+                   its description)
   lever            GET https://api.lever.co/v0/postings/{board}?mode=json
   ashby            GET https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true
   smartrecruiters  GET https://api.smartrecruiters.com/v1/companies/{board}/postings  (+ one call per matching job
                    for its description)
 
-The companies to watch are listed in sources.careers.companies in config/settings.yaml, each with the hiring system
-and the board name from its careers URL (boards.greenhouse.io/<board>, jobs.lever.co/<board>,
-jobs.ashbyhq.com/<board>, jobs.smartrecruiters.com/<board>). scripts/find_board.py finds them for a company name.
+Which companies: the ones listed in sources.careers.companies (config/settings.yaml), plus, when
+sources.careers.scan is on, every big H-1B sponsor the weekly scan found a board for (jobportal/discover.py,
+<output>/data/career_boards.csv). Boards are read in parallel (sources.careers.workers at a time).
 
 LinkedIn, Indeed, Dice and Glassdoor are never scraped: their terms forbid it and they block it. JSearch (Google for
 Jobs) covers those sites.
@@ -20,6 +21,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
 import requests
@@ -67,6 +69,8 @@ def _job(company: dict, jid, title: str, places: list[str], remote: bool | None,
         "url": url, "description": desc, "posted": _date(posted),
         "salary": salary or salary_from_text(desc), "via": f"{company['name']} careers site", "also_via": [],
         "employment_types": kinds,
+        # the scan knows the employer's USCIS name, which makes the H-1B lookup exact
+        **({"h1b_employer": company["h1b_employer"]} if company.get("h1b_employer") else {}),
     }
 
 
@@ -76,11 +80,15 @@ def _country(value) -> str:
 
 
 def greenhouse(company: dict, wanted: TitleCheck) -> list[dict]:
-    d = get_json(f"https://boards-api.greenhouse.io/v1/boards/{company['board']}/jobs", {"content": "true"})
+    base = f"https://boards-api.greenhouse.io/v1/boards/{company['board']}/jobs"
+    d = get_json(base)  # titles only: a big board's full descriptions can be megabytes
     out = []
     for j in d.get("jobs") or []:
         if not wanted(j.get("title") or ""):
             continue
+        if not j.get("content"):
+            time.sleep(PAUSE)
+            j = {**j, **get_json(f"{base}/{j.get('id')}")}
         desc = html_to_text(j.get("content"))
         out.append(_job(company, j.get("id"), j.get("title"), [(j.get("location") or {}).get("name", "")], None,
                         j.get("absolute_url"), desc, j.get("first_published") or j.get("updated_at"), None, []))
@@ -157,30 +165,45 @@ def smartrecruiters(company: dict, wanted: TitleCheck) -> list[dict]:
 FETCH = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "smartrecruiters": smartrecruiters}
 
 
-def careers(cfg: dict, wanted: TitleCheck) -> tuple[list[dict], list[str]]:
-    """Returns (jobs, problems). A company whose feed fails is reported and the rest carry on; only if every
-    company fails is it an error."""
-    companies = [c for c in cfg.get("companies") or [] if c and c.get("board")]
-    if not companies:
-        raise SkipSource("no companies listed in sources.careers.companies")
-    out, problems = [], []
-    for c in companies:
-        c = {**c, "ats": str(c.get("ats", "")).lower(), "name": c.get("name") or c["board"]}
-        fetch = FETCH.get(c["ats"])
-        if not fetch:
-            problems.append(f"{c['name']}: unknown hiring system {c['ats']!r} (use one of {', '.join(ATS)})")
+def _one(c: dict, wanted: TitleCheck) -> tuple[list[dict], str | None]:
+    fetch = FETCH.get(c["ats"])
+    if not fetch:
+        return [], f"{c['name']}: unknown hiring system {c['ats']!r} (use one of {', '.join(ATS)})"
+    try:
+        found = fetch(c, wanted)
+        if found:
+            log.info("Careers %-32s %3d matching jobs", f"{c['name']} ({c['ats']})", len(found))
+        return found, None
+    except requests.HTTPError as e:
+        code = e.response.status_code if e.response is not None else 0
+        hint = " (board name wrong, or the company moved to another hiring system)" if code == 404 else ""
+        return [], f"{c['name']}: HTTP {code}{hint}"
+    except (requests.RequestException, ValueError) as e:
+        return [], f"{c['name']}: {type(e).__name__}"
+
+
+def careers(cfg: dict, wanted: TitleCheck, scanned: list[dict] | None = None) -> tuple[list[dict], list[str], int]:
+    """Returns (jobs, problems, companies checked). Your own list comes first; scanned boards are added unless
+    already listed. A company whose feed fails is reported and the rest carry on; only if every company fails
+    is it an error."""
+    companies, seen = [], set()
+    for c in [*(cfg.get("companies") or []), *(scanned or [])]:
+        if not c or not c.get("board"):
             continue
-        try:
-            found = fetch(c, wanted)
+        c = {**c, "ats": str(c.get("ats", "")).lower(), "name": c.get("name") or c["board"]}
+        k = (c["ats"], str(c["board"]).lower())
+        if k not in seen:
+            seen.add(k)
+            companies.append(c)
+    if not companies:
+        raise SkipSource("no companies listed in sources.careers.companies, and no scanned career sites yet")
+    out, problems = [], []
+    with ThreadPoolExecutor(max_workers=max(1, int(cfg.get("workers", 16)))) as pool:
+        for found, problem in pool.map(lambda c: _one(c, wanted), companies):
             out += found
-            log.info("Careers %-28s %3d matching jobs", f"{c['name']} ({c['ats']})", len(found))
-        except requests.HTTPError as e:
-            code = e.response.status_code if e.response is not None else 0
-            hint = " (board name wrong, or the company moved to another hiring system)" if code == 404 else ""
-            problems.append(f"{c['name']}: HTTP {code}{hint}")
-        except (requests.RequestException, ValueError) as e:
-            problems.append(f"{c['name']}: {type(e).__name__}")
-        time.sleep(PAUSE)
+            if problem:
+                problems.append(problem)
     if problems and len(problems) == len(companies):
         raise RuntimeError("every career site failed: " + "; ".join(problems[:5]))
-    return out, problems
+    log.info("Career sites: %d checked, %d matching jobs, %d failed", len(companies), len(out), len(problems))
+    return out, problems, len(companies)

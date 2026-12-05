@@ -342,8 +342,9 @@ def test_career_sites():
         "boards-api.greenhouse.io/v1/boards/acme/jobs": {"jobs": [
             {"id": 11, "title": "Senior Salesforce Developer", "location": {"name": "Austin, TX"},
              "absolute_url": "https://boards.greenhouse.io/acme/jobs/11", "updated_at": "2026-10-08T10:00:00-05:00",
-             "first_published": "2026-10-07T09:00:00-05:00", "content": "&lt;p&gt;Build LWC and Apex.&lt;/p&gt;"},
-            {"id": 12, "title": "Account Executive", "location": {"name": "Austin, TX"}, "content": ""}]},
+             "first_published": "2026-10-07T09:00:00-05:00"},
+            {"id": 12, "title": "Account Executive", "location": {"name": "Austin, TX"}}]},
+        "boards-api.greenhouse.io/v1/boards/acme/jobs/11": {"id": 11, "content": "&lt;p&gt;Build LWC and Apex.&lt;/p&gt;"},
         "api.lever.co/v0/postings/globex": [
             {"id": "lv-1", "text": "Lead Salesforce Engineer", "hostedUrl": "https://jobs.lever.co/globex/lv-1",
              "categories": {"location": "Remote - US", "commitment": "Full-time"}, "workplaceType": "remote",
@@ -387,7 +388,8 @@ def test_career_sites():
     real, real_sleep = careers.get_json, careers.time.sleep
     careers.get_json, careers.time.sleep = fake_get_json, lambda s: None
     try:
-        jobs, problems = careers.careers(cfg, lambda t: title_ok(t, S["search"]))
+        jobs, problems, checked = careers.careers(cfg, lambda t: title_ok(t, S["search"]))
+        assert checked == 6
         by = {j["key"]: j for j in jobs}
         assert set(by) == {"greenhouse:acme:11", "lever:globex:lv-1", "lever:globex:lv-2", "ashby:initech:ab-1",
                            "smartrecruiters:Umbrella:sr-1"}  # Account Executive and the unlisted job are skipped
@@ -436,8 +438,23 @@ def test_career_sites():
         s2 = load_settings()
         s2["sources"] = {"jsearch": {"enabled": True}, "careers": {"enabled": True, **cfg}}
         found, status = sources.collect(s2, Secrets(), lambda t: title_ok(t, S["search"]))
-        assert status["jsearch"]["skipped"] and status["careers"]["count"] == 5
+        assert status["jsearch"]["skipped"] and status["careers"]["count"] == 5 and status["careers"]["checked"] == 6
         assert "2 of 6 career sites failed" in status["careers"]["error"]
+
+        # scanned boards are read on top of your own list (a board in both is read once), and carry the
+        # employer's USCIS name for an exact H-1B lookup
+        scanned = [{"name": "Globex", "ats": "lever", "board": "globex", "h1b_employer": "GLOBEX CORPORATION"},
+                   {"name": "Initech", "ats": "ashby", "board": "initech", "h1b_employer": "INITECH LLC"},
+                   {"name": "Acme", "ats": "greenhouse", "board": "ACME"}]  # already in your list: read once
+        jobs2, _, checked2 = careers.careers({"companies": cfg["companies"][:1]}, lambda t: title_ok(t, S["search"]), scanned)
+        assert checked2 == 3 and {j["key"].split(":")[0] for j in jobs2} == {"greenhouse", "lever", "ashby"}
+        lv2 = next(j for j in jobs2 if j["key"] == "lever:globex:lv-1")
+        assert lv2["h1b_employer"] == "GLOBEX CORPORATION" and "h1b_employer" not in next(
+            j for j in jobs2 if j["source"] == "careers" and j["key"].startswith("greenhouse"))
+        idx = H1BIndex({normalize("GLOBEX CORPORATION"): {"name": "GLOBEX CORPORATION", "initial": 30, "continuing": 70,
+                                                           "denials": 1}}, [2023])
+        r = screen([{**lv2, "company": "Globex Labs"}], S, idx, TODAY)["jobs"][0]
+        assert r["sponsor"]["status"] == "history" and "100 H-1B approvals" in r["sponsor"]["label"]
     finally:
         careers.get_json, careers.time.sleep = real, real_sleep
 
@@ -449,3 +466,70 @@ def test_find_board_names():
     spec.loader.exec_module(fb)
     assert fb.candidates("Capital One, Inc.")[:3] == ["capitalone", "capital-one", "CapitalOne"]
     assert "palantir" in fb.candidates("Palantir Technologies")
+
+
+def test_career_site_scan():
+    """The weekly scan: big H-1B sponsors from the USCIS data, matched to career sites only when it's the same
+    company, saved for the daily run, and rerun once the list is a week old."""
+    from jobportal import discover
+
+    class Resp:
+        def __init__(self, data, code=200):
+            self.status_code, self._data, self.headers = code, data, {}
+
+        def json(self):
+            return self._data
+
+    class FakeSession:
+        """Greenhouse knows acmedata (right company) and globex (a different company with the same name);
+        SmartRecruiters knows Initech; Lever knows umbrellahealth; everything else is 404."""
+        calls: list = []
+
+        def get(self, url, params=None, headers=None, timeout=None):
+            self.calls.append(url)
+            feeds = {
+                "https://boards-api.greenhouse.io/v1/boards/acmedata": {"name": "Acme Data, Inc."},
+                "https://boards-api.greenhouse.io/v1/boards/acmedata/jobs": {"jobs": [{"id": 1}, {"id": 2}]},
+                "https://boards-api.greenhouse.io/v1/boards/globex": {"name": "Globex Pizza Shop"},
+                "https://api.smartrecruiters.com/v1/companies/Initech/postings": {
+                    "totalFound": 7, "content": [{"company": {"name": "Initech"}}]},
+                "https://api.lever.co/v0/postings/umbrellahealth": [{"id": "x"}],
+            }
+            return Resp(feeds[url]) if url in feeds else Resp({}, 404)
+
+    rows = {normalize(n): {"name": n, "initial": a, "continuing": 0, "denials": 0} for n, a in [
+        ("ACME DATA INC", 900), ("GLOBEX CORPORATION", 400), ("INITECH LLC", 300), ("UMBRELLA HEALTH LLC", 50),
+        ("TINY SHOP LLC", 3), ("IBM CORPORATION", 5000)]}
+    h1b = H1BIndex(rows, [2023])
+    assert [n for n, _ in discover.employers(h1b, 20, 10)] == [
+        "IBM CORPORATION", "ACME DATA INC", "GLOBEX CORPORATION", "INITECH LLC", "UMBRELLA HEALTH LLC"]
+    assert discover.employers(h1b, 20, 2)[-1][0] == "ACME DATA INC"  # biggest first, capped
+    assert discover.slugs("Acme Data, Inc.") == ["acmedata", "acme-data"]
+    assert discover.same_company("Acme Data, Inc.", "ACME DATA INC") and not discover.same_company("Globex Pizza Shop", "GLOBEX CORP")
+    assert discover.same_company("Workiva", "WORKIVA TECHNOLOGIES INC") and not discover.same_company("Apple", "APPLE HOSPITALITY")
+    assert discover.display_name("IBM CORPORATION") == "IBM" and discover.display_name("UMBRELLA HEALTH LLC") == "Umbrella Health"
+
+    found = discover.scan(h1b, {"min_approvals": 20, "workers": 4}, TODAY, FakeSession())
+    by = {r["h1b_employer"]: r for r in found}
+    assert set(by) == {"ACME DATA INC", "INITECH LLC", "UMBRELLA HEALTH LLC"}  # Globex's board is someone else's
+    assert by["ACME DATA INC"] == {"name": "Acme Data, Inc.", "h1b_employer": "ACME DATA INC", "approvals": 900,
+                                   "ats": "greenhouse", "board": "acmedata", "verified": "yes", "jobs": 2,
+                                   "found_on": "2026-10-09"}
+    assert by["INITECH LLC"]["ats"] == "smartrecruiters" and by["INITECH LLC"]["board"] == "Initech"
+    assert by["UMBRELLA HEALTH LLC"]["verified"] == "no" and by["UMBRELLA HEALTH LLC"]["name"] == "Umbrella Health"
+    assert not any("tinyshop" in u for u in FakeSession.calls)  # under min_approvals: never checked
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "data" / discover.BOARDS_FILE
+        assert discover.due(path, 7, TODAY)
+        discover.save(path, found, TODAY, 5)
+        assert not discover.due(path, 7, TODAY) and discover.due(path, 7, date(2026, 10, 16))
+        loaded = discover.load(path)
+        assert {(c["ats"], c["board"]) for c in loaded} == {("greenhouse", "acmedata"), ("smartrecruiters", "Initech"),
+                                                             ("lever", "umbrellahealth")}
+        assert all(c["auto"] and c["h1b_employer"] for c in loaded)
+        assert discover.load(Path(tmp) / "nope.csv") == []
+
+    # every profile reads the main profile's list
+    k = load_settings(profile="partner")
+    assert discover.boards_path(k) == discover.boards_path(S) == S.output_dir / "data" / discover.BOARDS_FILE

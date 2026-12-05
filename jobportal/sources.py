@@ -188,19 +188,27 @@ def collect(settings, secrets: Secrets, wanted: TitleCheck) -> tuple[list[dict],
     status: dict[str, dict] = {}
     jobs: list[dict] = []
     from jobportal.careers import careers  # here, not at the top: careers.py imports helpers from this module
-    runners = {"jsearch": lambda c: jsearch(c, queries, wanted, secrets),
-               "careers": lambda c: careers(c, wanted)}
+    from jobportal import discover
+
+    def run_careers(c):
+        scanned = discover.load(discover.boards_path(settings)) if (c.get("scan") or {}).get("enabled") else []
+        return careers(c, wanted, scanned)
+
+    runners = {"jsearch": lambda c: jsearch(c, queries, wanted, secrets), "careers": run_careers}
     for name, fn in runners.items():
         cfg = src.get(name) or {}
         if not cfg.get("enabled"):
             continue
         try:
-            found, problems = fn(cfg)
+            found, problems, *rest = fn(cfg)
+            total = rest[0] if rest else len(queries)
             status[name] = {"count": len(found)}
-            if problems:  # some phrases failed, the rest worked: still a usable run
+            if name == "careers":
+                status[name]["checked"] = total
+            if problems:  # some phrases / sites failed, the rest worked: still a usable run
                 what = "searches" if name == "jsearch" else "career sites"
-                total = len(queries) if name == "jsearch" else len((cfg.get("companies") or []))
-                status[name]["error"] = f"{len(problems)} of {total} {what} failed: " + "; ".join(problems)
+                shown = "; ".join(problems[:8]) + (f"; … and {len(problems) - 8} more" if len(problems) > 8 else "")
+                status[name]["error"] = f"{len(problems)} of {total} {what} failed: " + shown
             jobs.extend(found)
         except SkipSource as e:
             status[name] = {"count": 0, "skipped": str(e)}

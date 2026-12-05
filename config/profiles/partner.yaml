@@ -33,6 +33,8 @@ h1b:
   mode: ead                        # H-4 EAD: no sponsorship needed; only citizen / green-card / clearance jobs are dropped
 
 sources:
+  careers:
+    enabled: false   # the career-site scan targets big H-1B sponsors' full-time roles; turn on and list companies to use it
   jsearch:
     extra_params:
       work_from_home: "true"

@@ -184,7 +184,7 @@
   <h2><span class="num">7</span>How this list was made</h2>
   <table>
     <tr><th>Source</th><th>Matching titles</th><th>Status</th></tr>
-    {% for name, s in sources.items() %}<tr><td>{{ name }}</td><td>{{ s.count }}</td><td class="small">{{ ("skipped — " ~ s.skipped) if s.skipped else (s.error or "ok") }}</td></tr>{% endfor %}
+    {% for name, s in sources.items() %}<tr><td>{{ name }}{% if s.checked %} ({{ s.checked }} sites){% endif %}</td><td>{{ s.count }}</td><td class="small">{{ ("skipped — " ~ s.skipped) if s.skipped else (s.error or "ok") }}</td></tr>{% endfor %}
   </table>
   <p class="small" style="margin-top:8px">Filtered out: {% for k, v in dropped.items() %}{{ v }} {{ k }}{{ ", " if not loop.last }}{% else %}nothing{% endfor %}.
   {{ counts.seen_before }} jobs were already in earlier briefings.</p>

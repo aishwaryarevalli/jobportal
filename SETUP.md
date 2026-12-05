@@ -32,8 +32,10 @@ with your own; the machinery (screening, H-1B evidence check, dedupe, PDF, email
 3. **Make the config yours.** Edit `config/settings.yaml`:
    - `search.queries` — the phrases to search for, and the `title_*` regexes that decide which titles count.
    - `search.exclude_companies` — e.g. your current employer.
-   - `sources.careers.companies` — companies whose career sites to check directly (no key). Find each
-     company's board with `python scripts/find_board.py "Company Name"`; the ones in the repo are examples.
+   - `sources.careers` — company career sites, read directly (no key). A weekly scan finds the career sites of
+     every employer with 20+ H-1B approvals by itself (`scan.min_approvals`); add other companies to `companies`
+     with `python scripts/find_board.py "Company Name"`. The first run of the week takes 10–20 minutes longer
+     while the scan runs.
    - `location.exclude_states` / `exclude_areas` — places to skip (delete the section's values if none).
    - `skills.have` / `skills.gaps` — your skills (used to pre-rank postings).
    - `briefing.candidate` — your work-authorization situation, in your own words.

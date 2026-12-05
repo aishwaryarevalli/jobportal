@@ -121,7 +121,17 @@ sources:
   # A board that stops working (the company changed systems) is reported in the briefing; the rest still run.
   careers:
     enabled: true
-    companies:             # EXAMPLES of large H-1B sponsors on these systems; replace with companies you want
+    workers: 16            # career sites read at the same time
+    # Weekly scan (scripts/discover_boards.py, run by the workflow): every employer in the USCIS H-1B data with at
+    # least min_approvals approvals is checked for a career site on these systems, and every board found is read
+    # daily, on top of the companies listed below. The list is kept in data/career_boards.csv on the job-data branch.
+    scan:
+      enabled: true
+      min_approvals: 20    # employers with this many H-1B approvals (FY years in h1b.years) are checked
+      max_employers: 6000  # biggest first; keeps the weekly scan to roughly 10-20 minutes
+      max_age_days: 7      # rescan when the list is this old
+      workers: 24
+    companies:             # extra companies to always check (EXAMPLES; the scan finds most big sponsors itself)
       - {name: "Stripe", ats: greenhouse, board: stripe}
       - {name: "Databricks", ats: greenhouse, board: databricks}
       - {name: "Airbnb", ats: greenhouse, board: airbnb}

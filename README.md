@@ -102,12 +102,20 @@ site*):
    are never scraped directly, but Google lists their postings.
 2. **Company career sites** (`jobportal/careers.py`), read from the public job feeds of the hiring systems most
    companies use: **Greenhouse, Lever, Ashby and SmartRecruiters**. No key, no account, no limit, and the postings
-   come straight from the company, so they're often the freshest. Only the companies in
-   `sources.careers.companies` are checked; the ones in the repo are examples. To add a company, find its board:
+   come straight from the company, so they're often the freshest. Which companies:
+   * **Every big H-1B sponsor, found automatically.** Once a week (`scripts/discover_boards.py`, run by the
+     workflow) the tool takes every employer in the USCIS H-1B data with 20+ approvals (`sources.careers.scan`),
+     checks whether it has a career site on these systems, and saves what it finds in `data/career_boards.csv`
+     on the `job-data` branch. Every daily run reads all of them. A board is kept only when it's the same
+     company: Greenhouse and SmartRecruiters boards must carry the employer's name; Lever and Ashby boards must be
+     named exactly after it. There is no list of every US company on these systems, so companies that never
+     sponsored H-1Bs are only checked if you list them yourself.
+   * **Companies you list** in `sources.careers.companies`, always checked. To add one, find its board:
    ```bash
    python scripts/find_board.py "Capital One" "Workiva"
    ```
-   and paste the line it prints into the list. Companies on Workday, iCIMS or Taleo aren't covered by this
+   and paste the line it prints into the list. The scan can also miss a company whose board name differs from its
+   legal name; add those this way. Companies on Workday, iCIMS or Taleo aren't covered by this
    source (JSearch still finds their jobs through Google). A board that stops working is reported in the
    briefing's "How this list was made" section, and the rest still run.
 
@@ -173,6 +181,7 @@ requests a month.
 | Exclude more states / places | `location.exclude_states` (e.g. `["CA", "WA"]`), `location.exclude_areas` |
 | Get more jobs per run | `search.queries`, `sources.jsearch.num_pages`, `date_posted` (watch the 200/month limit) |
 | Watch a company's own careers site | `sources.careers.companies` (find the board with `scripts/find_board.py`) |
+| Scan more or fewer H-1B sponsors | `sources.careers.scan.min_approvals`, `max_employers` (rescan now: `python scripts/discover_boards.py --force`) |
 | Change how jobs are pre-ranked | `skills.have` (resume skills, weighted), `skills.gaps` |
 | Rate more or fewer jobs per day | `rating.max_jobs` |
 | Mark jobs asking for more years than you have | `rating.years_experience` |
