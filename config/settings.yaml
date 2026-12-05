@@ -167,34 +167,56 @@ sources:
 # Your skills: used for the pre-rank and the rating (points for skills from your resume that a posting asks for)
 # -----------------------------------------------------------------------------
 skills:
-  # PLACEHOLDER skills for these roles — replace with what's actually on your resume (regex: weight, 1–3).
+  # Aishwarya's resume skills (regex: weight, 1-3) - updated 2026-12-05 from her target skill lists.
   have:
     '\bpython\b': 3
     '\bsql\b': 3
-    '\bjava\b': 2
-    'data structures|algorithms': 2
-    '\bgit(hub)?\b': 1
-    '\baws\b|amazon web services': 2
+    'etl|elt|data pipelines?': 3
     '\bspark\b|pyspark': 2
-    '\bpandas\b|numpy': 1
     'machine learning|scikit-learn|\bml\b': 2
+    '\bpandas\b|numpy': 2
+    '\bairflow\b': 2
+    '\bsnowflake\b': 2
+    'bigquery|\bredshift\b': 2
+    '\bdatabricks\b': 2
+    'data model(ing|ling)?|star schema|normali[sz]ation': 2
+    'data warehouse|data warehousing': 2
+    '\bjava\b': 2
+    '\baws\b|amazon web services': 2
+    'data structures|algorithms': 2
+    '\bdbt\b': 1
+    '\bkafka\b': 1
     'statistics|statistical': 1
+    'hypothesis testing|a/b test(ing)?': 1
+    '\btableau\b|power bi': 1
+    'matplotlib|seaborn': 1
+    '\bdocker\b': 1
+    'data quality': 1
+    'ci/cd': 1
+    'pytest|junit|unit test': 1
+    'agile|\bscrum\b': 1
+    '\bgit(hub)?\b': 1
     'rest(ful)? api': 1
-    'etl|elt|data pipelines?': 2
     '\blinux\b': 1
-  gaps:   # common asks that are NOT on your resume — flagged so you can see the gap (PLACEHOLDER: edit)
+  gaps:   # common asks that are NOT on your resume - flagged so you can see the gap
     - Kubernetes
     - Scala
-    - Kafka
     - Go
     - C++
+    - .NET
+    - TypeScript
+    - Node.js
+    - Swift
+    - Kotlin
+    - Terraform
+    - System Design
 
 # -----------------------------------------------------------------------------
 # Standard rating (no AI, no API key, no cost) — see jobportal/rating.py for how the score is built
 # -----------------------------------------------------------------------------
 rating:
-  max_jobs: 40                   # at most this many new jobs are rated and shown in full each run (best pre-ranked first)
-  years_experience:              # your years of experience, e.g. 1; jobs asking for more lose level points (blank = don't check)
+  max_jobs: 50                   # at most this many new jobs are rated and shown in full each run (best pre-ranked first)
+  years_experience: 3            # your years of experience (target: 2-3 years); jobs asking for more lose level points
 
 # -----------------------------------------------------------------------------
 # Report wording (a profile overrides these for its own report)
