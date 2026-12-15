@@ -1,0 +1,1897 @@
+{
+ "run_name": "Job Matches 2026-12-15 06-36-30",
+ "date": "2026-12-15",
+ "date_long": "Tuesday, December 15, 2026",
+ "date_short": "Tue, Dec 15",
+ "generated_at": "6:36 AM PST",
+ "demo": false,
+ "model": null,
+ "cost_usd": 0,
+ "analysis": {
+  "headline": "Best match today: Data Engineer at Freshfields (score 85).",
+  "summary": "7 new jobs rated: 1 strong match, 1 good match, 3 stretches, 2 weak matches. 2 remote, 2 with a salary listed. Most asked for: Machine Learning, Python, SQL.",
+  "matches": [
+   {
+    "id": "J1",
+    "fit_score": 85,
+    "verdict": "Strong match",
+    "apply_priority": "Apply today",
+    "one_line": "14 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for SQL, which is on your resume.",
+     "Asks for Data pipelines, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Data Engineer) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "19 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires. The company name was matched loosely, so check it's the same employer.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your SQL work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 45,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J2",
+    "fit_score": 80,
+    "verdict": "Good match",
+    "apply_priority": "Apply this week",
+    "one_line": "9 of your skills match; 1 gap; $266K \u2013 $385K.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Data pipelines, which is on your resume.",
+     "Asks for Spark, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Scala, which is not on your resume."
+    ],
+    "seniority_check": "The title (Data Engineer, People Innovation Labs) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Data pipelines work near the top of your resume, using the posting's own words.",
+     "Don't claim Scala. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 36,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 20,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J3",
+    "fit_score": 68,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "5 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for SQL, which is on your resume.",
+     "Asks for Machine Learning, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "Asks for 1+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "11 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your SQL work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 23,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J5",
+    "fit_score": 66,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "6 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Spark, which is on your resume.",
+     "Asks for ML, which is on your resume.",
+     "Asks for Pandas, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (AI Engineer \u2013 Forward Deployed Engineering (AI FDE)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "51 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Spark work near the top of your resume, using the posting's own words.",
+     "Put your ML work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 21,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 20,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J4",
+    "fit_score": 58,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "6 of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "Asks for SQL, which is on your resume.",
+     "Asks for Java, which is on your resume.",
+     "Asks for Data structures, which is on your resume.",
+     "The posting itself says it sponsors."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume."
+    ],
+    "seniority_check": "The title (Java Software Developer L1) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "The posting says it sponsors (\"\u2026rified company and provides equal employment opportunities (visa sponsorship provided).\"). Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your SQL work near the top of your resume, using the posting's own words.",
+     "Put your Java work near the top of your resume, using the posting's own words.",
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 19,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 20,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J6",
+    "fit_score": 48,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "2 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Machine Learning, which is on your resume.",
+     "Asks for Data structures, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Machine Learning Engineer, Security Assurance, McLean, VA) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Machine Learning work near the top of your resume, using the posting's own words.",
+     "Put your Data structures work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 8,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   {
+    "id": "J7",
+    "fit_score": 46,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; 1 gap; $401K \u2013 $510K.",
+    "why_you_fit": [
+     "Asks for Linux, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for System Design, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer, Model Serving Platform (Performance)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Linux work near the top of your resume, using the posting's own words.",
+     "Don't claim System Design. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 2,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 20,
+     "scam_cap": false
+    }
+   }
+  ],
+  "skills_in_demand": [
+   {
+    "skill": "Machine Learning",
+    "jobs": 4,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Python",
+    "jobs": 3,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "SQL",
+    "jobs": 3,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Spark",
+    "jobs": 3,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Databricks",
+    "jobs": 3,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Data structures",
+    "jobs": 3,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Data pipelines",
+    "jobs": 2,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   },
+   {
+    "skill": "Airflow",
+    "jobs": 2,
+    "on_your_resume": true,
+    "note": "On your resume. Make it easy to find."
+   }
+  ],
+  "action_plan": [
+   "Apply today: Data Engineer at Freshfields.",
+   "This week: Data Engineer, People Innovation Labs at Openai.",
+   "Before you spend time on an application, confirm with the recruiter that they'll sponsor a new H-1B (lottery) for someone on OPT, and whether they use E-Verify (for STEM OPT)."
+  ],
+  "interview_prep": null,
+  "bottom_line": ""
+ },
+ "no_ai_reason": "",
+ "max_jobs": 50,
+ "h1b_years": "FY2021\u2013FY2023",
+ "sources": {
+  "jsearch": {
+   "count": 46
+  },
+  "careers": {
+   "count": 891,
+   "checked": 229
+  }
+ },
+ "dropped": {
+  "says no sponsorship": 23,
+  "asks for more than 3 years": 49,
+  "not full-time": 2,
+  "duplicate (same job listed twice)": 10,
+  "older than 30 days": 726,
+  "outside the US": 31
+ },
+ "brief": {
+  "kicker": "Entry-level data & software jobs (0\u20133 yrs) \u00b7 anywhere in the US \u00b7 companies that sponsor new H-1Bs (OPT) \u00b7 via Google Jobs + career sites",
+  "job_noun": "job",
+  "auth_label": "H-1B",
+  "evidence_label": "with H-1B sponsorship evidence",
+  "restricted_label": "said no sponsorship / no OPT",
+  "footer": "Only companies with evidence of sponsoring NEW H-1B petitions are shown: the posting says it sponsors, or the employer had new (first-time) H-1B petitions approved in USCIS's H-1B Employer Data Hub (FY2021\u2013FY2023). Postings that only accept H-1B transfers or say no OPT / CPT are hidden. A past sponsor may not sponsor this role; always confirm with the recruiter that they'll file a new H-1B (lottery) for someone on OPT, and whether they use E-Verify, which a STEM OPT extension requires."
+ },
+ "profile": null,
+ "no_sponsor": [
+  {
+   "title": "Data Integration Engineer",
+   "company": "Strive Solutions",
+   "location": "Washington, District of Columbia",
+   "url": "https://www.linkedin.com/jobs/view/data-integration-engineer-at-strive-solutions-4499981925",
+   "phrase": "\u2026ins dependable as needs evolve. Key Qualifications \u2022 Active Secret clearance \u2022 Proven experience designing secure data infrastructure, p\u2026"
+  },
+  {
+   "title": "Entry-Level Java Developer",
+   "company": "SAIC",
+   "location": "Ashburn, Virginia",
+   "url": "https://jobs.saic.com/jobs/18576524-entry-level-java-developer",
+   "phrase": "\u2026ity based on a CBP Background Investigation \u2022 Citizenship \u2013 Must be a US Citizen \u2022 Location \u2013 Required to be on-site in Ashburn, VA 4 days p\u2026"
+  },
+  {
+   "title": "Jr Software Developer/Engineer",
+   "company": "Amentum",
+   "location": "Maryland",
+   "url": "https://www.linkedin.com/jobs/view/jr-software-developer-engineer-at-amentum-4502248765",
+   "phrase": "\u2026on experience \u2022 Minimal scripting/ansible/puppet experience Security Clearance Required: TS/SCI Minimum Education: Bachelors Degree in Com\u2026"
+  },
+  {
+   "title": "FAST Labs Software Engineer - Early Career Levels - Secret",
+   "company": "BAE Systems",
+   "location": "Merrimack, New Hampshire",
+   "url": "https://jobs.baesystems.com/global/en/job/133762BR/FAST-Labs-Software-Engineer-Early-Career-Levels-Secret",
+   "phrase": "\u2026llaborate across a broad innovation ecosystem that includes DoD/IC/OGA labs and research teams, universities, small busines\u2026"
+  },
+  {
+   "title": "Entry Level Software Engineer (WashU Spring 2027)",
+   "company": "DMC Engineering",
+   "location": "Chicago, Illinois",
+   "url": "https://www.monster.com/job-openings/entry-level-software-engineer-washu-spring-2027-chicago-il--b7b8d0cc-848e-43f8-afb6-2e49c45bd15e",
+   "phrase": "\u2026agement Requirements Must be authorized to work in the U.S. without employer sponsorship now or in the future. \u2022 Bachelor\u2019s degree in Computer Scien\u2026"
+  },
+  {
+   "title": "Software Engineer - Entry Level",
+   "company": "Torentify",
+   "location": "Colorado Springs, Colorado",
+   "url": "https://devsunite.com/jobs/torentify-software-engineer-entry-level-united-states-dec2026-6043d3",
+   "phrase": "\u2026ity to obtain and maintain Government Security Clearance. \u2022 U.S. citizenship required for work under Federal Government contract. Nice to Have \u2022\u2026"
+  },
+  {
+   "title": "Entry-Level Software Developer",
+   "company": "Epic",
+   "location": "Sheboygan, Wisconsin",
+   "url": "https://www.linkedin.com/jobs/view/entry-level-software-developer-at-epic-4321375715",
+   "phrase": "\u2026rofessional success \u2022 Eligible to work in the United States without visa sponsorship (persons with appropriate qualifications and eligible for T\u2026"
+  },
+  {
+   "title": "Software Development Engineer (Full Time)",
+   "company": "National Radio Astronomy Observatory",
+   "location": "Georgia",
+   "url": "https://bebee.com/us/jobs/software-development-engineer-full-time-national-radio-astronomy-observatory-abbeville-ga--jooble--7976283757015870012",
+   "phrase": "\u2026logies and programming languages. The Observatory presently cannot sponsor H-1B Visas for this position. The starting salary/hourly ra\u2026"
+  },
+  {
+   "title": "Software Development Engineer, Frontier Amazon Dedicated Cloud",
+   "company": "Amazon Development Center U.S., Inc.",
+   "location": "Brighton, Colorado",
+   "url": "https://us.trabajo.org/job-5381-9daef87a226f9bbaca1a179c596b4e9f",
+   "phrase": "\u2026lected must currently possess and maintain an active TS/SCI security clearance. The position further requires that, after start, the selec\u2026"
+  },
+  {
+   "title": "Software Engineer",
+   "company": "The Mitre Corporation",
+   "location": "McLean, Virginia",
+   "url": "https://careers.mitre.org/us/en/job/R117614/Software-Engineer",
+   "phrase": "\u2026borative software development practices \u2022 Active or current DoD or federal government security clearance This requisition r\u2026"
+  },
+  {
+   "title": "Software Engineer CTJ TSSCI",
+   "company": "Microsoft",
+   "location": "Reston, Virginia",
+   "url": "https://www.talent.com/view?id=649941856498289897",
+   "phrase": "\u2026t or Python \u2022 OR equivalent experience. Other Requirements: Security Clearance Requirements: Candidates must be able to meet Microsoft cus\u2026"
+  },
+  {
+   "title": "Associate, Software Engineering",
+   "company": "L3Harris Technologies, Inc.",
+   "location": "Yorba Linda, California",
+   "url": "https://www.jobleads.com/us/job/associate-software-engineering--yorba-linda--e768a7518c941ce78690b20ef651156fc",
+   "phrase": "\u2026ration across teams, with duties expanding beyond coding. A SECRET clearance may be required. Qualifications \u2022 Pursuing or have complete\u2026"
+  },
+  {
+   "title": "Research Associate - Data Science and AI for Leaders, Division of Research and Faculty Development",
+   "company": "Harvard University",
+   "location": "Boston, MA",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990017316684-research-associate-data-science-and-ai-for-leaders-division-of-research-and-faculty-development",
+   "phrase": "\u2026week \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position \u2022 Pre-Employment Screening: Education, Id\u2026"
+  },
+  {
+   "title": "Scientific AI Engineer",
+   "company": "Harvard University",
+   "location": "Boston, MA",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990017237646-scientific-ai-engineer",
+   "phrase": "\u2026week. \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position. \u2022 Pre-Employment Screening: Identity \u2022 I\u2026"
+  },
+  {
+   "title": "Software Developer",
+   "company": "Harvard University",
+   "location": "Remote (company in Boston, MA)",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990017041556-software-developer",
+   "phrase": "\u2026week \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position \u2022 Pre-Employment Screening: Identity \u2022 Ot\u2026"
+  },
+  {
+   "title": "Bioinformatics Software Engineer",
+   "company": "Harvard University",
+   "location": "Boston, MA",
+   "url": "https://jobs.smartrecruiters.com/HarvardUniversity/3743990017041546-bioinformatics-software-engineer",
+   "phrase": "\u2026week \u2022 Visa Sponsorship Information: Harvard University is unable to provide visa sponsorship for this position. \u2022 Pre-Employment Screening: Identity \u2022 O\u2026"
+  },
+  {
+   "title": "AI Engineer \u2013 Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus)",
+   "company": "Databricks",
+   "location": "Maryland; Virginia; Washington, D.C.",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8931449002",
+   "phrase": "\u2026ons, U.S. citizenship and eligibility for a U.S. government secret clearance are required to access classified information. The position\u2026"
+  },
+  {
+   "title": "Full Stack Application Developer",
+   "company": "Arista Networks",
+   "location": "Cary, NC",
+   "url": "https://jobs.smartrecruiters.com/AristaNetworks/744000163713504-full-stack-application-developer",
+   "phrase": "\u2026rized to work for any employer in the U.S. The Company will not sponsor applicants for work visas for this position at this time. A\u2026"
+  },
+  {
+   "title": "2027 Launchpad Software Engineer Program",
+   "company": "IMC",
+   "location": "Chicago, United States",
+   "url": "https://job-boards.eu.greenhouse.io/imc/jobs/5039502101",
+   "phrase": "\u2026for a summer 2028 internship. Please note that immigration sponsorship is not offered for this specific opening. About Us IMC is a research-drive\u2026"
+  },
+  {
+   "title": "Strategy Data Scientist",
+   "company": "BILL",
+   "location": "United States",
+   "url": "https://www.bill.com/job?6267029004&gh_jid=6267029004",
+   "phrase": "\u2026g Visa Sponsorship:&nbsp; Please note that this position is not eligible for visa sponsorship. Applicants must have authorization to work in the United S\u2026"
+  },
+  {
+   "title": "Software Engineer II - Cloud Operations",
+   "company": "Appian Corporation ",
+   "location": "McLean, Virginia",
+   "url": "https://job-boards.greenhouse.io/appian/jobs/8476867",
+   "phrase": "\u2026skills with a passion for collaborative problem-solving. \u2022 Must be a US Person willing and able to successfully complete an SF-86 backgrou\u2026"
+  }
+ ],
+ "scored": [
+  {
+   "key": "jsearch:Tklob0I1Z0JCY0JpNEpINEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVWxOWmpOVFVqSmZNVzlPWVRoeFh6QnhaSGQzVmxWcUxUTlBiR3N3VTI5YVVuWnZVMEV4VDAxRFUxWjFXRTh6VDNSRVpVaFFTSFJWZVZOM00wTlBjaTF1Y1Mxa1QzTnBiM0JvTVhFelVHdGpVRWRwYkhST2NFNUhOR055Y2pKb1QweFVNVGhzTFdwbWQxaENUazFhTkhaMFVrdEtTa0kyTFUxMVdsQmZWa0phYkY5R1FtMFNGMk5zUVdoaExTMVRRbGxYYnpWT2IxQm9XbEJFY1VFd0dpSkJTRTR3UlRkR1EzbFdMVlppVm10YVlqWXhRMWxmVEZkbFRrMXZSbTB6WlhoMzo2NzUzOGNhNw",
+   "source": "jsearch",
+   "title": "Data Engineer",
+   "company": "Freshfields",
+   "location": "Raleigh, West Virginia",
+   "locations": [
+    "Raleigh, West Virginia"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://www.talent.com/view?id=649942719015160322",
+   "posted": "2026-12-13",
+   "salary": null,
+   "via": "Talent.com",
+   "also_via": [],
+   "employment_types": [],
+   "sponsor": {
+    "status": "history",
+    "label": "19 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: FRESHFIELDS BRUCKHAUS DERINGER US LLP \u2014 19 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 16 extensions/transfers, 1 denied, FY2021\u20132023 (name matched loosely \u2014 check it's the same company)"
+   },
+   "skill_points": 55,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "data pipelines",
+    "PySpark",
+    "machine learning",
+    "Airflow",
+    "Databricks",
+    "data model",
+    "data warehouse",
+    "dbt",
+    "Data Quality",
+    "CI/CD",
+    "agile",
+    "Git"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "FRESHFIELDS|data engineer",
+   "pre_rank": 70,
+   "ai": {
+    "id": "J1",
+    "fit_score": 85,
+    "verdict": "Strong match",
+    "apply_priority": "Apply today",
+    "one_line": "14 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for SQL, which is on your resume.",
+     "Asks for Data pipelines, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Data Engineer) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "19 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires. The company name was matched loosely, so check it's the same employer.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your SQL work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 45,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 7850
+  },
+  {
+   "key": "ashby:openai:6fd4c9f4-2599-4017-aed6-de901c9b1a62",
+   "source": "careers",
+   "title": "Data Engineer, People Innovation Labs",
+   "company": "Openai",
+   "location": "San Francisco; US - Remote",
+   "locations": [
+    "San Francisco",
+    "US - Remote"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/6fd4c9f4-2599-4017-aed6-de901c9b1a62",
+   "posted": "2026-12-14",
+   "salary": "$266K \u2013 $385K",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 40,
+   "skills_matched": [
+    "Python",
+    "data pipelines",
+    "Spark",
+    "Airflow",
+    "Snowflake",
+    "Databricks",
+    "data warehouse",
+    "Java",
+    "data quality"
+   ],
+   "gaps": [
+    "Scala"
+   ],
+   "work_mode": "Hybrid",
+   "dedupe_key": "OPENAI|data engineer people innovation labs",
+   "pre_rank": 55,
+   "ai": {
+    "id": "J2",
+    "fit_score": 80,
+    "verdict": "Good match",
+    "apply_priority": "Apply this week",
+    "one_line": "9 of your skills match; 1 gap; $266K \u2013 $385K.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for Data pipelines, which is on your resume.",
+     "Asks for Spark, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for Scala, which is not on your resume."
+    ],
+    "seniority_check": "The title (Data Engineer, People Innovation Labs) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your Data pipelines work near the top of your resume, using the posting's own words.",
+     "Don't claim Scala. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 36,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 20,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 5018
+  },
+  {
+   "key": "jsearch:Vzl4UE5lVmZfWDdleWRxckFBQUFBQT09OkVzc0JDb3dCUVVSRVlsZGxZV2hGVTNJMlJVRjNiaTEzUWw5NGJsOVhTRTVLVm14UVJHMTVhR3B6VGxaamVHSTFlVU50ZWpKNmJETTNTbkJpT0hKdFdHRTFlVzFxZVRKek5tOXFNRGRyWm1SRk4weEpUSGxzUXpGcVFrMUxXRFoxYmtWa09VeHJXRUZSY1RWcVYwMDJhRzFwV21oellrWlVXVFV4VUhCUmFEaEVkM1JpYUZkQldFNTFOR2hLUkY5d1Qya1NGbVJzUVdoaE4zbGhRbG90WW1kTVVWQnVOaTF2UTFFYUlrRklUakJGTjBocmRtMDJVREJYUW5kdk5UVjRTR2cxTFRWV1ZYaFdSbGh4Wm1jOmExZTAxNjQx",
+   "source": "jsearch",
+   "title": "Junior Machine Learning Engineer",
+   "company": "RK Infotech LLC",
+   "location": "Remote",
+   "locations": [],
+   "remote": true,
+   "country": "US",
+   "url": "https://www.linkedin.com/jobs/view/junior-machine-learning-engineer-at-rk-infotech-llc-4496967320",
+   "posted": "2026-12-14",
+   "salary": null,
+   "via": "LinkedIn",
+   "also_via": [],
+   "employment_types": [],
+   "sponsor": {
+    "status": "history",
+    "label": "11 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: RK INFOTECH LLC \u2014 11 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 2 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 26,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "Machine Learning",
+    "NumPy",
+    "algorithms"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "RK INFOTECH|junior machine learning engineer",
+   "pre_rank": 41,
+   "ai": {
+    "id": "J3",
+    "fit_score": 68,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "5 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Python, which is on your resume.",
+     "Asks for SQL, which is on your resume.",
+     "Asks for Machine Learning, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "Asks for 1+ years of experience. You have 3, so the level fits.",
+    "h1b_note": "11 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Python work near the top of your resume, using the posting's own words.",
+     "Put your SQL work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 23,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 15,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 1561
+  },
+  {
+   "key": "greenhouse:databricks:8410762002",
+   "source": "careers",
+   "title": "AI Engineer \u2013 Forward Deployed Engineering (AI FDE)",
+   "company": "Databricks",
+   "location": "United States",
+   "locations": [
+    "United States"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8410762002",
+   "posted": "2026-12-14",
+   "salary": null,
+   "via": "Databricks careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "DATABRICKS INC",
+   "sponsor": {
+    "status": "history",
+    "label": "51 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: DATABRICKS INC \u2014 51 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 408 extensions/transfers, 6 denied, FY2021\u20132023"
+   },
+   "skill_points": 23,
+   "skills_matched": [
+    "Spark",
+    "ML",
+    "pandas",
+    "Databricks",
+    "AWS",
+    "Statistics"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "DATABRICKS|ai engineer forward deployed engineering",
+   "pre_rank": 38,
+   "ai": {
+    "id": "J5",
+    "fit_score": 66,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "6 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Spark, which is on your resume.",
+     "Asks for ML, which is on your resume.",
+     "Asks for Pandas, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (AI Engineer \u2013 Forward Deployed Engineering (AI FDE)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "51 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Spark work near the top of your resume, using the posting's own words.",
+     "Put your ML work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 21,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 20,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 5302
+  },
+  {
+   "key": "jsearch:UEVfLVBZMGV4UGpJSTNqQUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbFI1T1VoVmIzWlRNRWRyYjBSVFptTkRRMXBFTVhkVFUyNHhlbmxrVmtoSkxWRllVM2hmV0cxR05YcFBMVXhYZEZNek5rTTFXbWRYUzFRMFJqRlZTa1JNVDFoa1JtdEhSM0p3UVRCcE1ucHpOV1pJUm1sdFlXcHRTakZ6T0hKbFlXRmpRVlJLUVZGQ0xWaGZjWEE1T1hCQmJFVlVRVGx2VmpGYWFFNWlia1pRVlY5SVUwRVNGMlpzUVdoaE5WZ3RTblJ4ZUd0MlVWQnJMVXhNZDBGWkdpSkJTRTR3UlRkRmQySnhNMjlFVmsxbk56RnFRVzQyVGtkd1JVMDFlRGx4WlZCQjozNjdmNDFkNg",
+   "source": "jsearch",
+   "title": "Java Software Developer L1",
+   "company": "BeaconFire Inc.",
+   "location": "Hopewell, Florida",
+   "locations": [
+    "Hopewell, Florida"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://www.linkedin.com/jobs/view/java-software-developer-l1-at-beaconfire-inc-4499515144",
+   "posted": "2026-12-14",
+   "salary": null,
+   "via": "LinkedIn",
+   "also_via": [],
+   "employment_types": [],
+   "sponsor": {
+    "status": "posting",
+    "label": "Posting says it sponsors",
+    "detail": "\u2026rified company and provides equal employment opportunities (visa sponsorship provided)."
+   },
+   "skill_points": 21,
+   "skills_matched": [
+    "SQL",
+    "Java",
+    "data structures",
+    "Kafka",
+    "CI/CD",
+    "Agile"
+   ],
+   "gaps": [
+    "TypeScript"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "BEACONFIRE|java software developer l1",
+   "pre_rank": 41,
+   "ai": {
+    "id": "J4",
+    "fit_score": 58,
+    "verdict": "Stretch",
+    "apply_priority": "If you have time",
+    "one_line": "6 of your skills match; 1 gap; salary not stated.",
+    "why_you_fit": [
+     "Asks for SQL, which is on your resume.",
+     "Asks for Java, which is on your resume.",
+     "Asks for Data structures, which is on your resume.",
+     "The posting itself says it sponsors."
+    ],
+    "gaps": [
+     "Asks for TypeScript, which is not on your resume."
+    ],
+    "seniority_check": "The title (Java Software Developer L1) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "The posting says it sponsors (\"\u2026rified company and provides equal employment opportunities (visa sponsorship provided).\"). Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your SQL work near the top of your resume, using the posting's own words.",
+     "Put your Java work near the top of your resume, using the posting's own words.",
+     "Don't claim TypeScript. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 19,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 20,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 2618
+  },
+  {
+   "key": "greenhouse:appian:8485159",
+   "source": "careers",
+   "title": "Machine Learning Engineer, Security Assurance, McLean, VA",
+   "company": "Appian Corporation ",
+   "location": "McLean, Virginia",
+   "locations": [
+    "McLean, Virginia"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/appian/jobs/8485159",
+   "posted": "2026-12-14",
+   "salary": null,
+   "via": "Appian Corporation  careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "APPIAN CORPORATION",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: APPIAN CORPORATION \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 58 extensions/transfers, 2 denied, FY2021\u20132023"
+   },
+   "skill_points": 9,
+   "skills_matched": [
+    "Machine Learning",
+    "data structures"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "APPIAN|machine learning engineer security assurance mclean va",
+   "pre_rank": 24,
+   "ai": {
+    "id": "J6",
+    "fit_score": 48,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "2 of your skills match; salary not stated.",
+    "why_you_fit": [
+     "Asks for Machine Learning, which is on your resume.",
+     "Asks for Data structures, which is on your resume."
+    ],
+    "gaps": [],
+    "seniority_check": "The title (Machine Learning Engineer, Security Assurance, McLean, VA) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Machine Learning work near the top of your resume, using the posting's own words.",
+     "Put your Data structures work near the top of your resume, using the posting's own words."
+    ],
+    "breakdown": {
+     "skills": 8,
+     "gaps": 0,
+     "level": 15,
+     "work_auth": 15,
+     "details": 10,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 5562
+  },
+  {
+   "key": "ashby:openai:afbb911e-31db-4cfc-959a-87bbe8912f09",
+   "source": "careers",
+   "title": "Software Engineer, Model Serving Platform (Performance)",
+   "company": "Openai",
+   "location": "Remote (company in San Francisco)",
+   "locations": [
+    "San Francisco"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/afbb911e-31db-4cfc-959a-87bbe8912f09",
+   "posted": "2026-12-14",
+   "salary": "$401K \u2013 $510K",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 2,
+   "skills_matched": [
+    "Linux"
+   ],
+   "gaps": [
+    "System Design"
+   ],
+   "work_mode": "Remote",
+   "dedupe_key": "OPENAI|software engineer model serving platform",
+   "pre_rank": 17,
+   "ai": {
+    "id": "J7",
+    "fit_score": 46,
+    "verdict": "Weak match",
+    "apply_priority": "Skip",
+    "one_line": "1 of your skills match; 1 gap; $401K \u2013 $510K.",
+    "why_you_fit": [
+     "Asks for Linux, which is on your resume."
+    ],
+    "gaps": [
+     "Asks for System Design, which is not on your resume."
+    ],
+    "seniority_check": "The title (Software Engineer, Model Serving Platform (Performance)) is at the level you search for; the posting doesn't say how many years it wants.",
+    "h1b_note": "12 new H-1B petitions approved (FY2021\u20132023). Past petitions don't guarantee this role. Confirm with the recruiter that they'll file a new H-1B petition (the lottery) for someone on OPT, not only transfers. Also ask whether they use E-Verify, which a STEM OPT extension requires.",
+    "resume_tips": [
+     "Put your Linux work near the top of your resume, using the posting's own words.",
+     "Don't claim System Design. If you have related experience, say so in your cover note, or mention a plan to learn it."
+    ],
+    "breakdown": {
+     "skills": 2,
+     "gaps": -6,
+     "level": 15,
+     "work_auth": 15,
+     "details": 20,
+     "scam_cap": false
+    }
+   },
+   "description_chars": 7852
+  }
+ ],
+ "more_new": [],
+ "unverified": [],
+ "still_open": [
+  {
+   "key": "greenhouse:coinbase:8447396",
+   "source": "careers",
+   "title": "Data Analytics Engineer",
+   "company": "Coinbase",
+   "location": "Remote - USA",
+   "locations": [
+    "Remote - USA"
+   ],
+   "remote": true,
+   "country": "",
+   "url": "https://www.coinbase.com/careers/positions/8447396?gh_jid=8447396",
+   "posted": "2026-12-08",
+   "salary": null,
+   "via": "Coinbase careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "COINBASE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "68 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: COINBASE INC \u2014 68 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 362 extensions/transfers, 6 denied, FY2021\u20132023"
+   },
+   "skill_points": 51,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "ETL",
+    "Airflow",
+    "Snowflake",
+    "Databricks",
+    "data model",
+    "data warehouse",
+    "dbt",
+    "Tableau",
+    "data quality",
+    "CI/CD",
+    "GitHub"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "COINBASE|data analytics engineer",
+   "pre_rank": 66,
+   "seen": {
+    "key": "greenhouse:coinbase:8447396",
+    "dedupe_key": "COINBASE|data analytics engineer",
+    "first_seen": "2026-12-09",
+    "last_seen": "2026-12-14",
+    "title": "Data Analytics Engineer",
+    "company": "Coinbase",
+    "location": "Remote - USA",
+    "url": "https://www.coinbase.com/careers/positions/8447396?gh_jid=8447396",
+    "fit_score": "95",
+    "verdict": "Strong match",
+    "sponsor": "history"
+   },
+   "description_chars": 4404
+  },
+  {
+   "key": "smartrecruiters:abbvie:3743990017066596",
+   "source": "careers",
+   "title": "Associate Data Scientist II \u2013 Early Discovery Science",
+   "company": "AbbVie",
+   "location": "North Chicago, IL",
+   "locations": [
+    "North Chicago, IL"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017066596-associate-data-scientist-ii-early-discovery-science",
+   "posted": "2026-11-24",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 30,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "ETL",
+    "algorithms",
+    "statistics",
+    "Power BI",
+    "GitHub"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate data scientist ii early discovery science",
+   "pre_rank": 45,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017066596",
+    "dedupe_key": "ABBVIE|associate data scientist ii early discovery science",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Associate Data Scientist II \u2013 Early Discovery Science",
+    "company": "AbbVie",
+    "location": "North Chicago, IL",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017066596-associate-data-scientist-ii-early-discovery-science",
+    "fit_score": "85",
+    "verdict": "Strong match",
+    "sponsor": "history"
+   },
+   "description_chars": 5601
+  },
+  {
+   "key": "ashby:snowflake:aed3879e-4337-469d-ae9a-97c9fd308f9a",
+   "source": "careers",
+   "title": "Analytics Engineer",
+   "company": "Snowflake",
+   "location": "US-CA-Dublin",
+   "locations": [
+    "US-CA-Dublin"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/snowflake/aed3879e-4337-469d-ae9a-97c9fd308f9a",
+   "posted": "2026-12-09",
+   "salary": "$157K \u2013 $236K",
+   "via": "Snowflake careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "SNOWFLAKE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "57 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: SNOWFLAKE INC \u2014 57 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 392 extensions/transfers, 4 denied, FY2021\u20132023"
+   },
+   "skill_points": 45,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "ML",
+    "Airflow",
+    "Snowflake",
+    "data model",
+    "Data Warehouse",
+    "algorithms",
+    "DBT",
+    "data quality",
+    "Github"
+   ],
+   "gaps": [
+    "Go"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "SNOWFLAKE|analytics engineer",
+   "pre_rank": 60,
+   "seen": {
+    "key": "ashby:snowflake:aed3879e-4337-469d-ae9a-97c9fd308f9a",
+    "dedupe_key": "SNOWFLAKE|analytics engineer",
+    "first_seen": "2026-12-09",
+    "last_seen": "2026-12-14",
+    "title": "Analytics Engineer",
+    "company": "Snowflake",
+    "location": "US-CA-Dublin",
+    "url": "https://jobs.ashbyhq.com/snowflake/aed3879e-4337-469d-ae9a-97c9fd308f9a",
+    "fit_score": "84",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 3055
+  },
+  {
+   "key": "jsearch:N0FweGFVdzl4ekZ6UWJ2MkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbmgxTmpWbk1EazVSVkJ2VVdsWFFqTXpPV3hrYWxwMlprSkZOMFphVVVSQlgyVkdZVmhqYjNKUVZGcHRTVVl0YnkxdGVUVmFWVXN3TFVoSE5sOVlkM0p3VjFabVFtc3paaTFRYjJsaFRWUmZZMnAxYkhsRFQyWnpWRlV4UVdWS1IxSlplbTVEY1VGUlp6TkxiMUJ6ZVhSUGRHSTVlRVEzYzIxUmNUVlVOalU0Vlc0eWVrTVNGMlpzUVdoaE5WZ3RTblJ4ZUd0MlVWQnJMVXhNZDBGWkdpSkJTRTR3UlRkSE1YYzJXSEZqVjJkRWVEZHJiVTluZHkweGVuZG5hVFJJV210Qjo2NmVkN2E1Yg",
+   "source": "jsearch",
+   "title": "Software Engineer Data & AI I (Full Time) \u2013 United States",
+   "company": "Cisco",
+   "location": "North Carolina",
+   "locations": [
+    "North Carolina"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://careers.cisco.com/global/en/job/CISCISGLOBAL2024526EXTERNALENGLOBAL/Software-Engineer-Data-AI-I-Full-Time-United-States",
+   "posted": "2026-12-14",
+   "salary": "$108k\u2013$157k/yr",
+   "via": "Cisco Careers",
+   "also_via": [],
+   "employment_types": [],
+   "sponsor": {
+    "status": "history",
+    "label": "767 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: CISCO SYSTEMS INC \u2014 767 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 4,469 extensions/transfers, 90 denied, FY2021\u20132023 (name matched loosely \u2014 check it's the same company)"
+   },
+   "skill_points": 38,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "data pipelines",
+    "Spark",
+    "machine learning",
+    "AWS",
+    "data structures",
+    "Docker"
+   ],
+   "gaps": [
+    "Kubernetes"
+   ],
+   "work_mode": "Remote",
+   "dedupe_key": "CISCO|software engineer data ai i united states",
+   "pre_rank": 53,
+   "seen": {
+    "key": "jsearch:VTV3S2pRTFN2Z3BYSDJqQ0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbFEyWkdScU1sTXpOMUpVTUZnMVYzazFRVU5IWHpRNWNUbE1jbGRRWjFZNFdWVktVV2hQYUZKSlJtNUhSMVJCVm01dFgxZFFibkp3UWxOWlRuUm9hMFJPWTFSc1gxSXpUak5zUVZrM2N5MVNTVWxVUjNGclQxQm9UekUwU1RKV1ZrY3paVEoyT1ZCTGJtaHlTaTAzVlV4S2FVc3hkRXhYWTJaM2MxbFpPREV6T1dsSVFtOFNGMlJYWTFwaE9FUkdSa2wyU0hKMVJWQnVXWGs1YVZGTkdpSkJTRTR3UlRkR1Vrc3phMUIyYjNoUWQwbENZMEpmY0RkYWVrTnpWVlV4UkRWQjo2NmVkN2E1Yg",
+    "dedupe_key": "CISCO|software engineer data ai i united states",
+    "first_seen": "2026-12-09",
+    "last_seen": "2026-12-10",
+    "title": "Software Engineer Data & AI I (Full Time) \u2013 United States",
+    "company": "Cisco",
+    "location": "North Carolina",
+    "url": "https://www.linkedin.com/jobs/view/software-engineer-data-ai-i-full-time-%E2%80%93-united-states-at-cisco-4499054891",
+    "fit_score": "83",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 7854
+  },
+  {
+   "key": "greenhouse:waymo:8435392",
+   "source": "careers",
+   "title": "Machine Learning Engineer, Scenes, Traffic Controls",
+   "company": "Waymo",
+   "location": "Mountain View, California, United States, San Francisco, California, United States",
+   "locations": [
+    "Mountain View, California, United States, San Francisco, California, United States"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://careers.withwaymo.com/jobs?gh_jid=8435392",
+   "posted": "2026-12-01",
+   "salary": null,
+   "via": "Waymo careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "WAYMO LLC",
+   "sponsor": {
+    "status": "history",
+    "label": "108 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: WAYMO LLC \u2014 108 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 351 extensions/transfers, 5 denied, FY2021\u20132023"
+   },
+   "skill_points": 21,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Machine Learning"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "WAYMO|machine learning engineer scenes traffic controls",
+   "pre_rank": 36,
+   "seen": {
+    "key": "greenhouse:waymo:8435392",
+    "dedupe_key": "WAYMO|machine learning engineer drv scenes",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Machine Learning Engineer, DRV, Scenes",
+    "company": "Waymo",
+    "location": "Mountain View, California, United States, San Francisco, California, United States",
+    "url": "https://careers.withwaymo.com/jobs?gh_jid=8435392",
+    "fit_score": "82",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 3983
+  },
+  {
+   "key": "ashby:openai:d3a2e1c6-05b1-4fb7-a644-8f77067a3f2b",
+   "source": "careers",
+   "title": "Data Scientist, Experimentation Partnerships",
+   "company": "Openai",
+   "location": "Remote (company in San Francisco)",
+   "locations": [
+    "San Francisco"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/d3a2e1c6-05b1-4fb7-a644-8f77067a3f2b",
+   "posted": "2026-12-04",
+   "salary": "$401K \u2013 $445K \u2022 Offers Equity",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 23,
+   "skills_matched": [
+    "Python",
+    "Spark",
+    "ML",
+    "data model",
+    "statistical",
+    "data quality"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "OPENAI|data scientist experimentation partnerships",
+   "pre_rank": 38,
+   "seen": {
+    "key": "ashby:openai:d3a2e1c6-05b1-4fb7-a644-8f77067a3f2b",
+    "dedupe_key": "OPENAI|data scientist experimentation partnerships",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Data Scientist, Experimentation Partnerships",
+    "company": "Openai",
+    "location": "Remote (company in San Francisco)",
+    "url": "https://jobs.ashbyhq.com/openai/d3a2e1c6-05b1-4fb7-a644-8f77067a3f2b",
+    "fit_score": "81",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 5600
+  },
+  {
+   "key": "ashby:snowflake:588be0e2-889d-4324-a72a-48fc0b1d9594",
+   "source": "careers",
+   "title": "Software Engineer \u2014 Engineering Systems, Continuous Integration",
+   "company": "Snowflake",
+   "location": "Remote (company in US-WA-Bellevue)",
+   "locations": [
+    "US-WA-Bellevue"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/snowflake/588be0e2-889d-4324-a72a-48fc0b1d9594",
+   "posted": "2026-11-30",
+   "salary": "$236K \u2013 $339.2K",
+   "via": "Snowflake careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "SNOWFLAKE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "57 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: SNOWFLAKE INC \u2014 57 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 392 extensions/transfers, 4 denied, FY2021\u20132023"
+   },
+   "skill_points": 28,
+   "skills_matched": [
+    "Python",
+    "Snowflake",
+    "Java",
+    "AWS",
+    "data structures",
+    "CI/CD",
+    "GitHub"
+   ],
+   "gaps": [
+    "Kubernetes",
+    "Go"
+   ],
+   "work_mode": "Remote",
+   "dedupe_key": "SNOWFLAKE|software engineer engineering systems continuous integration",
+   "pre_rank": 43,
+   "seen": {
+    "key": "ashby:snowflake:588be0e2-889d-4324-a72a-48fc0b1d9594",
+    "dedupe_key": "SNOWFLAKE|software engineer engineering systems continuous integration",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Software Engineer \u2014 Engineering Systems, Continuous Integration",
+    "company": "Snowflake",
+    "location": "Remote (company in US-WA-Bellevue)",
+    "url": "https://jobs.ashbyhq.com/snowflake/588be0e2-889d-4324-a72a-48fc0b1d9594",
+    "fit_score": "80",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6158
+  },
+  {
+   "key": "ashby:openai:f6cada21-0f54-4d8a-884e-e3c64edd4789",
+   "source": "careers",
+   "title": "Data Scientist, Integrity",
+   "company": "Openai",
+   "location": "Remote (company in San Francisco)",
+   "locations": [
+    "San Francisco"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/f6cada21-0f54-4d8a-884e-e3c64edd4789",
+   "posted": "2026-11-20",
+   "salary": "$265K \u2013 $380K \u2022 Offers Equity",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 19,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "ML",
+    "statistical"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "OPENAI|data scientist integrity",
+   "pre_rank": 34,
+   "seen": {
+    "key": "ashby:openai:f6cada21-0f54-4d8a-884e-e3c64edd4789",
+    "dedupe_key": "OPENAI|data scientist integrity",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Data Scientist, Integrity",
+    "company": "Openai",
+    "location": "Remote (company in San Francisco)",
+    "url": "https://jobs.ashbyhq.com/openai/f6cada21-0f54-4d8a-884e-e3c64edd4789",
+    "fit_score": "80",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 5990
+  },
+  {
+   "key": "ashby:thumbtack:41a2b5a1-eff3-4a32-9e5f-e51f7e7856e8",
+   "source": "careers",
+   "title": "Data Scientist II, Marketing",
+   "company": "Thumbtack",
+   "location": "Remote, United States",
+   "locations": [
+    "Remote, United States"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/thumbtack/41a2b5a1-eff3-4a32-9e5f-e51f7e7856e8",
+   "posted": "2026-11-19",
+   "salary": "$165k\u2013$213k/yr",
+   "via": "Thumbtack careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "THUMBTACK INC",
+   "sponsor": {
+    "status": "history",
+    "label": "10 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: THUMBTACK INC \u2014 10 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 65 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 19,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "machine learning",
+    "statistics"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "THUMBTACK|data scientist ii marketing",
+   "pre_rank": 34,
+   "seen": {
+    "key": "ashby:thumbtack:41a2b5a1-eff3-4a32-9e5f-e51f7e7856e8",
+    "dedupe_key": "THUMBTACK|data scientist ii marketing",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Data Scientist II, Marketing",
+    "company": "Thumbtack",
+    "location": "Remote, United States",
+    "url": "https://jobs.ashbyhq.com/thumbtack/41a2b5a1-eff3-4a32-9e5f-e51f7e7856e8",
+    "fit_score": "80",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6398
+  },
+  {
+   "key": "greenhouse:worldquant:4732216006",
+   "source": "careers",
+   "title": "Software Engineer (Java/Python)",
+   "company": "WorldQuant",
+   "location": "Budapest",
+   "locations": [
+    "Budapest"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://job-boards.greenhouse.io/worldquant/jobs/4732216006",
+   "posted": "2026-11-30",
+   "salary": null,
+   "via": "WorldQuant careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "WORLDQUANT LLC",
+   "sponsor": {
+    "status": "history",
+    "label": "18 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: WORLDQUANT LLC \u2014 18 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 62 extensions/transfers, 3 denied, FY2021\u20132023"
+   },
+   "skill_points": 60,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "data pipelines",
+    "Spark",
+    "pandas",
+    "Snowflake",
+    "Databricks",
+    "Java",
+    "data structures",
+    "Kafka",
+    "Docker",
+    "CI/CD",
+    "JUnit",
+    "agile",
+    "Git",
+    "Linux"
+   ],
+   "gaps": [
+    "Kubernetes"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "WORLDQUANT|software engineer",
+   "pre_rank": 75,
+   "seen": {
+    "key": "greenhouse:worldquant:4732216006",
+    "dedupe_key": "WORLDQUANT|software engineer",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Software Engineer (Java/Python)",
+    "company": "WorldQuant",
+    "location": "Budapest",
+    "url": "https://job-boards.greenhouse.io/worldquant/jobs/4732216006",
+    "fit_score": "77",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6074
+  },
+  {
+   "key": "jsearch:Q1VSa1RCTTNnV096MFozd0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVzVEZG10NWQzbzRVa2x6VWtaaFVtTmZTbGhHY2s1bWNsOURPR2xPWlZWcVZVVjZSVVZ5UW5JMVNXMWFPWGw0Tm1keFVYRXRkVFV3ZVhSTVRYbEVjak0xWldaclQxRnFZMUpDU1dSUU5YSjRRbWRGZVhwTldrOWpjMUowZFhwTlgwRTROa0pZVFZWak0xOWpNbXhNUVdWMFJHeDVXVTA0UzIxRmFWTnhURWcyVHkxalF6Y1NGMk14UVdoaFgxOTZUazh0VUhkaWExQjVPRGRqYzFGM0dpSkJTRTR3UlRkSGIxbEJXVVk0VnpsRGJVTXpTV0ZhU0hoM2NqRTNObTUzVnpSUjoyZDI1MDcwYg",
+   "source": "jsearch",
+   "title": "Jr Data Scientist",
+   "company": "Ancile Inc",
+   "location": "Remote",
+   "locations": [],
+   "remote": true,
+   "country": "US",
+   "url": "https://www.linkedin.com/jobs/view/jr-data-scientist-at-ancile-inc-4500516329",
+   "posted": "2026-12-14",
+   "salary": null,
+   "via": "LinkedIn",
+   "also_via": [],
+   "employment_types": [],
+   "sponsor": {
+    "status": "history",
+    "label": "29 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ANCILE INC \u2014 29 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 13 extensions/transfers, 5 denied, FY2021\u20132023"
+   },
+   "skill_points": 40,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "Spark",
+    "Machine Learning",
+    "Pandas",
+    "AWS",
+    "algorithms",
+    "statistical",
+    "Tableau",
+    "Matplotlib"
+   ],
+   "gaps": [],
+   "work_mode": "Remote",
+   "dedupe_key": "ANCILE|jr data scientist",
+   "pre_rank": 55,
+   "seen": {
+    "key": "jsearch:Q1VSa1RCTTNnV096MFozd0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbGRHWWxSS1kzRkxiRkZZYTNOQlR6TXRhblZIU0hObWJqTmliMVJIWVhSRFIzWlpOM28wVGw5akxWaHVaVlowUjFKMFNXUjRja1YzYzFabldrTjBTVmhxYm0wMmR6aExaRzFpU1hCcVMwWXdabEI1VkhadFowTlFOa3cxZDFKa2RVMXFZbkJYV21aUWJVSXliV0poTFRWVWR6bHFabXRWUTJKMGVYZEpXWFo0ZWt0WWFtZ1NGMmhzTUdSaE4zbE5SR1J0TkcxMGExQjFOMHczT0VGekdpSkJTRTR3UlRkSWJuSkhUazFYVUU5T2QwcERkazlXUmxGM1YzUlpWVkV6UkRoMzoyZDI1MDcwYg",
+    "dedupe_key": "ANCILE|jr data scientist",
+    "first_seen": "2026-12-12",
+    "last_seen": "2026-12-13",
+    "title": "Jr Data Scientist",
+    "company": "Ancile Inc",
+    "location": "",
+    "url": "https://www.linkedin.com/jobs/view/jr-data-scientist-at-ancile-inc-4500516329",
+    "fit_score": "76",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 2647
+  },
+  {
+   "key": "smartrecruiters:abbvie:3743990017239216",
+   "source": "careers",
+   "title": "Associate Full-Stack Software Engineer II",
+   "company": "AbbVie",
+   "location": "Mettawa, IL",
+   "locations": [
+    "Mettawa, IL"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017239216-associate-full-stack-software-engineer-ii",
+   "posted": "2026-12-04",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 26,
+   "skills_matched": [
+    "Python",
+    "SQL",
+    "data model",
+    "AWS",
+    "Docker",
+    "CI/CD"
+   ],
+   "gaps": [
+    ".NET",
+    "TypeScript",
+    "Node.js"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate full stack software engineer ii",
+   "pre_rank": 41,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017239216",
+    "dedupe_key": "ABBVIE|associate full stack software engineer ii",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Associate Full-Stack Software Engineer II",
+    "company": "AbbVie",
+    "location": "Mettawa, IL",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017239216-associate-full-stack-software-engineer-ii",
+    "fit_score": "76",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6447
+  },
+  {
+   "key": "smartrecruiters:abbvie:3743990017096576",
+   "source": "careers",
+   "title": "Associate AI Applications Engineer II",
+   "company": "AbbVie",
+   "location": "North Chicago, IL",
+   "locations": [
+    "North Chicago, IL"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017096576-associate-ai-applications-engineer-ii",
+   "posted": "2026-11-25",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 21,
+   "skills_matched": [
+    "Python",
+    "machine learning",
+    "AWS",
+    "CI/CD",
+    "Git",
+    "REST API"
+   ],
+   "gaps": [
+    "TypeScript"
+   ],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate ai applications engineer ii",
+   "pre_rank": 36,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017096576",
+    "dedupe_key": "ABBVIE|associate ai applications engineer ii",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Associate AI Applications Engineer II",
+    "company": "AbbVie",
+    "location": "North Chicago, IL",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017096576-associate-ai-applications-engineer-ii",
+    "fit_score": "75",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 4918
+  },
+  {
+   "key": "greenhouse:stripe:8430938",
+   "source": "careers",
+   "title": "Analytics Engineer",
+   "company": "Stripe",
+   "location": "New York or San Francisco",
+   "locations": [
+    "New York or San Francisco"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://stripe.com/jobs/search?gh_jid=8430938",
+   "posted": "2026-11-30",
+   "salary": null,
+   "via": "Stripe careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "STRIPE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "96 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: STRIPE INC \u2014 96 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 568 extensions/transfers, 12 denied, FY2021\u20132023"
+   },
+   "skill_points": 32,
+   "skills_matched": [
+    "SQL",
+    "data pipelines",
+    "Snowflake",
+    "Databricks",
+    "data modeling",
+    "dbt",
+    "Tableau",
+    "data quality"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "STRIPE|analytics engineer",
+   "pre_rank": 47,
+   "seen": {
+    "key": "greenhouse:stripe:8430938",
+    "dedupe_key": "STRIPE|analytics engineer",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Analytics Engineer",
+    "company": "Stripe",
+    "location": "New York or San Francisco",
+    "url": "https://stripe.com/jobs/search?gh_jid=8430938",
+    "fit_score": "72",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 2882
+  },
+  {
+   "key": "greenhouse:sambanovasystems:6270341004",
+   "source": "careers",
+   "title": "Field Application Engineer: Model Bring-up and Inference",
+   "company": "SambaNova",
+   "location": "Austin, Texas, United States",
+   "locations": [
+    "Austin, Texas, United States"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6270341004",
+   "posted": "2026-11-24",
+   "salary": null,
+   "via": "SambaNova careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "SAMBANOVA SYSTEMS INC",
+   "sponsor": {
+    "status": "history",
+    "label": "50 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: SAMBANOVA SYSTEMS INC \u2014 50 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 48 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 17,
+   "skills_matched": [
+    "Python",
+    "ML",
+    "algorithms",
+    "Linux"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "SAMBANOVA|field application engineer model bring up and inference",
+   "pre_rank": 32,
+   "seen": {
+    "key": "greenhouse:sambanovasystems:6270341004",
+    "dedupe_key": "SAMBANOVA|field application engineer model bring up and inference",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Field Application Engineer: Model Bring-up and Inference",
+    "company": "SambaNova",
+    "location": "Austin, Texas, United States",
+    "url": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6270341004",
+    "fit_score": "71",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6825
+  },
+  {
+   "key": "smartrecruiters:abbvie:3743990017403526",
+   "source": "careers",
+   "title": "Associate Data Scientist II- Bioinformatics",
+   "company": "AbbVie",
+   "location": "Cambridge, MA",
+   "locations": [
+    "Cambridge, MA"
+   ],
+   "remote": false,
+   "country": "US",
+   "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017403526-associate-data-scientist-ii-bioinformatics",
+   "posted": "2026-12-11",
+   "salary": null,
+   "via": "AbbVie careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "ABBVIE INC",
+   "sponsor": {
+    "status": "history",
+    "label": "84 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: ABBVIE INC \u2014 84 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 418 extensions/transfers, 10 denied, FY2021\u20132023"
+   },
+   "skill_points": 28,
+   "skills_matched": [
+    "Python",
+    "ETL",
+    "AWS",
+    "algorithms",
+    "data quality",
+    "Github",
+    "REST API"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "ABBVIE|associate data scientist ii bioinformatics",
+   "pre_rank": 43,
+   "seen": {
+    "key": "smartrecruiters:abbvie:3743990017403526",
+    "dedupe_key": "ABBVIE|associate data scientist ii bioinformatics",
+    "first_seen": "2026-12-12",
+    "last_seen": "2026-12-14",
+    "title": "Associate Data Scientist II- Bioinformatics",
+    "company": "AbbVie",
+    "location": "Cambridge, MA",
+    "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017403526-associate-data-scientist-ii-bioinformatics",
+    "fit_score": "70",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 4413
+  },
+  {
+   "key": "greenhouse:nuro:8430558",
+   "source": "careers",
+   "title": "Machine Learning Engineer, Sensor Simulation",
+   "company": "Nuro",
+   "location": "Mountain View, California (HQ)",
+   "locations": [
+    "Mountain View, California (HQ)"
+   ],
+   "remote": false,
+   "country": "",
+   "url": "https://nuro.ai/careersitem?gh_jid=8430558",
+   "posted": "2026-11-30",
+   "salary": null,
+   "via": "Nuro careers site",
+   "also_via": [],
+   "employment_types": [],
+   "h1b_employer": "NURO INC",
+   "sponsor": {
+    "status": "history",
+    "label": "66 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: NURO INC \u2014 66 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 140 extensions/transfers, 1 denied, FY2021\u20132023"
+   },
+   "skill_points": 15,
+   "skills_matched": [
+    "Python",
+    "Machine Learning",
+    "algorithms"
+   ],
+   "gaps": [],
+   "work_mode": "Likely on-site",
+   "dedupe_key": "NURO|machine learning engineer sensor simulation",
+   "pre_rank": 30,
+   "seen": {
+    "key": "greenhouse:nuro:8430558",
+    "dedupe_key": "NURO|machine learning engineer sensor simulation",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Machine Learning Engineer, Sensor Simulation",
+    "company": "Nuro",
+    "location": "Mountain View, California (HQ)",
+    "url": "https://nuro.ai/careersitem?gh_jid=8430558",
+    "fit_score": "70",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 3960
+  },
+  {
+   "key": "ashby:openai:a984559b-a1b7-49d3-9610-8f9b84fac656",
+   "source": "careers",
+   "title": "Applied Scientist, Life Sciences",
+   "company": "Openai",
+   "location": "Remote (company in San Francisco)",
+   "locations": [
+    "San Francisco"
+   ],
+   "remote": true,
+   "country": "US",
+   "url": "https://jobs.ashbyhq.com/openai/a984559b-a1b7-49d3-9610-8f9b84fac656",
+   "posted": "2026-12-03",
+   "salary": "$163K \u2013 $347K \u2022 Offers Equity",
+   "via": "Openai careers site",
+   "also_via": [],
+   "employment_types": [
+    "FULLTIME"
+   ],
+   "h1b_employer": "OPENAI LP",
+   "sponsor": {
+    "status": "history",
+    "label": "12 new H-1B petitions approved (FY2021\u20132023)",
+    "detail": "USCIS: OPENAI LP \u2014 12 new H-1B petitions approved (first-time H-1Bs, the kind an OPT candidate needs), plus 15 extensions/transfers, 0 denied, FY2021\u20132023"
+   },
+   "skill_points": 11,
+   "skills_matched": [
+    "Python",
+    "ML"
+   ],
+   "gaps": [],
+   "work_mode": "Hybrid",
+   "dedupe_key": "OPENAI|applied scientist life sciences",
+   "pre_rank": 26,
+   "seen": {
+    "key": "ashby:openai:a984559b-a1b7-49d3-9610-8f9b84fac656",
+    "dedupe_key": "OPENAI|applied scientist life sciences",
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-14",
+    "title": "Applied Scientist, Life Sciences",
+    "company": "Openai",
+    "location": "Remote (company in San Francisco)",
+    "url": "https://jobs.ashbyhq.com/openai/a984559b-a1b7-49d3-9610-8f9b84fac656",
+    "fit_score": "70",
+    "verdict": "Good match",
+    "sponsor": "history"
+   },
+   "description_chars": 6300
+  }
+ ],
+ "counts": {
+  "raw": 937,
+  "new": 13,
+  "scored": 7,
+  "unverified": 6,
+  "no_sponsor": 21,
+  "still_open": 18,
+  "seen_before": 83,
+  "strong": 1
+ }
+}
